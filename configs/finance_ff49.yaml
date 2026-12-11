@@ -8,5 +8,13 @@ networks:
     window: 6MS
     min_days: 100
     remove_market_mode: true
+    correction: fdr
+    alpha: 0.05
+    start: "1990-01-01"
+  - network_id: ff49-semester-1990-2026-bonferroni
+    window: 6MS
+    min_days: 100
+    remove_market_mode: true
+    correction: bonferroni
     alpha: 0.01
     start: "1990-01-01"

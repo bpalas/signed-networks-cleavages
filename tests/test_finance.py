@@ -2,6 +2,7 @@ import zipfile
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from signed_roles.builders.finance import (
     CorrelationNetworkConfig,
@@ -59,6 +60,19 @@ def test_independent_noise_gives_almost_no_edges():
     rng = np.random.default_rng(1)
     edges = correlation_edges(rng.normal(size=(500, 30)), alpha=0.01, market_removed=False)
     assert len(edges) <= 2
+
+
+def test_fdr_keeps_at_least_bonferroni_edges():
+    returns = remove_market_mode(two_sector_returns(n_days=120, per_sector=15, seed=3))
+    fdr = correlation_edges(returns, alpha=0.05, market_removed=True, correction="fdr")
+    bonf = correlation_edges(returns, alpha=0.05, market_removed=True, correction="bonferroni")
+    assert len(fdr) >= len(bonf)
+    assert set(zip(bonf["u"], bonf["v"])) <= set(zip(fdr["u"], fdr["v"]))
+
+
+def test_unknown_correction_is_rejected():
+    with pytest.raises(ValueError, match="correction"):
+        correlation_edges(np.zeros((10, 3)) + np.arange(30).reshape(10, 3), 0.05, False, "holm")
 
 
 def test_build_correlation_network_by_semester():

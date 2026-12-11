@@ -30,7 +30,7 @@ Reglas:
 | Dominio | Config | Redes | Notas |
 |---|---|---|---|
 | Sintético | `configs/synthetic.yaml` | estática n=1.000, temporal n=1.000 × 20 periodos, estática n=50.000 | Roles plantados en el plano grado × p_norm; verdad en `.truth.parquet` |
-| Finanzas | `configs/finance_ff49.yaml` | 49 industrias Fama-French, semestres desde 1990 | Se quita el modo de mercado (1.er componente principal) y se filtran correlaciones con Fisher z + Bonferroni (α=0,01) |
+| Finanzas | `configs/finance_ff49.yaml` | 49 industrias Fama-French, semestres desde 1990 | Se quita el modo de mercado (1.er componente principal) y se filtran correlaciones con Fisher z + Benjamini-Hochberg (FDR q=0,05). Variante `-bonferroni` (α=0,01) para sensibilidad: deja semestres tranquilos con 2-15 aristas |
 
 ## Decisiones abiertas de finanzas
 

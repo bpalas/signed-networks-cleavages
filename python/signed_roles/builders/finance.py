@@ -25,7 +25,8 @@ class CorrelationNetworkConfig:
     window: str = "6MS"
     min_days: int = 100
     remove_market_mode: bool = True
-    alpha: float = 0.01
+    correction: str = "fdr"
+    alpha: float = 0.05
     start: str | None = None
     end: str | None = None
 
@@ -66,17 +67,30 @@ def remove_market_mode(returns: np.ndarray) -> np.ndarray:
     return centered - np.outer(centered @ market, market)
 
 
-def correlation_edges(returns: np.ndarray, alpha: float, market_removed: bool) -> pd.DataFrame:
+CORRECTIONS = ("fdr", "bonferroni")
+
+
+def significant_pairs(pvals: np.ndarray, alpha: float, correction: str) -> np.ndarray:
+    if correction == "bonferroni":
+        return pvals < alpha / len(pvals)
+    if correction == "fdr":
+        return stats.false_discovery_control(pvals, method="bh") < alpha
+    raise ValueError(f"correction must be one of {CORRECTIONS}")
+
+
+def correlation_edges(
+    returns: np.ndarray, alpha: float, market_removed: bool, correction: str = "fdr"
+) -> pd.DataFrame:
     n_days, n_assets = returns.shape
     corr = np.corrcoef(returns, rowvar=False)
     iu, ju = np.triu_indices(n_assets, k=1)
     r = np.clip(corr[iu, ju], -0.999999, 0.999999)
-    # Fisher z test with Bonferroni over all pairs; one extra dof lost when
-    # the market mode was projected out.
+    # Fisher z test over all pairs; one extra dof lost when the market mode
+    # was projected out.
     dof = n_days - 3 - int(market_removed)
     z = np.arctanh(r) * np.sqrt(max(dof, 1))
     pvals = 2 * stats.norm.sf(np.abs(z))
-    keep = pvals < alpha / len(r)
+    keep = significant_pairs(pvals, alpha, correction)
     return pd.DataFrame(
         {
             "u": iu[keep],
@@ -100,7 +114,7 @@ def build_correlation_network(
         values = chunk.to_numpy()
         if cfg.remove_market_mode:
             values = remove_market_mode(values)
-        edges = correlation_edges(values, cfg.alpha, cfg.remove_market_mode)
+        edges = correlation_edges(values, cfg.alpha, cfg.remove_market_mode, cfg.correction)
         edges["t"] = len(periods)
         frames.append(edges)
         periods.append(
@@ -122,7 +136,7 @@ def build_correlation_network(
         "builder": "signed_roles.builders.finance",
         "window": cfg.window,
         "market_mode_removed": str(cfg.remove_market_mode),
-        "alpha_bonferroni": str(cfg.alpha),
+        "edge_filter": f"fisher-z {cfg.correction} alpha={cfg.alpha}",
     }
     network = SignedNetwork.from_edges(pd.concat(frames, ignore_index=True), labels, meta)
     return network, pd.DataFrame(periods)
