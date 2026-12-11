@@ -1,0 +1,12 @@
+source:
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_daily_CSV.zip
+  filename: 49_Industry_Portfolios_daily_CSV.zip
+  license: Kenneth R. French Data Library, free for research use [verificar terms]
+  section: 0
+networks:
+  - network_id: ff49-semester-1990-2026
+    window: 6MS
+    min_days: 100
+    remove_market_mode: true
+    alpha: 0.01
+    start: "1990-01-01"

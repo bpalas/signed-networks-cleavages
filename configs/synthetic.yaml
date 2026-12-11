@@ -1,0 +1,15 @@
+networks:
+  - network_id: planted-static-n1000
+    n_nodes: 1000
+    mean_degree: 12
+    seed: 1
+  - network_id: planted-temporal-n1000
+    n_nodes: 1000
+    mean_degree: 12
+    n_periods: 20
+    block_flip_prob: 0.02
+    seed: 2
+  - network_id: planted-static-n50000
+    n_nodes: 50000
+    mean_degree: 20
+    seed: 3
