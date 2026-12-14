@@ -47,3 +47,47 @@ parity_ids() = sort!([replace(f, ".edges.arrow" => "")
         end
     end
 end
+
+function pcd_trace(net_id)
+    table = Arrow.Table(read(joinpath(PARITY_DIR, "reference", "$net_id.pcd_trace.arrow")))
+    meta = Arrow.getmetadata(table)
+    order = sortperm(collect(table.node))
+    sweeps = parse(Int, meta["sweeps"])
+    orders = [collect(getproperty(table, Symbol("order_$(s)"))) .+ 1 for s in 0:sweeps-1]
+    params = PCDParams(; k = parse(Int, meta["k"]), alpha = parse(Float64, meta["alpha"]),
+        beta = parse(Float64, meta["beta"]), max_iter = parse(Int, meta["max_iter"]))
+    return (; x0 = Int.(collect(table.x0)[order]), x = Int.(collect(table.x)[order]), orders, sweeps, params,
+        objective = parse(Float64, meta["objective"]))
+end
+
+function pcd_run(net_id)
+    table = Arrow.Table(read(joinpath(PARITY_DIR, "reference", "$net_id.pcd_run.arrow")))
+    order = sortperm(collect(table.node))
+    return (; x = Int.(collect(table.x)[order]),
+        objective = parse(Float64, Arrow.getmetadata(table)["objective"]))
+end
+
+@testset "parity with thesis: PCD" begin
+    for net_id in parity_ids()
+        @testset "$net_id" begin
+            graph = active_graph(load_network(joinpath(PARITY_DIR, "graphs", "$net_id.edges.arrow")))
+            ref = pcd_trace(net_id)
+            x, f, sweeps = pcd_local_search(graph.signs, ref.x0, ref.params, s -> ref.orders[s])
+            @test x == ref.x
+            @test f ≈ ref.objective atol = 1e-9
+            @test sweeps == ref.sweeps
+            @test pcd_objective(graph.signs, ref.x, ref.params) ≈ ref.objective atol = 1e-9
+
+            # Restart streams differ from numpy's, and single restarts vary widely
+            # on graphs without a clear axis, so the full run is checked on the
+            # quality of the optimum: with enough restarts Julia must reach at
+            # least the thesis optimum (5 restarts).
+            run = pcd_run(net_id)
+            @test pcd_objective(graph.signs, [v == 1 ? 1 : v == -1 ? 2 : 0 for v in run.x],
+                ref.params) ≈ run.objective atol = 1e-9
+            _, fj = run_pcd(graph.signs, ref.params; n_restarts = 50,
+                init_sides = sides(leading_eigen(graph.signs)[3]))
+            @test fj >= run.objective - 1e-9
+        end
+    end
+end

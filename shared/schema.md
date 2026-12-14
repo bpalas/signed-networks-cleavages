@@ -66,6 +66,11 @@ One long-format table per batch.
 |---|---|---|---|
 | `summary` | none | `n_nodes`, `n_active_nodes`, `n_edges`, `frac_negative` | none |
 | `axis_roles` | `weighted` (bool, default false), `min_deg` (int, default 5) | `n_active_nodes`, `lambda_1`, `lambda_2`, `kappa` | `u`, `side`, `degree`; eligible nodes also `p_obs`, `g`, `p_norm`, `role` |
+| `pcd_roles` | `weighted`, `min_deg`, `alpha` (1.0), `beta` (0.01), `n_restarts` (5), `max_iter` (50), `seed` (42), `init_axis` (bool, false) | `n_active_nodes`, `pcd_objective`, `n_block_pos`, `n_block_neg`, `n_neutral` | `block` (-1, 0, +1), `degree`; eligible nodes also `p_obs`, `g`, `p_norm`, `role` |
+
+`beta` is not scale-invariant: the entry threshold of a block grows with its
+size (thesis D14), so large networks need `beta` of order `1/n`
+(see `docs/validation-roles.md`).
 
 `axis_roles` runs per period on the active nodes (degree > 0). The axis is the
 leading eigenvector of the signed adjacency (largest algebraic eigenvalue),

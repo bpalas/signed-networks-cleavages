@@ -55,7 +55,41 @@ function op_axis_roles(net::SignedNetwork, params, emit)
     return nothing
 end
 
+function pcd_roles(net::SignedNetwork, period::Int, params, emit)
+    graph = active_graph(net)
+    A = param(params, :weighted, false) ? graph.weighted : graph.signs
+    pcd = PCDParams(; beta = Float64(param(params, :beta, 0.01)),
+        alpha = Float64(param(params, :alpha, 1.0)), max_iter = Int(param(params, :max_iter, 50)))
+    init = param(params, :init_axis, false) ? sides(leading_eigen(A)[3]) : nothing
+    x, f = run_pcd(A, pcd; n_restarts = Int(param(params, :n_restarts, 5)),
+        seed = Int(param(params, :seed, 42)), init_sides = init)
+    plane = plane_roles(graph.signs, x; min_deg = Int(param(params, :min_deg, 5)))
+    emit(period, NETWORK_LEVEL, "n_active_nodes", Float64(length(graph.nodes)))
+    emit(period, NETWORK_LEVEL, "pcd_objective", f)
+    emit(period, NETWORK_LEVEL, "n_block_pos", Float64(count(==(1), x)))
+    emit(period, NETWORK_LEVEL, "n_block_neg", Float64(count(==(-1), x)))
+    emit(period, NETWORK_LEVEL, "n_neutral", Float64(count(==(0), x)))
+    for (i, node) in enumerate(graph.nodes)
+        emit(period, node, "block", Float64(x[i]))
+        emit(period, node, "degree", plane.degree[i])
+        plane.eligible[i] || continue
+        emit(period, node, "p_obs", plane.p[i])
+        emit(period, node, "g", plane.g[i])
+        emit(period, node, "p_norm", plane.p_norm[i])
+        emit(period, node, "role", Float64(ROLE_CODES[plane.roles[i]]))
+    end
+    return nothing
+end
+
+function op_pcd_roles(net::SignedNetwork, params, emit)
+    for p in periods(net)
+        pcd_roles(slice(net, p), p, params, emit)
+    end
+    return nothing
+end
+
 const OPS = Dict{String,Function}(
     "summary" => op_summary,
     "axis_roles" => op_axis_roles,
+    "pcd_roles" => op_pcd_roles,
 )

@@ -7,6 +7,8 @@ Run from a Python that can import both packages, e.g. on Windows:
 """
 
 import argparse
+import contextlib
+import io
 import subprocess
 from pathlib import Path
 
@@ -15,11 +17,13 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.ipc as ipc
+from scipy.sparse import csr_matrix
 
 from signed_roles.builders.synthetic import PlantedRolesConfig, generate
 from signed_roles.network import SignedNetwork
 from tesis.core.plane import plane_roles
 from tesis.detectors.eigensign import run_eigensign
+from tesis.detectors.pcd import _local_search_sparse, run_pcd
 from tesis.metrics.temporal import compute_kappa
 
 HERE = Path(__file__).resolve().parent
@@ -75,6 +79,56 @@ def reference(edges: pd.DataFrame, labels: list[str]) -> tuple[pd.DataFrame, dic
     return per_node.sort_values("node"), scalars
 
 
+PCD_PARAMS = {"k": 2, "alpha": 1.0, "beta": 0.01, "max_iter": 50}
+TRACE_SEED = 2026
+RUN_SEED = 42
+RUN_RESTARTS = 5
+
+
+class RecordingRNG:
+    """Stands in for the Generator used by the thesis local search and records
+    every sweep order, so the Julia port can replay the exact same search."""
+
+    def __init__(self, seed: int):
+        self._rng = np.random.default_rng(seed)
+        self.orders: list[np.ndarray] = []
+
+    def permutation(self, n):
+        order = self._rng.permutation(n)
+        self.orders.append(order)
+        return order
+
+
+def pcd_reference(edges: pd.DataFrame, labels: list[str]) -> tuple[pa.Table, pa.Table]:
+    n = len(labels)
+    A = csr_matrix(
+        (np.r_[edges["sign"], edges["sign"]].astype(float),
+         (np.r_[edges["u"], edges["v"]], np.r_[edges["v"], edges["u"]])),
+        shape=(n, n),
+    )
+    x0 = np.random.default_rng(TRACE_SEED).integers(0, PCD_PARAMS["k"] + 1, size=n)
+    rec = RecordingRNG(TRACE_SEED + 1)
+    x, obj, n_iter = _local_search_sparse(A, n, rng=rec, x0=x0, **PCD_PARAMS)
+    sweeps = len(rec.orders)
+    trace = pa.table({
+        "node": np.arange(n, dtype=np.int64),
+        "x0": x0.astype(np.int64),
+        "x": np.asarray(x, dtype=np.int64),
+        **{f"order_{s}": rec.orders[s].astype(np.int64) for s in range(sweeps)},
+    }).replace_schema_metadata({"objective": repr(float(obj)), "n_iter": str(n_iter),
+                                "sweeps": str(sweeps)})
+
+    labels_idx = list(range(n))
+    with contextlib.redirect_stdout(io.StringIO()):
+        res = run_pcd(A, [str(i) for i in labels_idx], n_restarts=RUN_RESTARTS, seed=RUN_SEED,
+                      k=PCD_PARAMS["k"], alpha=PCD_PARAMS["alpha"], beta=PCD_PARAMS["beta"],
+                      max_iter=PCD_PARAMS["max_iter"])
+    run = pa.table({"node": np.arange(n, dtype=np.int64), "x": np.asarray(res.x, dtype=np.int64)})
+    run = run.replace_schema_metadata({"objective": repr(float(res.objective)),
+                                       "n_restarts": str(RUN_RESTARTS)})
+    return trace, run
+
+
 def write_arrow(table: pa.Table, path: Path) -> None:
     with pa.OSFile(str(path), "wb") as sink, ipc.new_file(sink, table.schema) as w:
         w.write_table(table)
@@ -106,6 +160,13 @@ def main() -> None:
         write_arrow(table, ref_dir / f"{net_id}.axis_roles.arrow")
         print(f"{net_id}: {len(labels)} nodes, {len(edges)} edges, "
               f"lambda_1={scalars['lambda_1']:.4f}, kappa={scalars['kappa']:.4f}")
+
+        trace, run = pcd_reference(edges, labels)
+        pcd_meta = {"thesis_commit": commit, **{k: repr(v) for k, v in PCD_PARAMS.items()}}
+        write_arrow(trace.replace_schema_metadata({**pcd_meta, **trace.schema.metadata}),
+                    ref_dir / f"{net_id}.pcd_trace.arrow")
+        write_arrow(run.replace_schema_metadata({**pcd_meta, **run.schema.metadata}),
+                    ref_dir / f"{net_id}.pcd_run.arrow")
 
 
 if __name__ == "__main__":
