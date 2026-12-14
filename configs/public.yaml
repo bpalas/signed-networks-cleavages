@@ -1,6 +1,9 @@
 sources:
   social: data/raw/social
   biology: data/raw/biology
+  aref2018: data/interim/aref2018/Biological Networks
+archives:
+  aref2018: https://ndownloader.figshare.com/files/21172485
 networks:
   - network_id: bitcoin-otc
     reader: snap_bitcoin
@@ -10,6 +13,18 @@ networks:
     reader: snap_bitcoin
     source_file: soc-sign-bitcoinalpha.csv.gz
     domain: social
+  - network_id: bitcoin-otc-gallo
+    reader: snap_bitcoin
+    source_file: soc-sign-bitcoinotc.csv.gz
+    domain: social
+    symmetrization: negative_wins
+    largest_component: true
+  - network_id: bitcoin-alpha-gallo
+    reader: snap_bitcoin
+    source_file: soc-sign-bitcoinalpha.csv.gz
+    domain: social
+    symmetrization: negative_wins
+    largest_component: true
   - network_id: wiki-rfa
     reader: snap_rfa
     source_file: wiki-RfA.txt.gz
@@ -25,3 +40,31 @@ networks:
     reader: collectri
     source_file: collectri-human-omnipath.tsv
     domain: biology
+  - network_id: aref-ecoli
+    reader: edge_list
+    source_file: ecoli_symm.txt
+    domain: biology
+    source_dir: aref2018
+    symmetrization: negative_wins
+    largest_component: true
+  - network_id: aref-macrophage
+    reader: edge_list
+    source_file: macrophage_symm.txt
+    domain: biology
+    source_dir: aref2018
+    symmetrization: negative_wins
+    largest_component: true
+  - network_id: aref-egfr
+    reader: edge_list
+    source_file: EGFR_symm.txt
+    domain: biology
+    source_dir: aref2018
+    symmetrization: negative_wins
+    largest_component: true
+  - network_id: aref-yeast
+    reader: edge_list
+    source_file: yeast_symm.txt
+    domain: biology
+    source_dir: aref2018
+    symmetrization: negative_wins
+    largest_component: true

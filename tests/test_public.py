@@ -2,7 +2,7 @@ import gzip
 
 import pandas as pd
 
-from signed_roles.builders.public import collapse_directed, read_snap_rfa
+from signed_roles.builders.public import collapse_directed, largest_component, read_snap_rfa
 
 
 def test_collapse_sums_directions_and_drops_cancelling_pairs():
@@ -36,3 +36,22 @@ def test_read_snap_rfa_drops_neutral_and_parses_year(tmp_path):
     edges, labels, _ = collapse_directed(records, by_period=False)
     assert len(records) == 3
     assert len(edges) == 2
+
+
+def test_negative_wins_makes_conflicting_pairs_negative():
+    records = pd.DataFrame({
+        "src": ["a", "b", "a", "c"],
+        "dst": ["b", "a", "c", "a"],
+        "value": [5, -1, 2, 3],
+        "year": [0, 0, 0, 0],
+    })
+    edges, labels, _ = collapse_directed(records, by_period=False, rule="negative_wins")
+    pairs = {(labels[u], labels[v]): s for u, v, s in edges[["u", "v", "sign"]].itertuples(index=False)}
+    assert pairs == {("a", "b"): -1, ("a", "c"): 1}
+
+
+def test_largest_component_drops_small_islands_and_relabels():
+    edges = pd.DataFrame({"u": [0, 1, 3], "v": [1, 2, 4], "sign": [1, -1, 1], "weight": 1.0, "t": 0})
+    kept, labels = largest_component(edges, ["a", "b", "c", "d", "e"])
+    assert labels == ["a", "b", "c"]
+    assert sorted(zip(kept["u"], kept["v"])) == [(0, 1), (1, 2)]

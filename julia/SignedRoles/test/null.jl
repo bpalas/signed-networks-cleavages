@@ -112,3 +112,28 @@ end
     vals_d = eigvals(Symmetric(Matrix(bethe_hessian(big))))[1:3]
     @test vals_k ≈ vals_d atol = 1e-6
 end
+
+@testset "triangle counts by sign pattern" begin
+    rng = MersenneTwister(4)
+    T = random_topology(rng, 60, 12)
+    A = copy(T)
+    rows = rowvals(A)
+    for j in 1:60, idx in nzrange(A, j)
+        i = rows[idx]
+        i < j || continue
+        s = rand(rng) < 0.6 ? 1.0 : -1.0
+        A[i, j] = s
+        A[j, i] = s
+    end
+    brute = Dict(3 => 0, 1 => 0, -1 => 0, -3 => 0)
+    M = Matrix(A)
+    for i in 1:60, j in i+1:60, k in j+1:60
+        if M[i, j] != 0 && M[j, k] != 0 && M[i, k] != 0
+            brute[Int(M[i, j] + M[j, k] + M[i, k])] += 1
+        end
+    end
+    t = triangle_counts(A)
+    @test (t.ppp, t.ppn, t.pnn, t.nnn) == (brute[3], brute[1], brute[-1], brute[-3])
+    g = global_sign_null(A)
+    @test all(nonzeros(g.q) .≈ count(>(0), nonzeros(A)) / nnz(A))
+end

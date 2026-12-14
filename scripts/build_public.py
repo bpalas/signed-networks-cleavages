@@ -15,8 +15,9 @@ def main() -> None:
     spec = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     for entry in spec["networks"]:
         cfg = PublicNetworkConfig(**entry)
-        raw_dir = ROOT / spec["sources"][cfg.domain]
-        source = json.loads((raw_dir / f"{cfg.source_file}.source.json").read_text(encoding="utf-8"))["url"]
+        raw_dir = ROOT / spec["sources"][cfg.source_dir or cfg.domain]
+        record = raw_dir / f"{cfg.source_file}.source.json"
+        source = json.loads(record.read_text(encoding="utf-8"))["url"] if record.exists() else spec["archives"][cfg.source_dir]
         network, periods = build_public_network(cfg, raw_dir, source)
         out_dir = DATA_PROCESSED / cfg.domain
         path = network.write(out_dir)

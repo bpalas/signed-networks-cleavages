@@ -197,3 +197,39 @@ function log_degree_split(degree::AbstractVector{<:Real})
     end
     return z .>= cut
 end
+
+"""Fixed-topology null with one global sign probability, P(+) = L+/L (SRGM-FT of
+Gallo et al. 2024)."""
+function global_sign_null(signs::SparseMatrixCSC{Float64,Int})
+    p = count(>(0), nonzeros(signs)) / nnz(signs)
+    q = copy(signs)
+    fill!(nonzeros(q), p)
+    return SignedNull(signs, q, fill(NaN, size(signs, 1)), mirror_index(signs), 0.0, 0)
+end
+
+"""Triangle counts by sign pattern: (+++, ++-, +--, ---)."""
+function triangle_counts(signs::SparseMatrixCSC{Float64,Int})
+    P = dropzeros(max.(signs, 0.0))
+    N = dropzeros(max.(-signs, 0.0))
+    PP, NN = P * P, N * N
+    ppp = sum(PP .* P) / 6
+    ppn = sum(PP .* N) / 2
+    pnn = sum(NN .* P) / 2
+    nnn = sum(NN .* N) / 6
+    return (ppp = ppp, ppn = ppn, pnn = pnn, nnn = nnn)
+end
+
+"""z-scores of triangle counts and of the strong and weak degrees of
+frustration against `null`, by sampling."""
+function triangle_zscores(null::SignedNull; reps = 200, seed = 1)
+    stat(t) = (t.ppp, t.ppn, t.pnn, t.nnn,
+        (t.nnn + t.ppn) / (t.ppp + t.pnn + t.nnn + t.ppn),
+        t.ppn / (t.ppp + t.pnn + t.nnn + t.ppn))
+    observed = collect(stat(triangle_counts(null.signs)))
+    rng = Random.Xoshiro(seed)
+    samples = reduce(hcat, [collect(stat(triangle_counts(sample_signs(null, rng)))) for _ in 1:reps])
+    mu = vec(mean(samples; dims = 2))
+    sd = vec(std(samples; dims = 2))
+    names = (:ppp, :ppn, :pnn, :nnn, :sdof, :wdof)
+    return (observed = NamedTuple{names}(Tuple(observed)), z = NamedTuple{names}(Tuple((observed .- mu) ./ sd)))
+end
