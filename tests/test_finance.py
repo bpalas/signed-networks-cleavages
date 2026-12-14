@@ -85,3 +85,14 @@ def test_build_correlation_network_by_semester():
     assert sorted(network.edges["t"].unique()) == [0, 1, 2, 3]
     assert (periods["frac_negative"] > 0.3).all()
     assert network.meta["market_mode_removed"] == "True"
+
+
+def test_top_k_keeps_fixed_number_of_strongest_pairs():
+    rng = np.random.default_rng(0)
+    returns = rng.standard_normal((200, 8))
+    returns[:, 1] = returns[:, 0] + 0.1 * rng.standard_normal(200)
+    returns[:, 3] = -returns[:, 2] + 0.1 * rng.standard_normal(200)
+    edges = correlation_edges(returns, 0.05, False, top_k=2)
+    assert len(edges) == 2
+    assert set(zip(edges["u"], edges["v"])) == {(0, 1), (2, 3)}
+    assert sorted(edges["sign"]) == [-1, 1]

@@ -18,3 +18,22 @@ networks:
     correction: bonferroni
     alpha: 0.01
     start: "1990-01-01"
+  - network_id: ff49-semester-top150
+    window: 6MS
+    min_days: 100
+    remove_market_mode: true
+    top_k: 150
+    start: "1990-01-01"
+  - network_id: ff49-quarter-1990-2026
+    window: 3MS
+    min_days: 50
+    remove_market_mode: true
+    correction: fdr
+    alpha: 0.05
+    start: "1990-01-01"
+  - network_id: ff49-quarter-top150
+    window: 3MS
+    min_days: 50
+    remove_market_mode: true
+    top_k: 150
+    start: "1990-01-01"

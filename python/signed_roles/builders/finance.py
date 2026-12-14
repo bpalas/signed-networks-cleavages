@@ -29,6 +29,7 @@ class CorrelationNetworkConfig:
     alpha: float = 0.05
     start: str | None = None
     end: str | None = None
+    top_k: int | None = None
 
 
 def read_french_daily(path: Path, section: int = 0) -> pd.DataFrame:
@@ -79,7 +80,11 @@ def significant_pairs(pvals: np.ndarray, alpha: float, correction: str) -> np.nd
 
 
 def correlation_edges(
-    returns: np.ndarray, alpha: float, market_removed: bool, correction: str = "fdr"
+    returns: np.ndarray,
+    alpha: float,
+    market_removed: bool,
+    correction: str = "fdr",
+    top_k: int | None = None,
 ) -> pd.DataFrame:
     n_days, n_assets = returns.shape
     corr = np.corrcoef(returns, rowvar=False)
@@ -90,7 +95,13 @@ def correlation_edges(
     dof = n_days - 3 - int(market_removed)
     z = np.arctanh(r) * np.sqrt(max(dof, 1))
     pvals = 2 * stats.norm.sf(np.abs(z))
-    keep = significant_pairs(pvals, alpha, correction)
+    if top_k is None:
+        keep = significant_pairs(pvals, alpha, correction)
+    else:
+        # Fixed density: every window keeps the same number of edges, so
+        # spectral statistics are comparable across windows.
+        keep = np.zeros(len(r), dtype=bool)
+        keep[np.argsort(-np.abs(r), kind="stable")[:top_k]] = True
     return pd.DataFrame(
         {
             "u": iu[keep],
@@ -114,7 +125,7 @@ def build_correlation_network(
         values = chunk.to_numpy()
         if cfg.remove_market_mode:
             values = remove_market_mode(values)
-        edges = correlation_edges(values, cfg.alpha, cfg.remove_market_mode, cfg.correction)
+        edges = correlation_edges(values, cfg.alpha, cfg.remove_market_mode, cfg.correction, cfg.top_k)
         edges["t"] = len(periods)
         frames.append(edges)
         periods.append(
@@ -136,7 +147,7 @@ def build_correlation_network(
         "builder": "signed_roles.builders.finance",
         "window": cfg.window,
         "market_mode_removed": str(cfg.remove_market_mode),
-        "edge_filter": f"fisher-z {cfg.correction} alpha={cfg.alpha}",
+        "edge_filter": f"top {cfg.top_k} by |r|" if cfg.top_k else f"fisher-z {cfg.correction} alpha={cfg.alpha}",
     }
     network = SignedNetwork.from_edges(pd.concat(frames, ignore_index=True), labels, meta)
     return network, pd.DataFrame(periods)
