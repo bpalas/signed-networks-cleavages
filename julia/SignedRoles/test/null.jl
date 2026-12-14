@@ -98,3 +98,17 @@ end
     # planted-200 has a clear axis, far above what degree-matched signs produce.
     @test only(last.(metric("lambda_1_null_z"))) > 3
 end
+
+@testset "signed Bethe Hessian recovers planted factions" begin
+    A = active_graph(load_network(joinpath(PARITY_DIR, "graphs", "planted-200.edges.arrow"))).signs
+    vals, vecs = bethe_smallest(A; k = 2)
+    @test vals[1] < 0
+    @test issorted(vals)
+    x_bh = sides(vecs[:, 1])
+    x_axis = sides(leading_eigen(A)[3])
+    @test max(mean(x_bh .== x_axis), mean(x_bh .== -x_axis)) > 0.9
+    big = random_topology(MersenneTwister(2), 2500, 8)
+    vals_k, _ = bethe_smallest(big; k = 3)
+    vals_d = eigvals(Symmetric(Matrix(bethe_hessian(big))))[1:3]
+    @test vals_k ≈ vals_d atol = 1e-6
+end

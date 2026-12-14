@@ -99,9 +99,36 @@ de estas redes. Sigue siendo posible que un operador que no se localiza
 (Bethe Hessian signado o laplaciano normalizado) encuentre estructura de
 bloques que la matriz de adyacencia no ve.
 
+## Bethe Hessian signado (2026-12-14)
+
+`julia/SignedRoles/src/bethe.jl`: H(r) = (r²−1)I − rA + D, r = √(⟨d²⟩/⟨d⟩ − 1)
+(Saade, Krzakala y Zdeborová 2014; forma signada del modelo de bloques
+censurado `[verificar]`). Se compara el menor valor propio μ_min observado con
+el de muestras del nulo (30; 10 en n=50.000), con el mismo r.
+
+| Red | μ_min observado | μ_min nulo (media ± de) | Exceso relativo | PR/n (BH / adyacencia) | Acuerdo de lados con el eje |
+|---|---|---|---|---|---|
+| Sintético n=1.000 | −27,4 | −0,7 ± 1,5 | — (nulo ≈ 0) | 0,128 / 0,054 | 0,94 |
+| Sintético n=50.000 | −115,0 | −0,1 ± 0,2 | — (nulo ≈ 0) | 0,076 / 0,012 | 0,96 |
+| Bitcoin OTC | −220,1 | −197,6 ± 1,8 | 11 % | 0,035 / 0,017 | 0,99 |
+| Bitcoin Alpha | −169,5 | −162,9 ± 1,2 | 4 % | 0,043 / 0,025 | 1,00 |
+| Wikipedia RfA | −1.074 | −1.056 ± 3,3 | 1,7 % | 0,057 / 0,031 | 0,99 |
+| CollecTRI | −1.426 | −1.352 ± 6,6 | 5,5 % | 0,026 / 0,017 | 0,99 |
+
+Exceso relativo = (μ_nulo − μ_obs) / |μ_nulo|. Recuperación de bloques en el
+sintético: Bethe Hessian 0,856 y 0,890 frente a eje 0,819 y 0,870.
+
+**Lectura.** El Bethe Hessian se localiza menos (PR/n 1,5-6 veces mayor) y
+recupera algo mejor los bloques plantados, pero confirma lo mismo: en el
+sintético el nulo no tiene estructura (μ_min ≈ 0) y el observado sí; en las
+redes públicas el nulo ya produce valores propios muy negativos (la
+heterogeneidad de grados y signos basta) y lo observado los supera solo en
+2-11 %, con el mismo orden que el cociente λ₁/λ₁ nulo (OTC > CollecTRI >
+Alpha > RfA). La partición coincide con la del eje en 99-100 %. La debilidad
+del eje frente al nulo no depende del operador.
+
 ## Siguiente
 
-- Repetir con un operador no localizante (Bethe Hessian signado).
 - Comparar con los resultados publicados de Gallo et al. en redes comunes
   (Bitcoin, Wikipedia, redes génicas) para validar el nulo `[verificar cuáles
   usaron]`.
