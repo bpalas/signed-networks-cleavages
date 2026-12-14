@@ -1,5 +1,8 @@
 using Test
 using Arrow
+using LinearAlgebra
+using Random
+using SparseArrays
 using SignedRoles
 
 function write_network(dir; u, v, sign, t, n_nodes)
@@ -44,3 +47,39 @@ end
         @test all(==(-1), out.node)
     end
 end
+
+@testset "Krylov path matches dense eigen" begin
+    rng = MersenneTwister(1)
+    n = 2500
+    B = sprand(rng, n, n, 4 / n)
+    B.nzval .= ifelse.(rand(rng, length(B.nzval)) .< 0.5, -1.0, 1.0)
+    A = triu(B, 1) + triu(B, 1)'
+    l1, l2, u = leading_eigen(A)
+    F = eigen(Symmetric(Matrix(A)))
+    @test l1 ≈ F.values[end] rtol = 1e-8
+    @test l2 ≈ F.values[end-1] rtol = 1e-8
+    @test abs(dot(u, F.vectors[:, end])) ≈ 1 atol = 1e-6
+end
+
+@testset "axis_roles op on a two-faction graph" begin
+    mktempdir() do dir
+        u = Int[]; v = Int[]; s = Int[]
+        for i in 0:9, j in i+1:9
+            push!(u, i); push!(v, j); push!(s, (i < 5) == (j < 5) ? 1 : -1)
+        end
+        write_network(dir; u, v, sign = s, t = zeros(Int, length(u)), n_nodes = 10)
+        manifest = joinpath(dir, "manifest.json")
+        write(manifest, """{"batch_id": "b", "output": "out.arrow",
+            "tasks": [{"task_id": "t0", "network": "toy.edges.arrow", "op": "axis_roles", "params": {}}]}""")
+        out = Arrow.Table(run_manifest(manifest; root = dir))
+        get_metric(m) = [(n, val) for (n, met, val) in zip(out.node, out.metric, out.value) if met == m]
+        net_level = Dict(m => val for (n, m, val) in zip(out.node, out.metric, out.value) if n == -1)
+        @test net_level["kappa"] ≈ 1.0
+        side = Dict(get_metric("side"))
+        @test length(unique(side[n] for n in 0:4)) == 1
+        @test side[0] == -side[5]
+        @test all(val ≈ 1.0 for (_, val) in get_metric("p_norm"))
+    end
+end
+
+include("parity.jl")

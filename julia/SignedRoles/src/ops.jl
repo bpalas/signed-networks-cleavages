@@ -23,6 +23,39 @@ function op_summary(net::SignedNetwork, params, emit)
     return nothing
 end
 
+param(params, key::Symbol, default) = haskey(params, key) ? params[key] : default
+
+function axis_roles(net::SignedNetwork, period::Int, params, emit)
+    graph = active_graph(net)
+    A = param(params, :weighted, false) ? graph.weighted : graph.signs
+    lambda_1, lambda_2, u = leading_eigen(A)
+    x = sides(u)
+    plane = plane_roles(graph.signs, x; min_deg = Int(param(params, :min_deg, 5)))
+    emit(period, NETWORK_LEVEL, "n_active_nodes", Float64(length(graph.nodes)))
+    emit(period, NETWORK_LEVEL, "lambda_1", lambda_1)
+    emit(period, NETWORK_LEVEL, "lambda_2", lambda_2)
+    emit(period, NETWORK_LEVEL, "kappa", kappa(lambda_1, lambda_2))
+    for (i, node) in enumerate(graph.nodes)
+        emit(period, node, "u", u[i])
+        emit(period, node, "side", Float64(x[i]))
+        emit(period, node, "degree", plane.degree[i])
+        plane.eligible[i] || continue
+        emit(period, node, "p_obs", plane.p[i])
+        emit(period, node, "g", plane.g[i])
+        emit(period, node, "p_norm", plane.p_norm[i])
+        emit(period, node, "role", Float64(ROLE_CODES[plane.roles[i]]))
+    end
+    return nothing
+end
+
+function op_axis_roles(net::SignedNetwork, params, emit)
+    for p in periods(net)
+        axis_roles(slice(net, p), p, params, emit)
+    end
+    return nothing
+end
+
 const OPS = Dict{String,Function}(
     "summary" => op_summary,
+    "axis_roles" => op_axis_roles,
 )
