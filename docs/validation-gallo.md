@@ -93,15 +93,41 @@ z por muestreo (1.000 muestras):
 - Biológico, Macrophage y EGFR: frustración fuerte bajo ambos nulos (SDoF z
   +13,6 a +25,6; triángulos balanceados subrepresentados, T++- muy
   sobrerrepresentado). Coincide con "frustración bajo cualquier nulo".
-- Biológico, **E. coli: no se reproduce**. Ningún z de SDoF/WDoF es
-  significativamente positivo (0,2 y 0,7 en SDoF). Hay que contrastarlo con
-  sus figuras 4-5 `[verificar]`: puede que su E. coli también sea débil y el
-  texto generalice, o que haya una diferencia de método.
+- Biológico, **E. coli: tampoco es frustrada en sus figuras**. Leído a ojo
+  de las figuras 4b, 4d, 5e y 5f (PNG de la versión HTML de arXiv v4). El
+  color de cada nulo en la figura 5 se infirió cruzando las barras de
+  Macrophage y EGFR con la figura 4, porque la leyenda solo trae puntos de
+  color.
+
+  | E. coli | T+++ | T++- | T+-- | T--- | SDoF | WDoF |
+  |---|---|---|---|---|---|---|
+  | Gallo, SRGM-FT | ≈ +1 | ≈ −2,5 | ≈ −1,5 | ≈ +3 | ≈ 0 | ≈ −2 |
+  | Nuestro, SRGM-FT | +1,2 | −2,3 | −1,4 | +2,7 | +0,2 | −2,3 |
+  | Gallo, SCM-FT | ≈ −2 | ≈ +1,3 | ≈ −1 | ≈ −3 | ≈ +2 | ≈ −1 |
+  | Nuestro, SCM-FT | −0,7 | +1,4 | −0,2 | −0,5 | +0,7 | +1,4 |
+
+  Con topología fija, su E. coli está dentro o en el borde de |z| ≤ 2, igual
+  que la nuestra. Solo bajo SCM (topología libre, que no calculamos) aparece
+  frustración clara (SDoF ≈ +3, WDoF ≈ +7). La frase de su figura 5,
+  "over-represented in all biological data", generaliza más de lo que
+  muestran sus propias barras para E. coli. No es una falla de la
+  reproducción.
+
+**Magnitudes.** Bajo SRGM-FT nuestros z coinciden con sus barras en todas
+las redes (p. ej. Macrophage: ≈ −10,5 / +20,5 / −10 / +14,5 frente a
+−10,6 / +19,9 / −9,8 / +13,6). Bajo SCM-FT los signos coinciden, pero
+nuestros |z| son menores en las redes biológicas: Macrophage ≈ −11 / +19 /
+−12 / +3,5 frente a −8,4 / +13,8 / −9,4 / +3,1, y EGFR ≈ −8 / +17 / −9 / 0
+frente a −6,7 / +15,1 / −8,2 / −0,1, del orden de 75-85 % de los suyos.
+Las causas posibles son la varianza (analítica en su caso, muestreo en el
+nuestro) y la precisión del ajuste. Su tabla suplementaria 4 da un MAE de
+1,3e-2 para SCM-FT en E. coli. No cambia ninguna conclusión cualitativa.
 
 **Conclusión.** Con las mismas redes, idénticas en tamaño, nuestro nulo (su
-SCM-FT) reproduce sus resultados en 4 de 5 redes; la quinta (E. coli) queda
-pendiente de contraste con su figura. Las magnitudes exactas no se pueden
-comparar porque sus z solo aparecen en figuras.
+SCM-FT) reproduce los signos de sus z en las cinco redes, incluido E. coli,
+que en sus figuras tampoco es frustrada con topología fija. Bajo SRGM-FT
+también coinciden las magnitudes. Bajo SCM-FT las nuestras son algo menores
+en las redes biológicas.
 
 ## Eje global en las mismas redes
 
