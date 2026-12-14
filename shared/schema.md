@@ -68,6 +68,13 @@ One long-format table per batch.
 | `axis_roles` | `weighted` (bool, default false), `min_deg` (int, default 5) | `n_active_nodes`, `lambda_1`, `lambda_2`, `kappa` | `u`, `side`, `degree`; eligible nodes also `p_obs`, `g`, `p_norm`, `role` |
 | `pcd_roles` | `weighted`, `min_deg`, `alpha` (1.0), `beta` (0.01), `n_restarts` (5), `max_iter` (50), `seed` (42), `init_axis` (bool, false) | `n_active_nodes`, `pcd_objective`, `n_block_pos`, `n_block_neg`, `n_neutral` | `block` (-1, 0, +1), `degree`; eligible nodes also `p_obs`, `g`, `p_norm`, `role` |
 
+Both role ops accept `null_reps` (int, default 0: off), `null_alpha` (0.05)
+and `null_lambda_reps` (0). With `null_reps > 0` they also emit network-level
+`null_fit_error` and, per eligible node, `purity_pvalue` and `role_null` (same
+codes as `role`; log-degree split times purity test against the fixed-topology
+max-entropy signed null). With `null_lambda_reps > 1` they emit
+`lambda_1_null_mean` and `lambda_1_null_z`.
+
 `beta` is not scale-invariant: the entry threshold of a block grows with its
 size (thesis D14), so large networks need `beta` of order `1/n`
 (see `docs/validation-roles.md`).

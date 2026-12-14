@@ -25,6 +25,37 @@ end
 
 param(params, key::Symbol, default) = haskey(params, key) ? params[key] : default
 
+"""Null-based roles: high degree from a log-degree split, high purity from a
+one-sided test of p(i) against the fixed-topology signed null (sides fixed).
+Optionally compares lambda_1 against null samples (z-score)."""
+function emit_null_roles(graph, A, x, plane, params, period, emit)
+    reps = Int(param(params, :null_reps, 0))
+    reps > 0 || return nothing
+    null = fit_signed_null(graph.signs)
+    emit(period, NETWORK_LEVEL, "null_fit_error", null.max_error)
+    seed = Int(param(params, :seed, 42))
+    pv = purity_pvalues(null, x; reps, seed)
+    e = findall(plane.eligible)
+    hi_deg = falses(length(x))
+    hi_deg[e] = log_degree_split(plane.degree[e])
+    hi_pur = pv .< Float64(param(params, :null_alpha, 0.05))
+    for i in e
+        role = hi_deg[i] ? (hi_pur[i] ? "organizer" : "disputed") :
+                           (hi_pur[i] ? "loyal_periphery" : "marginal")
+        emit(period, graph.nodes[i], "purity_pvalue", pv[i])
+        emit(period, graph.nodes[i], "role_null", Float64(ROLE_CODES[role]))
+    end
+    lambda_reps = Int(param(params, :null_lambda_reps, 0))
+    if lambda_reps > 1
+        rng = Random.Xoshiro(seed)
+        samples = [leading_eigen(sample_signs(null, rng))[1] for _ in 1:lambda_reps]
+        lambda_1 = leading_eigen(graph.signs)[1]
+        emit(period, NETWORK_LEVEL, "lambda_1_null_mean", mean(samples))
+        emit(period, NETWORK_LEVEL, "lambda_1_null_z", (lambda_1 - mean(samples)) / std(samples))
+    end
+    return nothing
+end
+
 function axis_roles(net::SignedNetwork, period::Int, params, emit)
     graph = active_graph(net)
     A = param(params, :weighted, false) ? graph.weighted : graph.signs
@@ -45,6 +76,7 @@ function axis_roles(net::SignedNetwork, period::Int, params, emit)
         emit(period, node, "p_norm", plane.p_norm[i])
         emit(period, node, "role", Float64(ROLE_CODES[plane.roles[i]]))
     end
+    emit_null_roles(graph, A, x, plane, params, period, emit)
     return nothing
 end
 
@@ -78,6 +110,7 @@ function pcd_roles(net::SignedNetwork, period::Int, params, emit)
         emit(period, node, "p_norm", plane.p_norm[i])
         emit(period, node, "role", Float64(ROLE_CODES[plane.roles[i]]))
     end
+    emit_null_roles(graph, A, x, plane, params, period, emit)
     return nothing
 end
 

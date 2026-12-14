@@ -3,6 +3,7 @@ using Arrow
 using LinearAlgebra
 using Random
 using SparseArrays
+using Statistics
 using SignedRoles
 
 function write_network(dir; u, v, sign, t, n_nodes)
@@ -83,3 +84,5 @@ end
 end
 
 include("parity.jl")
+
+include("null.jl")
