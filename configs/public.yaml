@@ -1,0 +1,27 @@
+sources:
+  social: data/raw/social
+  biology: data/raw/biology
+networks:
+  - network_id: bitcoin-otc
+    reader: snap_bitcoin
+    source_file: soc-sign-bitcoinotc.csv.gz
+    domain: social
+  - network_id: bitcoin-alpha
+    reader: snap_bitcoin
+    source_file: soc-sign-bitcoinalpha.csv.gz
+    domain: social
+  - network_id: wiki-rfa
+    reader: snap_rfa
+    source_file: wiki-RfA.txt.gz
+    domain: social
+  - network_id: wiki-rfa-yearly
+    reader: snap_rfa
+    source_file: wiki-RfA.txt.gz
+    domain: social
+    period: year
+    min_year: 2004
+    max_year: 2013
+  - network_id: collectri-human
+    reader: collectri
+    source_file: collectri-human-omnipath.tsv
+    domain: biology
