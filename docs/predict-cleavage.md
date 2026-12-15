@@ -101,9 +101,16 @@ Errores del modelo Δ + log n:
   comparten el nulo. Δ es local (triángulos) y el eje es espectral (global),
   pero no son independientes.
 
+## Actualización: tamaño frente a dominio
+
+El experimento de subgrafos (`docs/subgraphs.md`) descarta la explicación
+por tamaño del punto 2. Vecindarios de 25 a 3.200 nodos de Slashdot,
+Epinions y Wikipedia RfA no muestran eje y tienen un Δ aún menor; el Senado
+conserva el eje con 25 nodos. El efecto de log n es un confusor de dominio:
+lo que predice el eje es la magnitud de Δ, ligada al tipo de relación.
+
 ## Siguiente
 
-- Muestrear subgrafos de tamaño creciente dentro de una misma red (Senado,
-  Slashdot) para ver si el eje desaparece al crecer n con Δ fijo. Separa el
-  tamaño del dominio.
+- Una red política grande, para cerrar el sentido inverso del experimento
+  de tamaño.
 - Validar Δ ≈ β³ en la grilla sintética agregando el cálculo de triángulos.
