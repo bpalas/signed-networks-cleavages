@@ -1,0 +1,37 @@
+raw_root: data/raw/netzschleuder
+networks:
+  # Political controls
+  - {network_id: us-senate-cosponsorship, collection: us_congress, domain: politics, relation: "co-sponsorship backbone (SDSM)", sign_column: weight, net_pattern: "S\\d+", period: file, label_column: name}
+  - {network_id: us-senate-rollcall, collection: us_rollcall, domain: politics, relation: "roll-call agreement above (+) or below (-) one half", sign_column: weight, sign_mode: threshold, threshold: 0.5, period: file, label_column: icpsr}
+  - {network_id: convote-mentions, collection: convote_mentions, domain: politics, relation: "House floor debate mentions", sign_column: sign}
+  - {network_id: slovene-parties, collection: slovene_parties, domain: politics, relation: "parliamentary party similarity", sign_column: weight, label_column: name}
+  # Online social
+  - {network_id: slashdot-zoo, collection: slashdot_zoo, domain: social, relation: "friend/foe", sign_column: weight}
+  - {network_id: slashdot-090221, collection: signed_social_media, domain: social, relation: "friend/foe", sign_column: sign, nets: [slashdot090221]}
+  - {network_id: epinions, collection: signed_social_media, domain: social, relation: "trust/distrust", sign_column: sign, nets: [epinions]}
+  - {network_id: wiki-elec, collection: elec, domain: social, relation: "adminship votes", sign_column: weight}
+  - {network_id: wiki-users, collection: wiki_users, domain: social, relation: "editor agreement/disagreement", sign_column: weight}
+  - {network_id: wikiconflict, collection: wikiconflict, domain: social, relation: "edit agreement/revert", sign_column: weight}
+  - {network_id: reddit-hyperlinks, collection: reddit_hyperlinks, domain: social, relation: "subreddit link sentiment", sign_column: sign, nets: [hyperlinks], label_column: name}
+  - {network_id: lemmy-blocks, collection: fedivertex, domain: social, relation: "instance federation (+) or block (-)", sign_column: weight, period: file, label_column: host}
+  # Offline social (small groups)
+  - {network_id: new-guinea-tribes, collection: new_guinea_tribes, domain: small_groups, relation: "alliance/enmity", sign_column: weight}
+  - {network_id: sampson-monastery, collection: sampson_monastery, domain: small_groups, relation: "liking/disliking", sign_column: weight, nets: [longitudinal], period: time, time_column: time, label_column: name}
+  - {network_id: newcomb-fraternity, collection: newcomb_fraternity, domain: small_groups, relation: "preference ranking, signed in week 15 only", sign_column: sign, nets: [signed_week15]}
+  - {network_id: flying-teams, collection: flying_teams, domain: small_groups, relation: "pilot preference", sign_column: sign, label_column: name}
+  - {network_id: eastern-college, collection: signed_social_relations, domain: small_groups, relation: "liking/disliking", sign_column: sign, nets: [eastern_college]}
+  - {network_id: collins-acquaintance, collection: collins_philosophers, domain: small_groups, relation: "philosopher acquaintance (ally/rival)", sign_column: value, nets: [acquaintance], label_column: name}
+  - {network_id: collins-master-pupil, collection: collins_philosophers, domain: small_groups, relation: "master-pupil (ally/rival)", sign_column: value, nets: [master_pupil], label_column: name}
+  # Competition
+  - {network_id: chess, collection: chess, domain: competition, relation: "game outcome (white win +, black win -)", sign_column: weight}
+  - {network_id: football-be1-2016, collection: football_league_results, domain: competition, relation: "goal difference", sign_column: goal_difference, nets: [be1_2016]}
+  - {network_id: football-de1-2016, collection: football_league_results, domain: competition, relation: "goal difference", sign_column: goal_difference, nets: [de1_2016]}
+  - {network_id: football-fr1-2016, collection: football_league_results, domain: competition, relation: "goal difference", sign_column: goal_difference, nets: [fr1_2016]}
+  - {network_id: football-uk1-2013, collection: football_league_results, domain: competition, relation: "goal difference", sign_column: goal_difference, nets: [uk1_2013]}
+  # Biology
+  - {network_id: trrust-human, collection: trrust, domain: biology, relation: "TF activation/repression", sign_column: sign, nets: [human], label_column: name}
+  - {network_id: trrust-mouse, collection: trrust, domain: biology, relation: "TF activation/repression", sign_column: sign, nets: [mouse], label_column: name}
+  - {network_id: omnipath, collection: omnipath, domain: biology, relation: "consensus stimulation/inhibition", sign_column: consensus_stimulation, sign_mode: consensus, label_column: name}
+  - {network_id: cranium-males, collection: human_cranium, domain: biology, relation: "measurement correlation", sign_column: weight, nets: [males]}
+  - {network_id: cranium-females, collection: human_cranium, domain: biology, relation: "measurement correlation", sign_column: weight, nets: [females]}
+  - {network_id: cranium-europe-males, collection: human_cranium, domain: biology, relation: "measurement correlation", sign_column: weight, nets: [europe_males]}
