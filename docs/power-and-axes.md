@@ -71,7 +71,37 @@ Lectura:
    λ_k obs / q95 > 1,1) o controlar la localización en hubs.
 3. FF49 tiene uno o dos ejes en la mayoría de los semestres.
 
+## Umbral de tamaño de efecto (2026-12-15)
+
+Además de superar el percentil 95 del nulo, cada valor propio debe superar
+la mediana del nulo en al menos 5 % (`AXES_EFFECT`, por defecto 1,05). El
+umbral sale de la calibración: con β = 0, la razón λ₁ / λ₁ nulo nunca
+superó 1,041 en las 487 redes sintéticas sin eje (percentil 99: 1,006–1,029
+según la fracción de aristas libres). Resultados en
+`results/2026-12-15-axes-effect/axes.csv` (no versionado).
+
+| Red | Aristas libres | Ejes sin umbral | Ejes con umbral | λ₁ / mediana nulo | λ₂ / mediana nulo |
+|---|---|---|---|---|---|
+| Senado | 84 % | 2 | 2 | 1,42 | 1,63 |
+| Wikipedia RfA | 84 % | 8 | **0** | 1,015 | 1,04 |
+| CollecTRI | 68 % | 5 | **0** | 1,04 | 1,17 |
+| Bitcoin Alpha | 37 % | 5 | **0** | 1,02 | 1,05 |
+| Bitcoin OTC | 40 % | 8 | 5 | 1,07 | 1,06 |
+| E. coli, EGFR, Macrophage, Yeast, CoW | 0–60 % | 0 | 0 | 0,92–1,01 | — |
+| FF49 semestre top-150 (73) | — | 1–2 en 60 | 1–2 en 56 | — | — |
+
+Lectura:
+
+1. **El umbral elimina los ejes espurios de las redes grandes.** Wikipedia
+   RfA, CollecTRI y Bitcoin Alpha pasan de 5–8 ejes a ninguno; el Senado y
+   FF49 casi no cambian.
+2. **Bitcoin OTC conserva 5 ejes**, con excesos de 6–7 %. Está en el límite
+   de potencia (40 % de aristas libres), así que no se interpreta todavía;
+   puede ser estructura de comunidades locales más que bandos.
+3. CollecTRI tiene λ₂ 17 % sobre el nulo pero λ₁ solo 4 %. El conteo exige
+   ejes consecutivos desde el primero y por eso da 0; un segundo eje sin
+   primero merece mirarse aparte.
+
 ## Pendiente
 
-- Fijar el umbral de tamaño de efecto para el conteo de ejes y repetirlo.
 - Calibrar el conteo con redes de k = 3 y 4 bandos plantados.

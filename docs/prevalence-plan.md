@@ -52,6 +52,8 @@ El eje principal supone dos bandos. Para k > 2:
 Cuando aparece el eje, decir qué separa: en FF49, qué industrias quedan en
 cada lado (cíclicas contra defensivas); en el Senado, partidos (falta la
 afiliación).
+Hecho para FF49: defensivas contra cíclicas y materias primas
+(`docs/finance-sides.md`).
 
 ## Orden sugerido
 
