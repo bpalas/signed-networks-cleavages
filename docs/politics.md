@@ -77,7 +77,8 @@ libres, es donde el test tiene potencia real, y ahí el eje es fuerte.
 **Consecuencia para el paper.** La potencia del test contra SCM-FT depende
 de la fracción de aristas libres, y hay que reportarla junto a cada
 resultado. Las redes sociales (Bitcoin, 40 %) y las financieras también
-deben leerse con esta cifra al lado.
+deben leerse con esta cifra al lado. Tabla para todas las redes en
+`docs/null-power.md`.
 
 ## Pendiente
 

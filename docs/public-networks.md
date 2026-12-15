@@ -60,6 +60,9 @@ PCD los roles cambian menos de 1 punto.
 - El nulo fija grados positivos por nodo; un efecto pequeño contra él no
   implica ausencia de balance estructural, sino que el balance que hay se
   explica en gran parte por heterogeneidad nodal.
+- La potencia del test depende de la fracción de aristas libres del nulo
+  (Bitcoin 31–40 %, Wikipedia RfA 84 %, CollecTRI 68 %, Yeast 0 %). Ver
+  `docs/null-power.md`.
 
 ## Localización del eje (2026-12-14)
 

@@ -86,6 +86,14 @@ semestre top-150 9/5/59.
    el cociente como medida de intensidad.
 4. 2008 sigue siendo el periodo más polarizado en todas las variantes.
 
+## Potencia del nulo (2026-12-15)
+
+Con filtro por umbral, las ventanas de crisis dejan más aristas libres en el
+nulo que las de calma (83 % contra 54 %): el efecto crisis se confunde con
+la potencia del test.
+Con densidad fija la libertad es igual en ambos regímenes y el efecto crisis
+desaparece. Detalle en `docs/null-power.md`.
+
 ## Siguiente
 
 - Reportar el cociente λ₁/λ₁ nulo (o un percentil) y no el z.
