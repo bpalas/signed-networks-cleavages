@@ -47,8 +47,8 @@ Redes temporales: una clase por periodo.
 | Biología | Correlaciones craneales (×3) | 44 | 946 | 0,95–1,00 | 0–3 | 1,00–1,12 | eje en 2 de 3 |
 | Biología | OmniPath | 40.683 | 830.463 | 0,88 | 0 | 1,00 | sin eje |
 | Biología | TRRUST humano y ratón | 1.850–2.057 | 3.900–4.586 | 0,44–0,50 | 0 | 1,01–1,03 | sin eje (potencia baja) |
-| Competencia | Ajedrez | 6.822 | 32.650 | 0,89 | 0 | 0,97 | sin eje |
-| Competencia | Ligas de fútbol (×4) | 16–20 | 84–114 | 0,82–1,00 | 0 | 0,82–0,94 | sin eje |
+| Competencia | Ajedrez | 6.822 | 32.650 | 0,89 | 0 | 0,97 | inválida (ver cautelas) |
+| Competencia | Ligas de fútbol (×4) | 16–20 | 84–114 | 0,82–1,00 | 0 | 0,82–0,94 | inválida (ver cautelas) |
 | Social en línea | Wikipedia, elecciones | 7.115 | 100.355 | 0,80 | 0 | 1,02 | sin eje |
 | Social en línea | Slashdot (×2), Epinions, Reddit, Wikipedia usuarios | 67.000–139.000 | 0,3–0,7 M | 0,41–0,67 | 0 | 1,01–1,05 | sin eje (potencia baja) |
 | Social en línea | Wikipedia, conflictos de edición | 115.822 | 2,0 M | 0,32 | 0 | 1,00 | indeterminada |
@@ -63,22 +63,25 @@ Redes temporales: una clase por periodo.
 2. **Fuera de la política, el eje aparece en dos tipos de red:**
    - **Grupos chicos con facciones** (tribus, monasterio, pilotos): los casos
      clásicos de la teoría del balance. Son redes de 16–48 nodos.
-   - **Redes de correlación** (medidas craneales, y antes FF49): variables que
-     comparten factores latentes se separan en bloques que covarían en contra.
-3. **No aparece en redes sociales en línea, de competencia ni de regulación
-   génica.** En competencia (ajedrez, fútbol) y en OmniPath el negativo es
-   informativo: el test tiene potencia y el eje no supera al nulo; la razón
-   λ₁ / nulo queda incluso bajo 1. En las redes sociales en línea la potencia
+   - **Redes de correlación** (medidas craneales). En FF49 el eje resultó ser
+     un artefacto de quitar el modo de mercado (`docs/correlation-null.md`).
+3. **No aparece en redes sociales en línea ni de regulación génica.** En
+   OmniPath el negativo es informativo: el test tiene potencia y el eje no
+   supera al nulo. En las redes sociales en línea la potencia
    es baja o nula, así que la ausencia es débil; lo observado (exceso de
    1–5 %) coincide con Bitcoin y Wikipedia RfA.
 4. **Titular provisorio.** El eje de clivaje no es una propiedad genérica de
    las redes signadas. Aparece donde las relaciones expresan pertenencia a
    grupos (política, facciones) o factores comunes (correlaciones), y
-   desaparece en confianza en línea, competencia y regulación una vez
+   desaparece en confianza en línea y regulación una vez
    descontados los grados con signo.
 
 ## Cautelas
 
+- **Competencia inválida.** "A le ganó a B" es antisimétrico: para B es una
+  derrota. Colapsado a arista no dirigida, el signo depende de quién era
+  local o jugaba con blancas, no de una relación entre el par. Ajedrez y
+  fútbol quedan fuera hasta definir otra regla.
 - "Eje" no es aún "clivaje": faltan los criterios de núcleo y persistencia.
 - En las redes de correlación, el eje puede reflejar cómo se construye la red
   (correlaciones de medidas con un factor de tamaño común, o el modo de
