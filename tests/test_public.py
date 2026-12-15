@@ -2,7 +2,13 @@ import gzip
 
 import pandas as pd
 
-from signed_roles.builders.public import collapse_directed, largest_component, read_snap_rfa
+from signed_roles.builders.public import (
+    collapse_directed,
+    largest_component,
+    read_graphml,
+    read_pajek_windows,
+    read_snap_rfa,
+)
 
 
 def test_collapse_sums_directions_and_drops_cancelling_pairs():
@@ -55,3 +61,28 @@ def test_largest_component_drops_small_islands_and_relabels():
     kept, labels = largest_component(edges, ["a", "b", "c", "d", "e"])
     assert labels == ["a", "b", "c"]
     assert sorted(zip(kept["u"], kept["v"])) == [(0, 1), (1, 2)]
+
+
+def test_read_pajek_windows_assigns_years_and_labels(tmp_path):
+    path = tmp_path / "cow.net"
+    path.write_text(
+        '*Vertices 3\n 1 "USA" 0.1 0.2 0.5\n 2 "USR" 0.3 0.4 0.5\n 3 "UK" 0.5 0.6 0.5\n'
+        '*Edges :46 "46-49"\n 1 2 -1\n 1 3 1\n*Edges :47 "47-50"\n 2 3 -1\n',
+        encoding="utf-8",
+    )
+    frame = read_pajek_windows(path)
+    assert frame.values.tolist() == [["USA", "USR", -1.0, 1946], ["USA", "UK", 1.0, 1946], ["USR", "UK", -1.0, 1947]]
+
+
+def test_read_graphml_reads_signs(tmp_path):
+    path = tmp_path / "g.graphml"
+    path.write_text(
+        '<?xml version="1.0"?><graphml xmlns="http://graphml.graphdrawing.org/xmlns">'
+        '<key attr.name="weight" attr.type="long" for="edge" id="d0"/><graph edgedefault="undirected">'
+        '<node id="0"/><node id="1"/><node id="2"/>'
+        '<edge source="0" target="1"><data key="d0">-1</data></edge>'
+        '<edge source="1" target="2"><data key="d0">1</data></edge></graph></graphml>',
+        encoding="utf-8",
+    )
+    frame = read_graphml(path)
+    assert frame[["src", "dst", "value"]].values.tolist() == [["0", "1", -1.0], ["1", "2", 1.0]]

@@ -1,7 +1,7 @@
 sources:
   social: data/raw/social
   biology: data/raw/biology
-  aref2018: data/interim/aref2018/Biological Networks
+  aref2018: data/interim/aref2018
 archives:
   aref2018: https://ndownloader.figshare.com/files/21172485
 networks:
@@ -42,29 +42,50 @@ networks:
     domain: biology
   - network_id: aref-ecoli
     reader: edge_list
-    source_file: ecoli_symm.txt
+    source_file: Biological Networks/ecoli_symm.txt
     domain: biology
     source_dir: aref2018
     symmetrization: negative_wins
     largest_component: true
   - network_id: aref-macrophage
     reader: edge_list
-    source_file: macrophage_symm.txt
+    source_file: Biological Networks/macrophage_symm.txt
     domain: biology
     source_dir: aref2018
     symmetrization: negative_wins
     largest_component: true
   - network_id: aref-egfr
     reader: edge_list
-    source_file: EGFR_symm.txt
+    source_file: Biological Networks/EGFR_symm.txt
     domain: biology
     source_dir: aref2018
     symmetrization: negative_wins
     largest_component: true
   - network_id: aref-yeast
     reader: edge_list
-    source_file: yeast_symm.txt
+    source_file: Biological Networks/yeast_symm.txt
     domain: biology
     source_dir: aref2018
     symmetrization: negative_wins
     largest_component: true
+  - network_id: cow-sliding
+    reader: pajek_windows
+    source_file: "International Relations/Correlates of War 1946-1996 (51 four-year sliding time windows)/Cow.net"
+    domain: politics
+    source_dir: aref2018
+    period: year
+    symmetrization: negative_wins
+  - network_id: cow-gallo
+    reader: pajek_windows
+    source_file: "International Relations/Correlates of War 1946-1996 (51 four-year sliding time windows)/Cow.net"
+    domain: politics
+    source_dir: aref2018
+    period: year
+    year_stride: 4
+    symmetrization: negative_wins
+  - network_id: senate-108
+    reader: graphml
+    source_file: Social and Political Networks/Five small signed social networks/Senate108th.graphml
+    domain: politics
+    source_dir: aref2018
+    symmetrization: negative_wins

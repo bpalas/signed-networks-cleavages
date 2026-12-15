@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import gzip
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -24,6 +25,7 @@ class PublicNetworkConfig:
     largest_component: bool = False
     min_year: int | None = None
     max_year: int | None = None
+    year_stride: int | None = None
 
 
 def read_snap_bitcoin(path: Path) -> pd.DataFrame:
@@ -75,8 +77,42 @@ def read_edge_list(path: Path) -> pd.DataFrame:
     return frame.astype({"src": str, "dst": str})
 
 
+def read_pajek_windows(path: Path) -> pd.DataFrame:
+    """Pajek file with one "*Edges :k" block per time window; year = 1900 + k (Correlates of War)."""
+    labels: dict[str, str] = {}
+    rows, section, year = [], None, 0
+    with open(path, encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            text = line.strip()
+            if not text:
+                continue
+            if text.startswith("*"):
+                header = text.lower()
+                section = "vertices" if header.startswith("*vertices") else "edges"
+                if section == "edges":
+                    year = 1900 + int(text.split(":")[1].split()[0])
+                continue
+            parts = text.split()
+            if section == "vertices":
+                labels[parts[0]] = parts[1].strip('"')
+            elif section == "edges":
+                rows.append((labels[parts[0]], labels[parts[1]], float(parts[2]), year))
+    return pd.DataFrame(rows, columns=["src", "dst", "value", "year"])
+
+
+def read_graphml(path: Path) -> pd.DataFrame:
+    """Signed GraphML with the sign stored as the only edge data value."""
+    ns = {"g": "http://graphml.graphdrawing.org/xmlns"}
+    root = ET.parse(path).getroot()
+    rows = [
+        (edge.get("source"), edge.get("target"), float(edge.find("g:data", ns).text), 0)
+        for edge in root.iter(f"{{{ns['g']}}}edge")
+    ]
+    return pd.DataFrame(rows, columns=["src", "dst", "value", "year"])
+
+
 READERS = {"snap_bitcoin": read_snap_bitcoin, "snap_rfa": read_snap_rfa, "collectri": read_collectri,
-           "edge_list": read_edge_list}
+           "edge_list": read_edge_list, "pajek_windows": read_pajek_windows, "graphml": read_graphml}
 
 
 SYMMETRIZATIONS = ("sum", "negative_wins")
@@ -132,6 +168,9 @@ def build_public_network(cfg: PublicNetworkConfig, raw_dir: Path, source: str) -
         records = records[records["year"] >= cfg.min_year]
     if cfg.max_year is not None:
         records = records[records["year"] <= cfg.max_year]
+    if cfg.year_stride is not None:
+        first = records["year"].min()
+        records = records[(records["year"] - first) % cfg.year_stride == 0]
     by_period = cfg.period == "year"
     edges, labels, years = collapse_directed(records, by_period, cfg.symmetrization)
     if cfg.largest_component:
