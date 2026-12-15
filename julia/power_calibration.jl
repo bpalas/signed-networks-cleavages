@@ -6,9 +6,9 @@ length(ARGS) == 1 || error("usage: julia -t auto --project=julia/SignedRoles jul
 const N = parse(Int, get(ENV, "CAL_N", "400"))
 const REPS = parse(Int, get(ENV, "CAL_REPS", "10"))
 const NULL_REPS = parse(Int, get(ENV, "CAL_NULL_REPS", "50"))
-const DEGREES = (3, 6, 12, 24)
+const DEGREES = (4, 8, 16, 32)
 const NOISE_NEG = (0.03, 0.1, 0.25, 0.5)
-const STRENGTHS = (0.0, 0.15, 0.3, 0.5)
+const STRENGTHS = (0.0, 0.3, 0.5, 0.7)
 const SHARES = (0.5, 0.85)
 
 # Chung-Lu topology with heavy-tailed expected degrees; each edge carries the

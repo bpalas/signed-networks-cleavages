@@ -33,9 +33,8 @@ Una red con pocas aristas libres en el nulo es indeterminada, no "sin
 clivaje" (`docs/null-power.md`). Sin esa clase, la prevalencia sale sesgada
 hacia abajo. El umbral se calibra con `julia/power_calibration.jl`: redes
 Chung-Lu con eje plantado de fuerza β, ruido de signo y grupos desiguales;
-mide potencia (z > 2) contra la fracción de aristas libres. Primera prueba:
-con cola de grados muy pesada (Pareto 1,5) los hubs tapan el eje plantado;
-quedó en Pareto 2,5, falta correr la grilla completa.
+mide potencia (z > 2) contra la fracción de aristas libres. Hecho: bajo 40 % de
+aristas libres la red es indeterminada (`docs/power-and-axes.md`).
 
 ## 4. k grupos
 
@@ -44,6 +43,7 @@ El eje principal supone dos bandos. Para k > 2:
 - Número de valores propios de A sobre el borde del espectro de las muestras
   del nulo (cada uno es un eje adicional significativo); k̂ = ejes + 1.
 - Comparar con PCD / partición k-balanceada (Doreian–Mrvar) `[verificar]`.
+- Primer conteo en `docs/power-and-axes.md`: el Senado tiene dos ejes.
 - Reportar k̂ por red; una red con k̂ > 2 se describe por sus bloques, no por
   un solo eje.
 
