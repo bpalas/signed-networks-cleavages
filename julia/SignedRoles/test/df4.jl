@@ -33,8 +33,10 @@ end
     A, _ = planted_signed(rng, 150, 12, 0.3, 0.8, 0.5)
     n = size(A, 1)
     g = SignedRoles.ActiveGraph(collect(1:n), A, A)
-    s = axis_stability([1.0, 2, -1, -2], [2.0, 4, -2, -4])
+    s = axis_stability([1.0, 2, -1, -2, 3, -3], [2.0, 4, -2, -4, 6, -6])
     @test s.r ≈ 1 && s.agreement == 1
+    @test axis_stability([0.9, 0.1, 0.1, -0.1, -0.1, -0.9], [0.9, -0.1, -0.1, 0.1, 0.1, -0.9]).agreement ≈ 2 / 3
+    @test isnan(axis_stability([1.0, -1], [1.0, -1]).agreement)
     obs, sims = persistence([g, g], 50; rng)
     t, st, m = only(obs)
     @test m == n && st.r ≈ 1

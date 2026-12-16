@@ -80,15 +80,14 @@ function anchoring(side, group, reps::Int; rng = Random.Xoshiro(13))
 end
 
 """Cl3: |corr| of the leading eigenvectors of consecutive periods on the
-common nodes, and the share of the most involved common nodes (top half of
-|v| in both axes) that keep their side."""
+common nodes, and the share of the most involved common nodes that keep
+their side, as in the thesis (tesis.metrics.temporal.side_agreement): nodes
+with |u1||u2| at or above its median, invariant to the global sign."""
 function axis_stability(u1::AbstractVector, u2::AbstractVector)
-    r = abs(cor(u1, u2))
-    m = length(u1)
-    top1 = sortperm(abs.(u1); rev = true)[1:cld(m, 2)]
-    top2 = Set(sortperm(abs.(u2); rev = true)[1:cld(m, 2)])
-    keep = [i for i in top1 if i in top2]
-    isempty(keep) && return (r = r, agreement = NaN)
+    length(u1) < 5 && return (r = NaN, agreement = NaN)
+    r = std(u1) < 1e-10 || std(u2) < 1e-10 ? NaN : abs(cor(u1, u2))
+    w = abs.(u1) .* abs.(u2)
+    keep = w .>= median(w)
     same = mean(sign.(u1[keep]) .== sign.(u2[keep]))
     return (r = r, agreement = max(same, 1 - same))
 end
@@ -102,7 +101,7 @@ function _transitions(axes)
     out = Tuple{Int,typeof((r = 0.0, agreement = 0.0)),Int}[]
     for t in 1:length(axes)-1
         common = sort!(collect(intersect(keys(axes[t]), keys(axes[t+1]))))
-        length(common) < 4 && continue
+        length(common) < 5 && continue
         push!(out, (t, axis_stability([axes[t][i] for i in common], [axes[t+1][i] for i in common]), length(common)))
     end
     return out

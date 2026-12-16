@@ -70,10 +70,14 @@ traen y en sus grupos, así que hicieron falta cinco decisiones:
   exactamente la concordancia con la mejor orientación de la tesis. Con
   alianzas o partidos permite que varios grupos compartan un lado.
 - **Temas de un solo signo.** Permutar signos dentro de un tema cuyas aristas
-  tienen todas el mismo signo (los ataques en Travian) no lo cambia, y el
+  tienen todas el mismo signo (los mensajes en Travian) no lo cambia, y el
   nulo queda degenerado. En esos temas se permutan los lados de los nodos
   asignados. La columna `null` registra cuál se usó.
-- **Menos réplicas en redes grandes.** Sobre 1.000 nodos activos, todos los
+- **Tema que concentra un signo.** Si al sacar el tema T el resto de la red
+  queda con un solo signo (los ataques en Travian son todas las negativas),
+  no hay antagonismo con qué estimar el eje sin T, y el tema queda sin
+  evaluar.
+- **Menos réplicas en redes grandes.** Sobre 500 nodos activos, todos los
   nulos usan 50 réplicas en vez de 200 (PCD) y 1.000 (permutaciones). El p
   mínimo pasa a ser 1/51.
 - **Mayoría de unidades.** La tesis lee Cl1 y Cl4 semestre a semestre. Para

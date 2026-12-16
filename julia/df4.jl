@@ -47,6 +47,9 @@ function alignment_rows(io, id, topics)
         Aw = pooled_adjacency(lu[out], lv[out], topics.sign[out], topics.weight[out], m)
         active = findall(>(0), vec(sum(abs.(Aw); dims = 2)))
         length(active) < MIN_NODES && continue
+        # Without both signs in the rest of the network there is no antagonism
+        # to estimate the axis from (a layer that holds all the negative edges).
+        (any(>(0), nonzeros(Aw)) && any(<(0), nonzeros(Aw))) || continue
         x = zeros(Int, m)
         x[active] = pcd_bipartition(Aw[active, active])
         obs, sims, kind = alignment(AT, x, reps(REPS_PERM, length(active)))
