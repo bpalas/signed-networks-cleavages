@@ -44,6 +44,7 @@ a clientes anónimos y la descarga directa 403. Hay que bajar a mano
 | HCP crudo | indeterminado | no hay aristas negativas: sin conflicto que medir |
 | HCP con modo global removido | fuerte (100), débil (200, 400) | **igual que su nulo sin oposición** |
 | ERSST (ambas variantes) | indeterminado | potencia del nulo 0,03–0,30 según ventana |
+| ERSST sin pares a < 2.000 km | débil en 1980–2024 | dipolo real (el nulo no negativo no lo produce), pero localizado |
 
 ### HCP: el mismo artefacto que FF49
 
@@ -76,12 +77,50 @@ el no negativo ninguna, así que tampoco hay exceso de oposición respecto del
 nulo factorial. Este resultado es de la construcción, no del clima: no se
 puede afirmar que el dipolo no sea un clivaje.
 
+### ERSST sin pares vecinos: aparece un dipolo real, localizado
+
+`ersst-15y-far2000` excluye los pares a menos de 2.000 km antes de elegir los
+36 mil más correlacionados (`min_distance_km` en `configs/climate_ersst.yaml`).
+Las negativas suben a 14–37 % y la partición reduce fuertemente la
+frustración en todas las ventanas:
+
+| Ventana | Negativas | Potencia | z frustración | Simetría | Extensión | Índice | Nivel |
+|---|---|---|---|---|---|---|---|
+| 1950–1964 | 14 % | 0,28 | −22 | 0,06 | 0,22 | 0,04 | indeterminado |
+| 1965–1979 | 14 % | 0,34 | −46 | 0,09 | 0,25 | 0,07 | indeterminado |
+| 1980–1994 | 37 % | 0,72 | −75 | 0,57 | 0,24 | 0,50 | débil (localizado) |
+| 1995–2009 | 25 % | 0,63 | −51 | 0,25 | 0,28 | 0,20 | débil (asimétrico, localizado) |
+| 2010–2024 | 23 % | 0,47 | −42 | 0,20 | 0,27 | 0,17 | débil (asimétrico, localizado) |
+
+Contra los nulos factoriales (10 réplicas por ventana):
+
+- El nulo de cargas libres, que conserva los dipolos, reproduce los mismos
+  números (índice 0,54 en 1980–1994, 0,24 y 0,17 después). La estructura
+  observada queda explicada por sus factores, como se espera.
+- El nulo de cargas no negativas, que solo permite grupos que covarían
+  positivamente, no produce **ninguna** arista negativa entre los 36 mil pares
+  más fuertes en ninguna réplica. Las anticorrelaciones observadas no se
+  pueden obtener sin un factor con signos opuestos.
+
+Es la diferencia clave con FF49 y HCP: ahí el nulo no negativo, pasado por el
+mismo preprocesamiento, reproducía el clivaje; aquí no, porque no se quita
+ningún modo. El clima tiene una oposición genuina entre regiones, pero como
+clivaje es débil: localizado (extensión ≈ 0,25, el dipolo del Pacífico
+tropical y no el océano entero) y, salvo en 1980–1994, asimétrico. Que la
+ventana más fuerte contenga El Niño de 1982–83 calza con un dipolo ENSO, pero
+falta verificarlo mapeando los bandos [verificar].
+
+Dos salvedades: la exclusión de 2.000 km es una decisión de construcción que
+cambia el resultado (sin ella la red es indeterminada), y las ventanas de
+1950–1979 tienen poca potencia, en parte porque ERSST está más suavizado en
+esos años [verificar].
+
 ## Lectura para el paper
 
-1. Los tres dominios nuevos con resultado informativo (juego, genética,
-   cerebro) no tienen clivaje real. Se suman a las redes en línea y
-   regulatorias: fuera de la política, el clivaje sigue limitado a grupos
-   pequeños con facciones.
+1. Juego, genética y cerebro no tienen clivaje real. El clima tiene una
+   oposición genuina (el nulo sin oposición no la produce), pero solo como
+   clivaje débil y localizado. Fuera de la política, el clivaje fuerte sigue
+   limitado a grupos pequeños con facciones.
 2. HCP es un segundo caso, independiente de finanzas, en que una red de
    correlación muestra un clivaje que es un artefacto del preprocesamiento.
    Refuerza que en redes de correlación el nulo factorial es obligatorio.
@@ -91,9 +130,8 @@ puede afirmar que el dipolo no sea un clivaje.
 
 ## Debilidades y siguiente paso
 
-- ERSST: repetir excluyendo pares a menos de ~2.000 km, o con una prueba de
-  significancia que corrija la autocorrelación temporal, para que las
-  teleconexiones entren en la red.
+- ERSST: mapear los bandos para confirmar que son el dipolo ENSO, y probar
+  la sensibilidad a la distancia mínima (1.000, 2.000, 4.000 km).
 - Travian: buena parte de los ataques serían saqueos a jugadores inactivos
   [verificar]. Agregar a nivel de alianza, con los archivos de comunidades,
   para medir guerras entre coaliciones. Falta confirmar si esas comunidades
