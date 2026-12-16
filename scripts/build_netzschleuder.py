@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 
 import yaml
-
 from signed_roles.builders.netzschleuder import NetzschleuderConfig, build_netzschleuder_network
 from signed_roles.paths import CONFIGS, DATA_PROCESSED, ROOT
 

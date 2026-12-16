@@ -2,7 +2,6 @@ import shutil
 
 import pandas as pd
 import pytest
-
 from signed_roles import Batch, SignedNetwork, Task, run_batch
 from signed_roles.paths import DATA_PROCESSED, ROOT
 

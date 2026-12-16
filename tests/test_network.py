@@ -1,6 +1,5 @@
 import pandas as pd
 import pytest
-
 from signed_roles.network import NetworkError, SignedNetwork
 
 META = {"network_id": "toy", "domain": "test", "source": "test", "builder": "test"}

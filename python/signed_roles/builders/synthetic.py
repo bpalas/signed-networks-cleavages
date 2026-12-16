@@ -94,7 +94,7 @@ def generate(cfg: PlantedRolesConfig) -> tuple[SignedNetwork, pd.DataFrame]:
     block = rng.choice(np.array([-1, 1]), size=n)
     block[rng.random(n) < cfg.neutral_fraction] = 0
 
-    n_edges = int(round(cfg.mean_degree * n / 2))
+    n_edges = round(cfg.mean_degree * n / 2)
     frames, truth_frames = [], []
     for t in range(cfg.n_periods):
         if t > 0 and cfg.block_flip_prob > 0:

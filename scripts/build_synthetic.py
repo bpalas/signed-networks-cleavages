@@ -2,7 +2,6 @@ import argparse
 from pathlib import Path
 
 import yaml
-
 from signed_roles.builders.synthetic import PlantedRolesConfig, generate
 from signed_roles.paths import CONFIGS, DATA_PROCESSED
 

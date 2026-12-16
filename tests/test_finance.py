@@ -3,7 +3,6 @@ import zipfile
 import numpy as np
 import pandas as pd
 import pytest
-
 from signed_roles.builders.finance import (
     CorrelationNetworkConfig,
     build_correlation_network,
