@@ -1,4 +1,4 @@
-# signed-roles
+# signed-networks-cleavages
 
 Cross-domain study of conflict structure in signed networks: a dominant axis,
 organizer/object node roles, alignment of substructures with the axis, and its
@@ -38,7 +38,7 @@ its Python reference in `tests/parity/` before it produces results.
 
 Runs in WSL2 (Ubuntu) or Linux. On Windows, Smart App Control blocks the
 unsigned DLLs Julia compiles, so the repo lives inside WSL
-(`~/projects/signed-networks-roles`).
+(`~/projects/signed-networks-cleavages`).
 
 ```bash
 curl -fsSL https://install.julialang.org | sh

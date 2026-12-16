@@ -2,7 +2,7 @@
 
 Run from a Python that can import both packages, e.g. on Windows:
 
-    $env:PYTHONPATH = "\\\\wsl.localhost\\Ubuntu\\home\\benjamin\\projects\\signed-networks-roles\\python"
+    $env:PYTHONPATH = "\\\\wsl.localhost\\Ubuntu\\home\\benjamin\\projects\\signed-networks-cleavages\\python"
     python tests/parity/make_reference.py --thesis-repo C:/path/to/tesis-msc-datascience
 """
 
