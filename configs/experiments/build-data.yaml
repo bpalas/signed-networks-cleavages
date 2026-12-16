@@ -1,0 +1,10 @@
+name: build-data
+output: results/build-data
+steps:
+  - python: scripts/fetch_netzschleuder.py
+  - python: scripts/fetch_cleavage_sources.py
+    args: [travian, hcp_brainspace, ersst, costanzo_sga]
+  - python: scripts/build_public.py
+  - python: scripts/build_netzschleuder.py
+  - python: scripts/build_finance.py
+  - python: scripts/build_synthetic.py

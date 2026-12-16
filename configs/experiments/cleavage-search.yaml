@@ -1,0 +1,22 @@
+name: cleavage-search
+output: results/cleavage-search
+env:
+  SEARCH_OPERATOR: regularized
+steps:
+  - parallel:
+      - julia: julia/cleavage_search.jl
+        out: core.csv
+        inputs:
+          - data/processed/politics/*.edges.arrow
+          - data/processed/small_groups/*.edges.arrow
+          - data/processed/synthetic/planted-static-n1000.edges.arrow
+          - data/processed/synthetic/planted-temporal-n1000.edges.arrow
+          - data/processed/finance/*.edges.arrow
+          - data/processed/biology/*.edges.arrow
+      - julia: julia/cleavage_search.jl
+        out: social.csv
+        inputs:
+          - data/processed/social/*.edges.arrow
+          - data/processed/synthetic/planted-static-n50000.edges.arrow
+  - python: scripts/cleavage_search.py
+    args: ["{output}", "{output}/core.csv", "{output}/social.csv"]
