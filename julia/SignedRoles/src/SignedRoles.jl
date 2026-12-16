@@ -15,6 +15,10 @@ include("axis.jl")
 include("pcd.jl")
 include("null.jl")
 include("bethe.jl")
+include("spectral.jl")
+include("cleavage.jl")
+include("triangles.jl")
+include("scan.jl")
 include("ops.jl")
 include("batch.jl")
 
@@ -24,5 +28,8 @@ export PCDParams, pcd_objective, pcd_local_search, run_pcd
 export SignedNull, fit_signed_null, sample_signs, purity_pvalues, log_degree_split
 export bethe_radius, bethe_hessian, bethe_smallest
 export global_sign_null, triangle_counts, triangle_zscores
+export top_eigenvalues, top_eigenpairs, regularized_operator, side_balance, participation, edge_split, frustration
+export cleavage_clauses, cleavage_profile, triangle_balance
+export each_period, free_fraction, pinned_fraction, null_samples, planted_signed
 
 end
