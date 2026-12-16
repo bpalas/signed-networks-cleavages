@@ -19,6 +19,8 @@ include("spectral.jl")
 include("cleavage.jl")
 include("triangles.jl")
 include("scan.jl")
+include("df4.jl")
+include("annotations.jl")
 include("ops.jl")
 include("batch.jl")
 
@@ -31,5 +33,8 @@ export global_sign_null, triangle_counts, triangle_zscores
 export top_eigenvalues, top_eigenpairs, regularized_operator, side_balance, participation, edge_split, frustration
 export cleavage_clauses, cleavage_profile, triangle_balance
 export each_period, free_fraction, pinned_fraction, null_samples, planted_signed
+export default_beta, pcd_bipartition, antagonism_stats, permute_signs, antagonism, concordance, anchoring
+export axis_stability, period_axes, persistence, align, alignment, pooled_adjacency, empirical_p
+export ActiveGraph, slice, load_groups, load_topics
 
 end

@@ -1,0 +1,68 @@
+@testset "antagonism_stats and permute_signs" begin
+    A = two_camps(8)
+    x = [1, 1, 1, 1, -1, -1, -1, 0]
+    s = antagonism_stats(A, x)
+    @test s.pol_e == 1 && s.cc_pos == 1 && s.cc_neg == 1
+    @test s.assigned == 7 && s.edges == binomial(7, 2)
+    B = permute_signs(A, Xoshiro(1))
+    @test B == B' && (B .!= 0) == (A .!= 0)
+    @test count(<(0), nonzeros(B)) == count(<(0), nonzeros(A))
+end
+
+@testset "Cl1: planted cleavage beats the procedural null, noise does not" begin
+    rng = Xoshiro(5)
+    A, _ = planted_signed(rng, 120, 10, 0.3, 0.8, 0.5)
+    _, obs, sims = antagonism(A, 30; rng)
+    @test empirical_p(obs.pol_e, [s.pol_e for s in sims]) < 0.05
+    B, _ = planted_signed(rng, 120, 10, 0.3, 0.0, 0.5)
+    _, obs, sims = antagonism(B, 30; rng)
+    @test empirical_p(obs.pol_e, [s.pol_e for s in sims]) > 0.05
+end
+
+@testset "Cl4 concordance" begin
+    @test concordance([1, 1, -1, -1], [1, 1, 2, 2]) == 1
+    @test concordance([1, 1, -1, -1], [2, 2, 1, 1]) == 1
+    @test concordance([1, -1, 1, -1], [1, 1, 2, 2]) == 0.5
+    @test concordance([1, 1, 1, 1, 1, -1], [1, 1, 1, 2, 2, 2]) == 4 / 6
+    obs, sims = anchoring(vcat(ones(Int, 20), -ones(Int, 20)), vcat(fill(1, 20), fill(2, 20)), 200; rng = Xoshiro(2))
+    @test obs == 1 && empirical_p(obs, sims) < 0.01
+end
+
+@testset "Cl3 persistence" begin
+    rng = Xoshiro(9)
+    A, _ = planted_signed(rng, 150, 12, 0.3, 0.8, 0.5)
+    n = size(A, 1)
+    g = SignedRoles.ActiveGraph(collect(1:n), A, A)
+    s = axis_stability([1.0, 2, -1, -2], [2.0, 4, -2, -4])
+    @test s.r ≈ 1 && s.agreement == 1
+    obs, sims = persistence([g, g], 50; rng)
+    t, st, m = only(obs)
+    @test m == n && st.r ≈ 1
+    @test empirical_p(st.r, [d[1].r for d in sims]) < 0.05
+end
+
+@testset "groups and topics companions" begin
+    mktempdir() do dir
+        path = write_network(dir; u = [0, 1], v = [1, 2], sign = [1, -1], t = [0, 0], n_nodes = 3)
+        @test load_groups(path) === nothing && load_topics(path) === nothing
+        Arrow.write(joinpath(dir, "toy.groups.arrow"), (node = [0, 1, 2, 0], t = [-1, -1, -1, 0], group = ["a", "a", "b", "c"]))
+        Arrow.write(joinpath(dir, "toy.topics.arrow"),
+                    (u = [0, 1], v = [1, 2], t = [0, 0], sign = Int8[1, -1], weight = [1.0, 2.0], topic = ["x", "y"]))
+        g = load_groups(path)
+        @test SignedRoles.groups_at(g, 0)[1] == "c" && SignedRoles.groups_at(g, 3)[3] == "b"
+        tp = load_topics(path)
+        @test tp.u == [1, 2] && tp.topic == ["x", "y"] && tp.sign == [1.0, -1.0]
+    end
+end
+
+@testset "Cl2 alignment and pooled_adjacency" begin
+    P = pooled_adjacency([1, 1, 2], [2, 2, 3], [1.0, -1.0, -1.0], [1.0, 1.0, 2.0], 3)
+    @test nnz(P) == 2 && P[2, 3] == -1
+    A = two_camps(12)
+    x = vcat(ones(Int, 6), -ones(Int, 6))
+    obs, sims, kind = alignment(A, x, 200; rng = Xoshiro(4))
+    @test obs == 1 && kind == :sign_permutation && empirical_p(obs, sims) < 0.01
+    N = sparse([1, 7, 2, 8], [7, 1, 8, 2], -ones(4), 12, 12)
+    obs, sims, kind = alignment(N, x, 200; rng = Xoshiro(4))
+    @test obs == 1 && kind == :side_permutation
+end

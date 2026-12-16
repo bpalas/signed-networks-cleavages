@@ -28,6 +28,29 @@ are symmetrized by the builder, which records how in the network metadata.
 Arrow schema metadata on the edges file: `network_id`, `domain`, `source`,
 `builder`, `n_nodes`.
 
+### Optional companions (DF4 clauses)
+
+`data/processed/<domain>/<network_id>.groups.arrow`: external node groups for
+the anchoring clause (Cl4). Written by `scripts/build_annotations.py`.
+
+| Column | Type | Rule |
+|---|---|---|
+| `node` | Int64 | node index of the network |
+| `t` | Int64 | period, or `-1` when the group holds for every period |
+| `group` | String | group name; at most one per `(node, t)` |
+
+`data/processed/<domain>/<network_id>.topics.arrow`: interactions labelled by
+topic or layer for the alignment clause (Cl2). The pooled network of all
+topics is what Cl2 partitions, leaving one topic out at a time.
+
+| Column | Type | Rule |
+|---|---|---|
+| `u`, `v` | Int64 | node indices, `u < v` |
+| `t` | Int64 | period |
+| `sign` | Int8 | `+1` or `-1` |
+| `weight` | Float64 | `> 0`, number of interactions |
+| `topic` | String | at most one row per `(u, v, t, topic)` |
+
 ## Batch manifest
 
 `results/<batch_id>/manifest.json`

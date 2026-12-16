@@ -1,10 +1,11 @@
 # signed-networks-cleavages
 
-How common are cleavages outside politics? A cleavage is a latent bipartition
-of a signed network: positive ties inside two camps, negative ties across them,
-beyond what a maximum-entropy signed null with the same topology produces. The
-repo builds signed networks from many domains, tests each against its null and
-ranks them by cleavage strength, with politics as the positive control.
+How common are cleavages outside politics? The thesis defines a cleavage
+(DF4) as a bipartition of a signed network that is antagonistic (Cl1),
+aligned across topics (Cl2), persistent over time (Cl3) and anchored in
+external groups (Cl4), each clause against its own null. The repo builds
+signed networks from many fields and tests the same four clauses on each,
+with politics as the calibration case (`docs/df4.md`).
 
 Target: PLOS Complex Systems, special issue COMPLEX NETWORKS 2026
 (submission deadline 2027-03-19). Spun off from the MSc thesis
@@ -34,16 +35,18 @@ timings) to the experiment's `output` folder. `--dry-run` prints the commands.
 | Experiment | What it does |
 |---|---|
 | `build-data` | Download sources and build every network |
-| `cleavage-search` | Four-clause search and ranking over politics, small groups, online, biology, finance |
+| `df4` | Thesis definition of cleavage (Cl1 to Cl4) on politics, controls and other fields |
+| `cleavage-search` | Screening of Cl1 (axis, camps, symmetry, extent) against the SCM-FT null, with ranking |
 | `new-domains` | Games, yeast genetics, brain and climate networks with their factor nulls |
 
 ## Method
 
 | Piece | Where | Doc |
 |---|---|---|
+| **Cleavage, thesis DF4: antagonistic, aligned, persistent, anchored** | `julia/SignedRoles/src/df4.jl`, `julia/df4.jl`, `scripts/df4.py` | `docs/df4.md` |
 | SCM-FT signed null and its power (free edges) | `julia/SignedRoles/src/null.jl`, `scan.jl` | `docs/null-power.md` |
 | Axis count against the null | `julia/axis_count.jl` | `docs/power-and-axes.md` |
-| Cleavage clauses: axis, camps, symmetry, extent | `julia/SignedRoles/src/cleavage.jl`, `scripts/cleavage_search.py` | `docs/cleavage-search.md` |
+| Cl1 screening: axis, camps, symmetry, extent | `julia/SignedRoles/src/cleavage.jl`, `scripts/cleavage_search.py` | `docs/cleavage-search.md` |
 | Axis shape descriptors | `cleavage.jl` (`cleavage_profile`) | `docs/cleavage-profile.md` |
 | Triangle balance excess | `julia/SignedRoles/src/triangles.jl` | `docs/predict-cleavage.md` |
 | Factor null for correlation networks | `python/signed_roles/correlation_null.py` | `docs/correlation-null.md` |

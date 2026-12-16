@@ -36,24 +36,34 @@ def unordered(frame: pd.DataFrame, a: str, b: str) -> pd.DataFrame:
     return frame
 
 
+TRAVIAN_DAYS = 30
+TRAVIAN_LAYERS = (("attack", "Attacks-Network-CSV", -1), ("message", "Messages-Network-CSV", 1),
+                  ("trade", "Trades-Network-CSV", 1))
+
+
 def read_travian(root: Path) -> pd.DataFrame:
-    """Daily interaction counts per unordered pair: attacks are hostile,
-    messages and trades cooperative."""
+    """Daily interactions per unordered pair: attacks are hostile, messages and
+    trades cooperative."""
     frames = []
-    for kind, folder, sign in (("attack", "Attacks-Network-CSV", -1), ("message", "Messages-Network-CSV", 1),
-                               ("trade", "Trades-Network-CSV", 1)):
+    for kind, folder, sign in TRAVIAN_LAYERS:
         for path in sorted((root / folder).glob("*.csv")):
             day = int(re.search(r"-(\d+)\.csv$", path.name).group(1))
             frame = pd.read_csv(path, header=None, names=["time", "src", "dst"])
-            frame["day"], frame["value"] = day, sign
-            frames.append(frame[["src", "dst", "day", "value"]])
+            frame["day"], frame["value"], frame["kind"] = day, sign, kind
+            frames.append(frame[["src", "dst", "day", "value", "kind"]])
     return unordered(pd.concat(frames, ignore_index=True), "src", "dst")
+
+
+def travian_period(day: pd.Series | int, period_days: int | None):
+    """Weekly windows with the last one absorbing days 22 to 30."""
+    if period_days is None:
+        return day * 0
+    return ((day - 1) // period_days).clip(upper=3) if isinstance(day, pd.Series) else min((day - 1) // period_days, 3)
 
 
 def travian_network(root: Path, period_days: int | None, network_id: str) -> SignedNetwork:
     events = read_travian(root)
-    events["t"] = 0 if period_days is None else (events["day"] - 1) // period_days
-    events.loc[events["t"] > 3, "t"] = 3
+    events["t"] = travian_period(events["day"], period_days)
     net = events.groupby(["a", "b", "t"])["value"].agg(["sum", "size"]).reset_index()
     net = net[net["sum"] != 0]
     net["sign"] = np.sign(net["sum"]).astype(np.int8)

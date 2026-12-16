@@ -1,5 +1,12 @@
 # Búsqueda de clivajes: cuatro cláusulas, niveles y ranking contra el nulo (2026-12-17)
 
+> Las cuatro "cláusulas" de este documento (eje, bandos, simetría, extensión)
+> no son las de la tesis: las cuatro miden el antagonismo de la bipartición,
+> es decir, Cl1. Sirven como tamizaje de Cl1 con el nulo SCM-FT. La
+> definición de clivaje de la tesis (DF4, Cl1 a Cl4) está en `docs/df4.md`, y
+> lo que aquí se llama "fuerte" corresponde a polarización estructural en la
+> escala de la tesis.
+
 ## Qué hace
 
 `julia/cleavage_search.jl` calcula, para cada red y periodo, cuatro estadísticos
