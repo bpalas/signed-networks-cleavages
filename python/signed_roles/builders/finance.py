@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from scipy import signal, stats
 
 from signed_roles.network import SignedNetwork
 
@@ -30,6 +30,16 @@ class CorrelationNetworkConfig:
     start: str | None = None
     end: str | None = None
     top_k: int | None = None
+    detrend: bool = False
+    domain: str = "finance"
+
+
+def prepare_window(values: np.ndarray, cfg: CorrelationNetworkConfig) -> np.ndarray:
+    if cfg.detrend:
+        values = signal.detrend(values, axis=0)
+    if cfg.remove_market_mode:
+        values = remove_market_mode(values)
+    return values
 
 
 def read_french_daily(path: Path, section: int = 0) -> pd.DataFrame:
@@ -122,9 +132,7 @@ def build_correlation_network(
     for _, chunk in data.groupby(pd.Grouper(freq=cfg.window)):
         if len(chunk) < cfg.min_days:
             continue
-        values = chunk.to_numpy()
-        if cfg.remove_market_mode:
-            values = remove_market_mode(values)
+        values = prepare_window(chunk.to_numpy(), cfg)
         edges = correlation_edges(values, cfg.alpha, cfg.remove_market_mode, cfg.correction, cfg.top_k)
         edges["t"] = len(periods)
         frames.append(edges)
@@ -142,11 +150,12 @@ def build_correlation_network(
         raise ValueError("no window has enough trading days")
     meta = {
         "network_id": cfg.network_id,
-        "domain": "finance",
+        "domain": cfg.domain,
         "source": source,
         "builder": "signed_roles.builders.finance",
         "window": cfg.window,
         "market_mode_removed": str(cfg.remove_market_mode),
+        "detrended": str(cfg.detrend),
         "edge_filter": f"top {cfg.top_k} by |r|" if cfg.top_k else f"fisher-z {cfg.correction} alpha={cfg.alpha}",
     }
     network = SignedNetwork.from_edges(pd.concat(frames, ignore_index=True), labels, meta)

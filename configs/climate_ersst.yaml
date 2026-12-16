@@ -1,0 +1,21 @@
+panel: climate/ersst_anomalies.parquet
+grid:
+  start: "1950-01-01"
+  end: "2024-12-31"
+  max_lat: 60
+  stride: 2
+networks:
+  - network_id: ersst-15y-top2
+    domain: climate
+    window: 15YS
+    min_days: 150
+    remove_market_mode: false
+    detrend: true
+    top_k: 36000
+  - network_id: ersst-15y-top2-moderemoved
+    domain: climate
+    window: 15YS
+    min_days: 150
+    remove_market_mode: true
+    detrend: true
+    top_k: 36000
