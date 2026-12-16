@@ -4,7 +4,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
-
 from signed_roles.builders.finance import (
     CorrelationNetworkConfig,
     allowed_pairs,

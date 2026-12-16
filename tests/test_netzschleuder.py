@@ -10,7 +10,7 @@ def write_archive(path, nodes, edges):
 
 
 def config(**overrides):
-    base = dict(network_id="toy", collection="toy", domain="test", relation="test", sign_column="weight")
+    base = {"network_id": "toy", "collection": "toy", "domain": "test", "relation": "test", "sign_column": "weight"}
     return NetzschleuderConfig(**{**base, **overrides})
 
 

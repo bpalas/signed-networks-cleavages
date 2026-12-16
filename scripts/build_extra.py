@@ -3,7 +3,6 @@ import argparse
 import numpy as np
 import pandas as pd
 import yaml
-
 from signed_roles.builders.extra import (
     costanzo_network,
     read_ersst,

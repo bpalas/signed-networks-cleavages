@@ -24,10 +24,9 @@ function profile(net, period)
     )
     for (name, null) in (("srgm_ft", global_sign_null(A)), ("scm_ft", fit_signed_null(A)))
         if name == "scm_ft"
-            q = nonzeros(null.q)
             row["null_fit_error"] = null.max_error
-            row["null_free_edges"] = mean(0.001 .< q .< 0.999)
-            row["null_pinned_nodes"] = mean(isinf.(null.x) .| iszero.(null.x))
+            row["null_free_edges"] = free_fraction(null)
+            row["null_pinned_nodes"] = pinned_fraction(null)
         end
         tri = triangle_zscores(null; reps = REPS, seed = 1)
         for (k, z) in pairs(tri.z)

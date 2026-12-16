@@ -4,8 +4,8 @@ import shutil
 import subprocess
 
 import pandas as pd
-import pyarrow.ipc as ipc
 import pyarrow as pa
+from pyarrow import ipc
 
 from signed_roles.manifest import Batch
 from signed_roles.paths import JULIA_ENTRY, JULIA_PROJECT, ROOT

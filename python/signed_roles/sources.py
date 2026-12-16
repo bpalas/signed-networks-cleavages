@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from signed_roles.paths import DATA_RAW
@@ -32,7 +32,7 @@ def fetch(url: str, domain: str, filename: str, license_note: str) -> Path:
         target.write_bytes(response.read())
     record = {
         "url": url,
-        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "retrieved_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "sha256": sha256(target),
         "bytes": target.stat().st_size,
         "license": license_note,

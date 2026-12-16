@@ -1,5 +1,4 @@
 import numpy as np
-
 from signed_roles.correlation_null import (
     factor_covariance,
     free_sign_loadings,

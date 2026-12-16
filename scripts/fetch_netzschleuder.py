@@ -52,7 +52,7 @@ def pick(nets: list[str], rule) -> list[str]:
     if rule is None:
         return nets
     if rule == "latest":
-        return [sorted(nets)[-1]]
+        return [max(nets)]
     if rule == "senates":
         return sorted((n for n in nets if re.fullmatch(r"S\d+", n)), key=lambda n: int(n[1:]))
     if rule == "lemmy_blocks":

@@ -1,5 +1,4 @@
 import numpy as np
-
 from signed_roles.builders.extra import remove_global_mode, top_edges, travian_network
 from signed_roles.builders.finance import CorrelationNetworkConfig, allowed_pairs
 

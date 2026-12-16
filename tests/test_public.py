@@ -1,7 +1,6 @@
 import gzip
 
 import pandas as pd
-
 from signed_roles.builders.public import (
     collapse_directed,
     largest_component,
@@ -39,7 +38,7 @@ def test_read_snap_rfa_drops_neutral_and_parses_year(tmp_path):
     with gzip.open(path, "wt") as f:
         f.write(text)
     records = read_snap_rfa(path)
-    edges, labels, _ = collapse_directed(records, by_period=False)
+    edges, _labels, _ = collapse_directed(records, by_period=False)
     assert len(records) == 3
     assert len(edges) == 2
 

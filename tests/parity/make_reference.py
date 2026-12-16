@@ -16,9 +16,8 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 import pyarrow as pa
-import pyarrow.ipc as ipc
+from pyarrow import ipc
 from scipy.sparse import csr_matrix
-
 from signed_roles.builders.synthetic import PlantedRolesConfig, generate
 from signed_roles.network import SignedNetwork
 from tesis.core.plane import plane_roles

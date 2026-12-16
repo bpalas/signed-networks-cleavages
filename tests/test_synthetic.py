@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-
 from signed_roles.builders.synthetic import PlantedRolesConfig, generate, p_norm
 
 

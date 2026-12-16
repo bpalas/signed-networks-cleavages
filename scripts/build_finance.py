@@ -2,7 +2,6 @@ import argparse
 from pathlib import Path
 
 import yaml
-
 from signed_roles.builders.finance import (
     CorrelationNetworkConfig,
     build_correlation_network,

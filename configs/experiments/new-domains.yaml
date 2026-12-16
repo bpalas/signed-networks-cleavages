@@ -1,0 +1,27 @@
+name: new-domains
+output: results/new-domains
+env:
+  SEARCH_OPERATOR: regularized
+steps:
+  - python: scripts/build_extra.py
+    args: [games, genetics, brain, climate]
+  - parallel:
+      - python: scripts/build_correlation_null.py
+        args: [--config, configs/climate_ersst.yaml, --network, ersst-15y-top2, --replicates, "10"]
+      - python: scripts/build_correlation_null.py
+        args: [--config, configs/climate_ersst.yaml, --network, ersst-15y-far2000, --replicates, "10"]
+  - parallel:
+      - julia: julia/cleavage_search.jl
+        out: small.csv
+        inputs:
+          - data/processed/games/*.edges.arrow
+          - data/processed/biology/costanzo-*.edges.arrow
+          - data/processed/brain/*.edges.arrow
+          - data/processed/brain_null/*.edges.arrow
+      - julia: julia/cleavage_search.jl
+        out: climate.csv
+        inputs:
+          - data/processed/climate/*.edges.arrow
+          - data/processed/climate_null/*.edges.arrow
+  - python: scripts/cleavage_search.py
+    args: ["{output}", "{output}/small.csv", "{output}/climate.csv"]
