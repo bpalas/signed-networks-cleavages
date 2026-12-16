@@ -1,6 +1,14 @@
 import numpy as np
 
 from signed_roles.builders.extra import remove_global_mode, top_edges, travian_network
+from signed_roles.builders.finance import CorrelationNetworkConfig, allowed_pairs
+
+
+def test_allowed_pairs_drops_nearby_cells():
+    labels = ["+0_0", "+0_10", "+0_40", "+60_0"]
+    mask = allowed_pairs(labels, CorrelationNetworkConfig("x", min_distance_km=2000))
+    assert mask.tolist()[:3] == [False, True, True]
+    assert allowed_pairs(labels, CorrelationNetworkConfig("x")) is None
 
 
 def test_travian_sign_is_net_cooperation(tmp_path):

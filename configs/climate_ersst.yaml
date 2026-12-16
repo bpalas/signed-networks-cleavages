@@ -12,6 +12,14 @@ networks:
     remove_market_mode: false
     detrend: true
     top_k: 36000
+  - network_id: ersst-15y-far2000
+    domain: climate
+    window: 15YS
+    min_days: 150
+    remove_market_mode: false
+    detrend: true
+    min_distance_km: 2000
+    top_k: 36000
   - network_id: ersst-15y-top2-moderemoved
     domain: climate
     window: 15YS

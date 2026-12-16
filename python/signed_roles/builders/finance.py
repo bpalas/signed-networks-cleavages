@@ -32,6 +32,23 @@ class CorrelationNetworkConfig:
     top_k: int | None = None
     detrend: bool = False
     domain: str = "finance"
+    min_distance_km: float | None = None
+
+
+EARTH_RADIUS_KM = 6371.0
+
+
+def allowed_pairs(labels: list[str], cfg: CorrelationNetworkConfig) -> np.ndarray | None:
+    """Upper-triangle mask of pairs at least min_distance_km apart; labels are
+    "lat_lon" grid cells. Nearby cells correlate through spatial smoothness and
+    would otherwise fill every top-k budget."""
+    if cfg.min_distance_km is None:
+        return None
+    lat, lon = np.radians(np.array([[float(x) for x in label.split("_")] for label in labels])).T
+    iu, ju = np.triu_indices(len(labels), k=1)
+    h = (np.sin((lat[ju] - lat[iu]) / 2) ** 2
+         + np.cos(lat[iu]) * np.cos(lat[ju]) * np.sin((lon[ju] - lon[iu]) / 2) ** 2)
+    return 2 * EARTH_RADIUS_KM * np.arcsin(np.sqrt(np.clip(h, 0, 1))) >= cfg.min_distance_km
 
 
 def prepare_window(values: np.ndarray, cfg: CorrelationNetworkConfig) -> np.ndarray:
@@ -95,10 +112,13 @@ def correlation_edges(
     market_removed: bool,
     correction: str = "fdr",
     top_k: int | None = None,
+    allowed: np.ndarray | None = None,
 ) -> pd.DataFrame:
     n_days, n_assets = returns.shape
     corr = np.corrcoef(returns, rowvar=False)
     iu, ju = np.triu_indices(n_assets, k=1)
+    if allowed is not None:
+        iu, ju = iu[allowed], ju[allowed]
     r = np.clip(corr[iu, ju], -0.999999, 0.999999)
     # Fisher z test over all pairs; one extra dof lost when the market mode
     # was projected out.
@@ -128,12 +148,13 @@ def build_correlation_network(
     data = returns.loc[cfg.start : cfg.end]
     data = data.dropna(axis=1, how="any")
     labels = list(data.columns)
+    allowed = allowed_pairs(labels, cfg)
     frames, periods = [], []
     for _, chunk in data.groupby(pd.Grouper(freq=cfg.window)):
         if len(chunk) < cfg.min_days:
             continue
         values = prepare_window(chunk.to_numpy(), cfg)
-        edges = correlation_edges(values, cfg.alpha, cfg.remove_market_mode, cfg.correction, cfg.top_k)
+        edges = correlation_edges(values, cfg.alpha, cfg.remove_market_mode, cfg.correction, cfg.top_k, allowed)
         edges["t"] = len(periods)
         frames.append(edges)
         periods.append(
@@ -156,6 +177,7 @@ def build_correlation_network(
         "window": cfg.window,
         "market_mode_removed": str(cfg.remove_market_mode),
         "detrended": str(cfg.detrend),
+        "min_distance_km": str(cfg.min_distance_km),
         "edge_filter": f"top {cfg.top_k} by |r|" if cfg.top_k else f"fisher-z {cfg.correction} alpha={cfg.alpha}",
     }
     network = SignedNetwork.from_edges(pd.concat(frames, ignore_index=True), labels, meta)

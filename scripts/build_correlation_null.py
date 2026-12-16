@@ -5,7 +5,12 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from signed_roles.builders.finance import CorrelationNetworkConfig, correlation_edges, prepare_window
+from signed_roles.builders.finance import (
+    CorrelationNetworkConfig,
+    allowed_pairs,
+    correlation_edges,
+    prepare_window,
+)
 from signed_roles.correlation_null import (
     factor_covariance,
     free_sign_loadings,
@@ -33,6 +38,7 @@ def main() -> None:
     panel = DATA_INTERIM / spec["panel"] if "panel" in spec else FF49_PANEL
     data = pd.read_parquet(panel).loc[cfg.start : cfg.end].dropna(axis=1, how="any")
     labels = list(data.columns)
+    allowed = allowed_pairs(labels, cfg)
     windows = [chunk.to_numpy() for _, chunk in data.groupby(pd.Grouper(freq=cfg.window)) if len(chunk) >= cfg.min_days]
 
     rng = np.random.default_rng(args.seed)
@@ -48,7 +54,7 @@ def main() -> None:
             fit_error = float(np.abs(np.triu(cov - corr, 1)).mean())
             for r in range(args.replicates):
                 sim = prepare_window(simulate_returns(cov, len(values), rng), cfg)
-                edges = correlation_edges(sim, cfg.alpha, cfg.remove_market_mode, cfg.correction, cfg.top_k)
+                edges = correlation_edges(sim, cfg.alpha, cfg.remove_market_mode, cfg.correction, cfg.top_k, allowed)
                 t = len(periods)
                 edges["t"] = t
                 frames.append(edges)
