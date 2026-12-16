@@ -31,6 +31,27 @@ def rollcall_party(raw_dir: Path, labels: list[str], periods: pd.DataFrame) -> p
     return pd.DataFrame(rows, columns=["node", "t", "group"]).drop_duplicates(["node", "t"])
 
 
+def ocean_basin(lat: float, lon: float) -> str:
+    """Basin of a grid cell (lon in degrees east, 0 to 360) by coarse boxes:
+    Indian between 20E and 120E south of 30N, Pacific from 120E to the
+    Americas (290E, or 260E north of 8N to leave the Caribbean in the
+    Atlantic), Atlantic elsewhere, Mediterranean included."""
+    if 20 <= lon < 120 and lat < 30:
+        return "indian"
+    if 120 <= lon < (260 if lat > 8 else 290):
+        return "pacific"
+    return "atlantic"
+
+
+def grid_basins(labels: list[str]) -> pd.DataFrame:
+    """Fixed ocean basin of every 'lat_lon' grid label."""
+    rows = []
+    for node, label in enumerate(labels):
+        lat, lon = (float(x) for x in label.split("_"))
+        rows.append((node, -1, ocean_basin(lat, lon % 360)))
+    return pd.DataFrame(rows, columns=["node", "t", "group"])
+
+
 def travian_groups(root: Path, labels: list[str], period_days: int | None) -> pd.DataFrame:
     """Community (alliance) membership on the last day of each period. The
     files list members without a stable community id, so groups are only

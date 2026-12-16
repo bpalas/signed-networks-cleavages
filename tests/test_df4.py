@@ -62,6 +62,14 @@ def test_companions_round_trip_and_validation(tmp_path):
         write_topics(path, pd.DataFrame({"u": [1], "v": [0], "t": [0], "sign": [1], "weight": [1.0], "topic": ["k"]}))
 
 
+def test_ocean_basins_of_known_cells():
+    from signed_roles.builders.annotations import grid_basins, ocean_basin
+    assert ocean_basin(0, 200) == "pacific" and ocean_basin(0, 330) == "atlantic"
+    assert ocean_basin(-20, 80) == "indian" and ocean_basin(20, 275) == "atlantic"
+    assert ocean_basin(40, 15) == "atlantic" and ocean_basin(-10, 275) == "pacific"
+    assert grid_basins(["+0_200", "-20_80"])["group"].tolist() == ["pacific", "indian"]
+
+
 def test_travian_period_caps_the_last_window():
     days = pd.Series([1, 7, 8, 21, 22, 30])
     assert travian_period(days, 7).tolist() == [0, 0, 1, 2, 3, 3]

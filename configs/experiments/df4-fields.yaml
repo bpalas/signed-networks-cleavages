@@ -1,0 +1,26 @@
+name: df4-fields
+output: results/df4-fields
+env:
+  DF4_REPS_PCD: 200
+  DF4_REPS_PERM: 1000
+  DF4_REPS_LARGE: 50
+  DF4_LARGE: 500
+  DF4_MIN_GROUP: 5
+steps:
+  - python: scripts/build_annotations.py
+    args: [climate]
+  - parallel:
+      - julia: julia/df4.jl
+        out: climate.csv
+        inputs:
+          - data/processed/climate/ersst-15y-far2000.edges.arrow
+      - julia: julia/df4.jl
+        out: wikipedia.csv
+        inputs:
+          - data/processed/social/wiki-rfa-yearly.edges.arrow
+      - julia: julia/df4.jl
+        out: international.csv
+        inputs:
+          - data/processed/politics/cow-gallo.edges.arrow
+  - python: scripts/df4.py
+    args: ["{output}", "{output}/climate.csv", "{output}/wikipedia.csv", "{output}/international.csv"]

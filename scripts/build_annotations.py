@@ -4,7 +4,12 @@ import argparse
 
 import pandas as pd
 from signed_roles.annotations import write_groups, write_topics
-from signed_roles.builders.annotations import rollcall_party, travian_groups, travian_topics
+from signed_roles.builders.annotations import (
+    grid_basins,
+    rollcall_party,
+    travian_groups,
+    travian_topics,
+)
 from signed_roles.network import SignedNetwork
 from signed_roles.paths import DATA_PROCESSED, DATA_RAW
 
@@ -31,7 +36,14 @@ def travian() -> None:
         report(write_topics(edges, topics), topics, "layer edges")
 
 
-BUILDERS = {"senate": senate, "travian": travian}
+def climate() -> None:
+    paths = [*(DATA_PROCESSED / "climate").glob("*.edges.arrow"), *(DATA_PROCESSED / "climate_null").glob("*.edges.arrow")]
+    for edges in sorted(paths):
+        groups = grid_basins(SignedNetwork.read(edges).labels)
+        report(write_groups(edges, groups), groups, "cell basins")
+
+
+BUILDERS = {"senate": senate, "travian": travian, "climate": climate}
 
 
 def main() -> None:
