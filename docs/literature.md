@@ -112,6 +112,46 @@ no negativos y mostrar el mismo artefacto en finanzas, cerebro y clima.
   polarization*. Network Science 13, e10 (2025).
   [pdf](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0C314CE8BF4A5F875A6612B6D77DA2D5/S2050124225100064a.pdf/negative_ties_highlight_hidden_extremes_in_social_media_polarization.pdf).
 
+## 7. La conferencia COMPLEX NETWORKS (CNA)
+
+Revisado el 2026-12-16 en [complexnetworks.org](https://complexnetworks.org/).
+CNA 2026 fue en Granada, 2–4 dic 2026. El número especial (PLOS Complex
+Systems y otras cinco revistas) notifica invitaciones el 14 dic 2026 y cierra
+el 19 mar 2027 ([special-issue](https://complexnetworks.org/special-issue/)).
+
+Premios. La conferencia no da premio al mejor paper; premia presentaciones
+(oral, lightning, póster) y sostenibilidad. 2026 sin publicar.
+
+| Año | Premio | Trabajo |
+|---|---|---|
+| [2025](https://2025.complexnetworks.org/awards/) | Oral / Lightning / Póster | Carolina Shaul / Jenifer Nguyen / Zhouming Wu (sin títulos en la página) |
+| [2024](https://2024.complexnetworks.org/awards/) | Oral | Failla, *Y Social: a LLM-powered Social Media Digital Twin* |
+| 2024 | Lightning | Agrawal, *Predicting Interactions in the Weapons of Mass Destruction Knowledge Graphs* |
+| 2024 | Póster | Cau, *Bots of a Feather: Mixing Biases in LLMs' Opinion Dynamics* |
+| [2023](https://2023.complexnetworks.org/awards/) | Oral | Tabachová, Diem, Borsos, Thurner, *Supply chain adjusted exposure of banks to climate policy relevant economic sectors* |
+| 2023 | Lightning | Antelmi, La Cava, Pera, *Finding Hidden Swingers in the 2022 Italian Elections Twitter Discourse* |
+| 2023 | Póster | Ferreira-Saraiva, Carvalho, Pita, *Explicit replies as coordination mechanisms in online group conversations* |
+
+Trabajos afines en el [programa 2025](https://2025.complexnetworks.org/program/)
+(solo títulos, sin leer):
+
+- *Discovery of Locally Closed Communities in Directed Signed Graphs* (Ranashing, Bhatnagar).
+- *Signed network models for portfolio optimization* (Adhikari).
+- *Effects of Mention Targeting Bias on Information Cascades in Signed Networks* (Hirakura).
+- *Nationalization of Partisan Interactions and Mass Polarization* (Li).
+- *Brokers in Polarizing Opinion Divides* (Fan).
+- *Stable Boundaries of Opinion Dynamics in Heterogeneous Spatial Complex Networks* (Bierwirth, Lengler).
+
+Ninguno trata balance estructural ni clivaje entre dominios. El programa 2026
+carga por JavaScript y el libro de resúmenes
+([zenodo 24605971](https://zenodo.org/records/24605971), PDF de 104 MB) no se
+revisó.
+
+Lectura: lo premiado y frecuente en CNA es redes sociales en línea, LLM y
+dinámica de opiniones; las redes con signo aparecen como métodos (comunidades,
+portafolios, cascadas), no como pregunta comparativa. El paper llega a un
+nicho poco ocupado en la propia conferencia.
+
 ## Posicionamiento
 
 | Ya existe | Lo nuestro |
