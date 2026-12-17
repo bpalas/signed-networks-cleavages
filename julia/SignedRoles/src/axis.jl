@@ -19,6 +19,27 @@ function active_graph(net::SignedNetwork)
     return ActiveGraph(nodes, signs, weighted)
 end
 
+const LEADING_DENSE_LIMIT = 100
+
+function _dense_leading(A)
+    n = size(A, 1)
+    F = eigen(Symmetric(Matrix(A)))
+    return F.values[end], n > 1 ? F.values[end-1] : NaN, F.vectors[:, end]
+end
+
+"""Krylov for the two leading pairs, a full decomposition only when it does
+not converge (near-degenerate spectra of some permuted graphs)."""
+function _krylov_leading(A)
+    n = size(A, 1)
+    vals, vecs, info = eigsolve(A, fill(1 / sqrt(n), n), 2, :LR;
+        issymmetric = true, tol = 1e-10, krylovdim = 60, maxiter = 500)
+    if info.converged < 2
+        n <= DENSE_LIMIT || error("eigsolve did not converge ($(info.converged) of 2)")
+        return _dense_leading(A)
+    end
+    return real(vals[1]), real(vals[2]), real.(vecs[1])
+end
+
 """Two largest algebraic eigenvalues and the leading eigenvector.
 
 The largest algebraic eigenvalue (not largest magnitude) is the one whose
@@ -27,18 +48,7 @@ lambda_1 in heterophilic graphs.
 """
 function leading_eigen(A::AbstractMatrix{Float64})
     n = size(A, 1)
-    if n <= DENSE_LIMIT
-        F = eigen(Symmetric(Matrix(A)))
-        vals, vecs = F.values, F.vectors
-        lambda_1, lambda_2 = vals[end], n > 1 ? vals[end-1] : NaN
-        u = vecs[:, end]
-    else
-        vals, vecs, info = eigsolve(A, fill(1 / sqrt(n), n), 2, :LR;
-            issymmetric = true, tol = 1e-10, krylovdim = 60, maxiter = 500)
-        info.converged >= 2 || error("eigsolve did not converge ($(info.converged) of 2)")
-        lambda_1, lambda_2 = real(vals[1]), real(vals[2])
-        u = real.(vecs[1])
-    end
+    lambda_1, lambda_2, u = n <= LEADING_DENSE_LIMIT ? _dense_leading(A) : _krylov_leading(A)
     u ./= norm(u)
     # Fix the arbitrary global sign so outputs are reproducible.
     u[argmax(abs.(u))] < 0 && (u .*= -1)

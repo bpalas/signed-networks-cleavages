@@ -1,5 +1,8 @@
 using SignedRoles
-using SparseArrays, Statistics, Printf
+using SparseArrays, Statistics, Printf, LinearAlgebra
+
+# Replicates run on Julia threads; BLAS threads on top oversubscribe the cores.
+BLAS.set_num_threads(1)
 
 length(ARGS) >= 2 || error("usage: julia --project=julia/SignedRoles julia/df4.jl <out.csv> <network.edges.arrow>...")
 
@@ -8,6 +11,7 @@ const REPS_PERM = parse(Int, get(ENV, "DF4_REPS_PERM", "1000"))
 const REPS_LARGE = parse(Int, get(ENV, "DF4_REPS_LARGE", "50"))
 const LARGE = parse(Int, get(ENV, "DF4_LARGE", "1000"))
 const MIN_GROUP = parse(Int, get(ENV, "DF4_MIN_GROUP", "5"))
+const SEQ_H = parse(Int, get(ENV, "DF4_SEQ_H", "0"))
 const MIN_NODES = 10
 
 fmt(x) = isnan(x) ? "NaN" : @sprintf("%.5f", x)
@@ -29,7 +33,7 @@ function anchoring_rows(io, id, t, g, x, groups)
     length(keep) >= 2 || return
     code = Dict(k => c for (c, k) in enumerate(sort(keep)))
     sel = [j for j in eachindex(idx) if haskey(code, names[j])]
-    obs, sims = anchoring(x[idx[sel]], [code[names[j]] for j in sel], REPS_PERM)
+    obs, sims = anchoring(x[idx[sel]], [code[names[j]] for j in sel], REPS_PERM; h = SEQ_H)
     emit(io, id, "cl4", t, "concordance", obs, sims, "label_permutation", length(sel))
 end
 
@@ -52,7 +56,7 @@ function alignment_rows(io, id, topics)
         (any(>(0), nonzeros(Aw)) && any(<(0), nonzeros(Aw))) || continue
         x = zeros(Int, m)
         x[active] = pcd_bipartition(Aw[active, active])
-        obs, sims, kind = alignment(AT, x, reps(REPS_PERM, length(active)))
+        obs, sims, kind = alignment(AT, x, reps(REPS_PERM, length(active)); h = SEQ_H)
         emit(io, id, "cl2", T, "align", obs, sims, string(kind), nnz(AT) ÷ 2)
     end
 end
@@ -67,7 +71,7 @@ open(ARGS[1], "w") do io
         filter!(((_, g),) -> length(g.nodes) >= MIN_NODES, graphs)
         for (t, g) in graphs
             n = length(g.nodes)
-            x, obs, sims = antagonism(g.signs, reps(REPS_PCD, n))
+            x, obs, sims = antagonism(g.signs, reps(REPS_PCD, n); h = SEQ_H)
             for f in (:pol_e, :cc_pos, :cc_neg)
                 emit(io, id, "cl1", t, string(f), getfield(obs, f), [getfield(s, f) for s in sims], "sign_permutation_pcd", n)
             end
@@ -77,7 +81,7 @@ open(ARGS[1], "w") do io
         end
         if length(graphs) >= 2
             ts = first.(graphs)
-            obs, sims = persistence(last.(graphs), reps(REPS_PERM, maximum(length(g.nodes) for (_, g) in graphs)))
+            obs, sims = persistence(last.(graphs), reps(REPS_PERM, maximum(length(g.nodes) for (_, g) in graphs)); h = SEQ_H)
             for (k, s, m) in obs
                 unit = "$(ts[k])-$(ts[k+1])"
                 emit(io, id, "cl3", unit, "r", s.r, [haskey(d, k) ? d[k].r : NaN for d in sims], "sign_permutation", m)

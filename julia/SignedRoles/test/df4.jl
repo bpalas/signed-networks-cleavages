@@ -68,3 +68,25 @@ end
     obs, sims, kind = alignment(N, x, 200; rng = Xoshiro(4))
     @test obs == 1 && kind == :side_permutation
 end
+
+@testset "null draws: per-replicate streams and early stop" begin
+    a = SignedRoles.null_draws(r -> rand(r), Xoshiro(1), 120)
+    b = SignedRoles.null_draws(r -> rand(r), Xoshiro(1), 120; batch = 7)
+    @test length(a) == 120 && a == b
+    stopped = SignedRoles.null_draws(r -> rand(r), Xoshiro(1), 1000; stop = SignedRoles.exceeded(0.5, 10))
+    @test length(stopped) == 50 && stopped == a[1:50]
+    @test length(SignedRoles.null_draws(r -> rand(r), Xoshiro(1), 1000; stop = SignedRoles.exceeded(2.0, 10))) == 1000
+    A = two_camps(12)
+    x = vcat(ones(Int, 6), -ones(Int, 6))
+    @test length(alignment(A, x, 1000; rng = Xoshiro(4), h = 10)[2]) == 1000
+    @test length(anchoring(x, vcat(fill(1, 3), fill(2, 3), fill(1, 3), fill(2, 3)), 1000; h = 10)[2]) < 1000
+end
+
+@testset "leading_eigen: Krylov matches the full decomposition" begin
+    A = permute_signs(two_camps(300), Xoshiro(2))
+    l1, l2, u = leading_eigen(A)
+    F = eigen(Symmetric(Matrix(A)))
+    v = F.vectors[:, end]
+    v[argmax(abs.(v))] < 0 && (v .*= -1)
+    @test l1 ≈ F.values[end] && l2 ≈ F.values[end-1] && u ≈ v
+end

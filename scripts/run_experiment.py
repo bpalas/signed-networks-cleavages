@@ -4,7 +4,7 @@ its results were produced (commit, config, commands, timings) in run.json.
 A step is either {julia: script, out: file, inputs: [globs]} or
 {python: script, args: [...]}; "{output}" in arguments expands to the
 experiment's output directory. A {parallel: [steps]} entry runs its steps at
-the same time."""
+the same time, splitting the cores among its Julia steps."""
 
 from __future__ import annotations
 
@@ -49,9 +49,17 @@ def command(step: dict, output: Path) -> tuple[str, list[str]]:
     raise SystemExit(f"step needs 'julia' or 'python': {step}")
 
 
+def threads_env(env: dict, group: list[dict]) -> dict:
+    julia_steps = sum("julia" in s for s in group) or 1
+    threads = env.get("JULIA_NUM_THREADS") or str(max(1, (os.cpu_count() or 1) // julia_steps))
+    return {**env, "JULIA_NUM_THREADS": threads, "OPENBLAS_NUM_THREADS": env.get("OPENBLAS_NUM_THREADS", "1")}
+
+
 def launch(step: dict, output: Path, env: dict, dry_run: bool) -> tuple[dict, subprocess.Popen | None]:
     name, cmd = command(step, output)
     record = {"name": name, "command": cmd}
+    if "julia" in step:
+        record["threads"] = int(env["JULIA_NUM_THREADS"])
     if dry_run:
         print(" ".join(cmd))
         return record, None
@@ -62,15 +70,23 @@ def launch(step: dict, output: Path, env: dict, dry_run: bool) -> tuple[dict, su
     return record, process
 
 
-def finish(record: dict, process: subprocess.Popen | None) -> dict:
-    if process is None:
-        return record
-    record["returncode"] = process.wait()
-    record["seconds"] = round(time.time() - record.pop("started"), 1)
-    print(f"[{record['name']}] exit {record['returncode']} in {record['seconds']} s", flush=True)
-    if record["returncode"] != 0:
-        raise SystemExit(f"step {record['name']} failed")
-    return record
+def finish(launched: list[tuple[dict, subprocess.Popen | None]]) -> list[dict]:
+    """Wait for every step, timing each one when it exits rather than when the
+    ones before it in the group do."""
+    pending = [(r, p) for r, p in launched if p is not None]
+    while pending:
+        for record, process in list(pending):
+            if process.poll() is None:
+                continue
+            pending.remove((record, process))
+            record["returncode"] = process.returncode
+            record["seconds"] = round(time.time() - record.pop("started"), 1)
+            print(f"[{record['name']}] exit {record['returncode']} in {record['seconds']} s", flush=True)
+        time.sleep(0.5)
+    failed = [r["name"] for r, _ in launched if r.get("returncode", 0) != 0]
+    if failed:
+        raise SystemExit(f"steps failed: {', '.join(failed)}")
+    return [r for r, _ in launched]
 
 
 def main() -> None:
@@ -96,8 +112,8 @@ def main() -> None:
     }
     for step in spec["steps"]:
         group = step.get("parallel", [step])
-        launched = [launch(s, output, env, args.dry_run) for s in group]
-        run["steps"].extend(finish(record, process) for record, process in launched)
+        group_env = threads_env(env, group)
+        run["steps"].extend(finish([launch(s, output, group_env, args.dry_run) for s in group]))
     if args.dry_run:
         return
     run["finished"] = datetime.now(UTC).isoformat(timespec="seconds")

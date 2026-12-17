@@ -1,0 +1,36 @@
+# Smoke run of df4 with few replicates, to check the pipeline before a full
+# run. With 50 replicates no unit can survive BH over many periods: read the
+# statistics, not the verdicts.
+name: df4-quick
+output: results/df4-quick
+env:
+  DF4_REPS_PCD: 50
+  DF4_REPS_PERM: 200
+  DF4_REPS_LARGE: 20
+  DF4_LARGE: 500
+  DF4_MIN_GROUP: 5
+  DF4_SEQ_H: 10
+steps:
+  - python: scripts/build_annotations.py
+  - parallel:
+      - julia: julia/df4.jl
+        out: politics.csv
+        inputs:
+          - data/processed/politics/us-senate-rollcall.edges.arrow
+          - data/processed/politics/senate-108.edges.arrow
+          - data/processed/politics/slovene-parties.edges.arrow
+          - data/processed/politics/convote-mentions.edges.arrow
+      - julia: julia/df4.jl
+        out: controls.csv
+        inputs:
+          - data/processed/synthetic/planted-static-n1000.edges.arrow
+          - data/processed/synthetic/planted-temporal-n1000.edges.arrow
+          - data/processed/small_groups/new-guinea-tribes.edges.arrow
+          - data/processed/small_groups/sampson-monastery.edges.arrow
+      - julia: julia/df4.jl
+        out: games.csv
+        inputs:
+          - data/processed/games/travian-weekly.edges.arrow
+          - data/processed/games/travian-30d.edges.arrow
+  - python: scripts/df4.py
+    args: ["{output}", "{output}/politics.csv", "{output}/controls.csv", "{output}/games.csv"]

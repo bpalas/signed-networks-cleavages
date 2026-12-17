@@ -14,6 +14,25 @@ function pcd_bipartition(A::SparseMatrixCSC{Float64,Int}; beta = default_beta(si
     return x
 end
 
+"""Null replicates f(rng), each on its own stream seeded from rng, so the
+draws do not depend on the number of threads. They run in batches of
+`batch`; when `stop(draws)` holds at the end of a batch the rest are skipped,
+which with h exceedances keeps the p-value valid (Besag and Clifford 1991)."""
+function null_draws(f, rng, reps::Int; batch = 50, stop = _ -> false)
+    seeds = rand(rng, UInt64, reps)
+    draws = nothing
+    for first in 1:batch:reps
+        chunk = fetch.([Threads.@spawn f(Random.Xoshiro(s)) for s in seeds[first:min(first + batch - 1, reps)]])
+        draws = draws === nothing ? chunk : vcat(draws, chunk)
+        stop(draws) && break
+    end
+    return draws === nothing ? Any[] : draws
+end
+
+"""Stop rule for null_draws: h draws at least as extreme as obs (none when h is 0)."""
+exceeded(obs, h; greater = true) =
+    draws -> h > 0 && !isnan(obs) && count(s -> !isnan(s) && (greater ? s >= obs : s <= obs), draws) >= h
+
 function _counts(A::SparseMatrixCSC{Float64,Int}, x)
     rows, vals = rowvals(A), nonzeros(A)
     ip = in_ = ep = en = 0
@@ -49,10 +68,14 @@ end
 
 """Cl1: the bipartition PCD finds against the one it finds on the same graph
 with permuted signs (procedural null)."""
-function antagonism(A::SparseMatrixCSC{Float64,Int}, reps::Int; rng = Random.Xoshiro(11), pcd = pcd_bipartition)
+function antagonism(A::SparseMatrixCSC{Float64,Int}, reps::Int; rng = Random.Xoshiro(11), pcd = pcd_bipartition, h = 0)
     x = pcd(A)
     obs = antagonism_stats(A, x)
-    sims = [(B = permute_signs(A, rng); antagonism_stats(B, pcd(B))) for _ in 1:reps]
+    done = exceeded(obs.pol_e, h)
+    sims = null_draws(rng, reps; stop = d -> done([s.pol_e for s in d])) do r
+        B = permute_signs(A, r)
+        antagonism_stats(B, pcd(B))
+    end
     return x, obs, sims
 end
 
@@ -73,9 +96,9 @@ function concordance(side::AbstractVector{<:Integer}, group::AbstractVector{<:In
     return hits / length(side)
 end
 
-function anchoring(side, group, reps::Int; rng = Random.Xoshiro(13))
+function anchoring(side, group, reps::Int; rng = Random.Xoshiro(13), h = 0)
     obs = concordance(side, group)
-    sims = [concordance(side, shuffle(rng, group)) for _ in 1:reps]
+    sims = null_draws(r -> concordance(side, shuffle(r, group)), rng, reps; stop = exceeded(obs, h))
     return obs, sims
 end
 
@@ -107,12 +130,23 @@ function _transitions(axes)
     return out
 end
 
+"""A transition passes Cl3 only if both r and agreement pass, so the draws
+can stop once every transition has h exceedances in one of them."""
+function _all_fail(obs, draws, h)
+    h > 0 || return false
+    return all(obs) do (t, s, _)
+        any((:r, :agreement)) do f
+            exceeded(getfield(s, f), h)([haskey(d, t) ? getfield(d[t], f) : NaN for d in draws])
+        end
+    end
+end
+
 """Observed transitions and, per null replicate, the same transitions with the
 signs of every period permuted."""
-function persistence(graphs, reps::Int; rng = Random.Xoshiro(17))
+function persistence(graphs, reps::Int; rng = Random.Xoshiro(17), h = 0)
     obs = _transitions(period_axes(graphs))
-    sims = map(1:reps) do _
-        permuted = [ActiveGraph(g.nodes, permute_signs(g.signs, rng), g.weighted) for g in graphs]
+    sims = null_draws(rng, reps; stop = d -> _all_fail(obs, d, h)) do r
+        permuted = [ActiveGraph(g.nodes, permute_signs(g.signs, r), g.weighted) for g in graphs]
         Dict(t => s for (t, s, _) in _transitions(period_axes(permuted)))
     end
     return obs, sims
@@ -129,16 +163,17 @@ end
 topic. The null permutes signs within the topic, as in the thesis; when the
 topic has a single sign that null is degenerate, and the sides of the
 assigned nodes are permuted instead."""
-function alignment(AT::SparseMatrixCSC{Float64,Int}, x_without, reps::Int; rng = Random.Xoshiro(19))
+function alignment(AT::SparseMatrixCSC{Float64,Int}, x_without, reps::Int; rng = Random.Xoshiro(19), h = 0)
     obs = align(AT, x_without)
+    done = exceeded(obs, h)
     signs = nonzeros(AT)
     if any(>(0), signs) && any(<(0), signs)
-        return obs, [align(permute_signs(AT, rng), x_without) for _ in 1:reps], :sign_permutation
+        return obs, null_draws(r -> align(permute_signs(AT, r), x_without), rng, reps; stop = done), :sign_permutation
     end
     assigned = findall(!=(0), x_without)
-    sims = map(1:reps) do _
+    sims = null_draws(rng, reps; stop = done) do r
         y = copy(x_without)
-        y[assigned] = shuffle(rng, x_without[assigned])
+        y[assigned] = shuffle(r, x_without[assigned])
         align(AT, y)
     end
     return obs, sims, :side_permutation
