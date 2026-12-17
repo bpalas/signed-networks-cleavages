@@ -1,0 +1,19 @@
+name: supra
+output: results/supra
+env:
+  SUPRA_OMEGAS: "0.1,1,3,10,30,100"
+  SUPRA_MODES: 8
+steps:
+  - parallel:
+      - julia: julia/supra.jl
+        out: planted-temporal.csv
+        inputs:
+          - data/processed/synthetic/planted-temporal-n1000.edges.arrow
+      - julia: julia/supra.jl
+        out: us-senate-rollcall.csv
+        inputs:
+          - data/processed/politics/us-senate-rollcall.edges.arrow
+  - python: scripts/supra_summary.py
+    args: ["{output}/planted-temporal", "data/processed/synthetic/planted-temporal-n1000.truth.parquet"]
+  - python: scripts/supra_summary.py
+    args: ["{output}/us-senate-rollcall"]
