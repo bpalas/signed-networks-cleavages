@@ -1,10 +1,8 @@
 name: df4-fields
 output: results/df4-fields
 env:
-  DF4_REPS_PCD: 200
+  DF4_REPS_PCD: 1000
   DF4_REPS_PERM: 1000
-  DF4_REPS_LARGE: 50
-  DF4_LARGE: 500
   DF4_MIN_GROUP: 5
   DF4_SEQ_H: 10
 steps:

@@ -32,6 +32,32 @@ redes de otros campos. La política es el caso de calibración.
    cada red, cláusula y estadístico, y escribe `df4_units.csv`,
    `df4_clauses.csv` y `df4_verdicts.csv`.
 
+Las dos corridas completas (`df4` y `df4-fields`) tardan unos 2,5 minutos en
+12 núcleos. Para revisar el pipeline antes está
+`configs/experiments/df4-quick.yaml`, con 50 réplicas de PCD y 200
+permutaciones. Sirve para leer los estadísticos, no los veredictos: con tan
+pocas réplicas casi ninguna unidad sobrevive a BH.
+
+### Velocidad
+
+- Las réplicas de cada nulo corren en hilos de Julia. Cada réplica usa su
+  propia semilla, sacada en orden de la semilla del nulo, así que el
+  resultado no depende del número de hilos.
+- BLAS usa un solo hilo. Con varios procesos en paralelo, sus hilos se
+  pisaban con los de Julia y la corrida era entre 50 y 75 veces más lenta.
+- El runner reparte los núcleos entre los pasos Julia de un grupo paralelo, y
+  registra en `run.json` los hilos de cada paso y su tiempo real.
+- El vector propio líder se calcula con Krylov sobre 100 nodos. Da lo mismo
+  que la descomposición completa (diferencia del orden de 1e-15) y es unas
+  250 veces más rápido en la red de clima.
+- **Parada temprana** (Besag y Clifford 1991 [verificar]). Con `DF4_SEQ_H = h`,
+  las réplicas de una unidad paran en cuanto h de ellas igualan o superan al
+  valor observado. Ese p sigue siendo válido. Solo se recortan las unidades
+  que no van a pasar, y la columna `reps` registra cuántas réplicas se
+  usaron. En Cl1 decide POL_e. En Cl3 se para cuando todas las transiciones
+  fallan en r o en el acuerdo. Las configuraciones usan h = 10; con h = 0 se
+  corren todas las réplicas.
+
 Una cláusula se cumple cuando al menos la mitad de sus unidades tiene
 q < 0,05. En Cl3, una transición cuenta solo si pasan r y el acuerdo de
 bloque.
@@ -77,9 +103,10 @@ traen y en sus grupos, así que hicieron falta cinco decisiones:
   queda con un solo signo (los ataques en Travian son todas las negativas),
   no hay antagonismo con qué estimar el eje sin T, y el tema queda sin
   evaluar.
-- **Menos réplicas en redes grandes.** Sobre 500 nodos activos, todos los
-  nulos usan 50 réplicas en vez de 200 (PCD) y 1.000 (permutaciones). El p
-  mínimo pasa a ser 1/51.
+- **Réplicas.** Todos los nulos usan 1.000 réplicas, también el de PCD (la
+  tesis usa 200), sin recorte en redes grandes. Con 200, las unidades con p
+  cerca de 0,05 cambiaban de veredicto con la semilla: en Sampson, Cl1 pasaba
+  de 3 a 1 de 4 periodos.
 - **Mayoría de unidades.** La tesis lee Cl1 y Cl4 semestre a semestre. Para
   un veredicto por red, la cláusula se cumple cuando la mayoría de sus
   unidades pasa después de BH.
@@ -110,20 +137,20 @@ espera solo por contacto.
 
 ## Resultados (diciembre 2026)
 
-Corridas `df4` y `df4-fields`, con 200 réplicas para Cl1 y 1000 para el
-resto (50 sobre 500 nodos). Medianas por unidad; "pasa" es la fracción de
+Corridas `df4` y `df4-fields`, con 1.000 réplicas en todos los nulos y
+parada temprana con h = 10. Medianas por unidad; "pasa" es la fracción de
 unidades con q < 0,05 tras BH.
 
 | Red | Nivel | Cl1 POL_e (null) | Cl2 Align (null) | Cl3 r / acuerdo (null) | Cl4 concordancia (null) |
 |---|---|---|---|---|---|
-| Senado EE.UU. | polarización estructural | 0,76 (0,31), 86 % | n/e | 0,88 (0,09) / 1,00 (0,99), 34 % | 0,91 (0,55), 77 % |
+| Senado EE.UU. | polarización estructural | 0,76 (0,31), 86 % | n/e | 0,88 (0,09) / 1,00 (0,99), 34 % | 0,91 (0,55), 79 % |
 | Travian semanal | clivaje anclado | 0,86 (0,41), 4/4 | 0,84 (0,51), 2/2 | 0,87 (0,52) / 0,98 (0,77), 3/3 | 0,94 (0,88), 4/4 |
 | Travian 30 días | polarización estructural, más Cl2 y Cl4 | 0,80 (0,37) | 0,84 (0,51) | n/e | 0,93 (0,91) |
 | Clima ERSST, cuencas | clivaje débil | 0,98 (0,55), 5/5 | n/e | 0,86 (0,78) / 0,97 (0,91), 4/4 | 0,62 (0,57), 2/5 |
-| Wikipedia RfA anual | polarización estructural | 0,72 (0,58), 10/10 | n/e | 0,24 (0,24) / 0,92 (0,93), 0/9 | n/e |
+| Wikipedia RfA anual | polarización estructural | 0,72 (0,58), 10/10 | n/e | 0,24 (0,24) / 0,92 (0,93), 1/9 | n/e |
 | CoW (Gallo) | polarización estructural | 0,92 (0,75), 13/13 | n/e | 0,99 (0,94) / 0,98 (0,94), 0/12 | n/e |
 | Plantado temporal | clivaje débil | 0,52 (0,37) | n/e | 0,79 (0,14) / 0,85 (0,52), 19/19 | n/e |
-| Sampson | polarización estructural | 0,64 (0,52), 3/4 | n/e | 1/3 | n/e |
+| Sampson | sin polarización (p cerca de 0,05 en 2 de 4 periodos) | 0,64 (0,52), 1/4 | n/e | 1/3 | n/e |
 | convote, senate-108, slovene, Nueva Guinea, plantado estático | polarización estructural | pasa | n/e | n/e | n/e |
 
 Cl1 pasa en todas las redes, incluidas las de clima y Wikipedia. Por sí sola

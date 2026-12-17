@@ -6,8 +6,6 @@ output: results/df4-quick
 env:
   DF4_REPS_PCD: 50
   DF4_REPS_PERM: 200
-  DF4_REPS_LARGE: 20
-  DF4_LARGE: 500
   DF4_MIN_GROUP: 5
   DF4_SEQ_H: 10
 steps:
