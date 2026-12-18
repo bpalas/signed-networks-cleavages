@@ -2,10 +2,22 @@
 
 > **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
 
-The [research roadmap](docs/roadmap.md) starts with Chilean news and UN
-votes, then tests how far the same pattern extends outside politics.
-The [current supra-Laplacian prototype](docs/supra.md) couples consecutive
-periods. Coupling topics within each period is the next experiment.
+## Research guide
+
+Start with the [dimensionality hypothesis and Chilean coverage audit](docs/research/dimensionality.md).
+It distinguishes topics converging on one axis from a rotation of that axis over time.
+
+| Workstream | Entry point |
+|---|---|
+| Research question, comparisons and sources | [Roadmap](docs/roadmap.md) · [Focused literature review](docs/research/prior-art.md) |
+| Data and overlap between topics | [Arrow schema](shared/schema.md) · [Coverage script](scripts/topic_overlap.py) |
+| Controlled experiments | [Paired simulations](scripts/simulate_multiplex.py) · [Expected outcomes](docs/roadmap.md#primer-control-reproducible) |
+| Temporal estimation | [Supra-Laplacian prototype](docs/supra.md) · [Experiment](configs/experiments/supra.yaml) |
+
+Keep hypotheses and decision criteria in `docs/research/`, reusable estimators
+in `julia/SignedRoles/src/`, and data builders in `python/signed_roles/builders/`.
+Use `scripts/` for entry points and `configs/experiments/` for repeatable runs.
+Link each result from the roadmap to its configuration or reproduction command.
 
 The thesis defines a cleavage
 (DF4) as a bipartition of a signed network that is antagonistic (Cl1),

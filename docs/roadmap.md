@@ -6,6 +6,11 @@ Un caso especialmente informativo sería que los mismos dos bandos persistieran
 durante años, pero que algunos temas dejaran de separarlos mientras otros
 comenzaran a hacerlo. ¿Cambian los bandos o cambia la agenda que los divide?
 
+**Primera línea de investigación.** [Dimensión temática y cambios de eje](research/dimensionality.md)
+reúne la hipótesis, los controles y la cobertura disponible en Chile.
+La [revisión dirigida](research/prior-art.md) sitúa la propuesta frente a los
+métodos existentes.
+
 ## Qué observar
 
 En cada periodo con antagonismo (Cl1), estimar los bandos dejando fuera un
