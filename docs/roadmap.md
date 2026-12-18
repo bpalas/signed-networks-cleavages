@@ -93,6 +93,14 @@ si la transferencia entre temas depende de la granularidad.
 | [Travian](df4.md) | Usar las cuatro semanas disponibles para probar si comercio y mensajes anticipan entre qué jugadores habrá ataques. | La acción determina el signo. Permutar destinos preservando actividad por tipo y semana. Cuatro ventanas limitan las inferencias sobre regímenes largos. |
 | [Reddit Hyperlinks](https://snap.stanford.edu/data/soc-RedditHyperlinks.html) | Recuperar fechas y enlaces en títulos y cuerpos desde la fuente original. Comparar comunidades por trimestre como prueba fuera de la política institucional. | Son canales de enlace. Auditar duplicados, dirección y la distinción entre sentimiento negativo y ausencia de negatividad antes de interpretar los signos. |
 
+## Cerebro · ¿puede replicarse un eje inducido por el procesamiento?
+
+En [BrainSpace](brain-replication.md) la partición de un grupo predice
+los signos residuales de otro con 92,1 % de acierto balanceado. Un modelo
+con cargas no negativas alcanza 90,8 % (densidad del 10 %). Usar esta
+comparación como control para el modo de mercado en FF49. La transferencia
+entre grupos mide reproducibilidad. La persistencia requiere datos temporales.
+
 ## Primer control reproducible
 
 Ejecutar `.venv/bin/python scripts/simulate_multiplex.py` desde la raíz.
