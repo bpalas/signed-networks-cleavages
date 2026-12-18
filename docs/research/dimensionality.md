@@ -119,4 +119,4 @@ Cada fila representa un par de temas por ventana y umbral. Para contar
 ventanas, tomar una sola vez la columna `all` por periodo y grado.
 La columna `pair` cuenta actores comunes en ambas capas.
 
-[Antecedentes](prior-art.md) · [Roadmap](../roadmap.md)
+[Resultados del piloto](pilot.md) · [Antecedentes](prior-art.md) · [Roadmap](../roadmap.md)

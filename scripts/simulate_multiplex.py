@@ -13,7 +13,7 @@ from signed_roles.paths import DATA_PROCESSED
 NODES = 400
 BREAK = 4
 TOPICS = ("A", "B", "C")
-SCENARIOS = ("stable", "realignment", "crosscut", "noise")
+SCENARIOS = ("stable", "realignment", "crosscut", "convergence", "noise")
 
 
 def simulate(seed, scenario):
@@ -29,7 +29,10 @@ def simulate(seed, scenario):
         samples = rng.choice(len(endpoints[0]), (len(TOPICS), 3000), replace=False)
         for topic, sample in zip(TOPICS, samples, strict=True):
             changed = scenario == "realignment" or (scenario == "crosscut" and topic == "C")
-            axis = alternative if changed and t >= BREAK else original
+            use_alternative = changed and t >= BREAK
+            if scenario == "convergence":
+                use_alternative = topic == "C" and t < BREAK
+            axis = alternative if use_alternative else original
             u, v = endpoints[0][sample], endpoints[1][sample]
             flip_rate = 0.5 if scenario == "noise" else 0.15
             errors = np.where(rng.random(len(u)) < flip_rate, -1, 1)
@@ -88,6 +91,9 @@ def evaluate(layers):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, default=10)
+    parser.add_argument(
+        "--save-all", action="store_true", help="Write Arrow networks for every seed"
+    )
     args = parser.parse_args()
     if args.seeds < 1:
         parser.error("--seeds must be positive")
@@ -96,12 +102,12 @@ def main():
     for scenario in SCENARIOS:
         for seed in range(args.seeds):
             layers, truth = simulate(seed, scenario)
-            if seed == 0:
-                name = f"multiplex-{scenario}-s0"
+            if seed == 0 or args.save_all:
+                name = f"multiplex-{scenario}-s{seed}"
                 meta = {
                     "network_id": name,
                     "domain": "synthetic",
-                    "source": "paired multiplex controls, seed 0",
+                    "source": f"paired multiplex controls, seed {seed}",
                     "builder": "scripts/simulate_multiplex.py",
                 }
                 network = SignedNetwork.from_edges(layers, list(map(str, range(NODES))), meta)

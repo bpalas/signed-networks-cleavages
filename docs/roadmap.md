@@ -11,6 +11,11 @@ reúne la hipótesis, los controles y la cobertura disponible en Chile.
 La [revisión dirigida](research/prior-art.md) sitúa la propuesta frente a los
 métodos existentes.
 
+[Primer piloto de dimensión y rotación](research/pilot.md). En simulaciones,
+la dimensión distingue convergencia de rotación conjunta. En Chile, las cinco
+ternas con cobertura suficiente para el piloto cambian de tendencia al
+regularizar los grados. Priorizar la calibración con topologías observadas.
+
 ## Qué observar
 
 En cada periodo con antagonismo (Cl1), estimar los bandos dejando fuera un
