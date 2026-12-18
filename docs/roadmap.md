@@ -1,0 +1,102 @@
+# Clivajes en redes multiplex temporales con signo
+
+> **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
+
+Un caso especialmente informativo sería que los mismos dos bandos persistieran
+durante años, pero que algunos temas dejaran de separarlos mientras otros
+comenzaran a hacerlo. ¿Cambian los bandos o cambia la agenda que los divide?
+
+## Qué observar
+
+En cada periodo con antagonismo (Cl1), estimar los bandos dejando fuera un
+tema completo. Medir si anticipan las relaciones positivas y negativas del
+tema excluido (Cl2). Repetir con información disponible hasta el periodo
+anterior (Cl3). Reservar las etiquetas externas para validar los bandos (Cl4).
+Las definiciones y los nulos actuales están en [DF4](df4.md).
+
+La primera figura será un mapa de temas por periodo. Cada celda mostrará
+cuánto supera el acierto balanceado al de su modelo nulo, junto con la
+cobertura de pares evaluables. Marcar las celdas sin soporte suficiente.
+Comparar ese mapa con los cambios de bando entre actores comunes.
+
+- **Eje compartido.** La predicción se transfiere a varios temas excluidos
+  y al periodo siguiente.
+- **Conflictos cruzados.** Hay antagonismo persistente dentro de los temas,
+  pero cada tema se predice mejor desde su propia historia.
+- **Reorganización.** La transferencia dentro del periodo se mantiene
+  mientras cae la del pasado al presente. Comprobar si coincide con
+  rotación de actores, cambios de cobertura o un cambio de bandos.
+
+## Prototipos en orden de prioridad
+
+### 1. Chile · noticias por tema y semestre
+
+Usar [la tabla agregada de la tesis](https://github.com/bpalas/signed-cleavage-chile/tree/main/data/mart)
+y conservar los conteos positivos y negativos por pareja, tema y semestre.
+Al excluir `otro` y `no_politico` y exigir más del 60 % de interacciones
+del mismo signo, quedan 56.566 filas en 372 de 375 combinaciones posibles
+de 15 temas y 25 semestres. La mediana es de 84 pares por celda ocupada,
+pero 58 celdas tienen menos de 30. Son cifras de cobertura del archivo
+publicado, previas a cualquier filtro de actividad.
+
+- [ ] Comparar semestres y años. Medir por celda cuántos actores y pares
+  tienen historia suficiente y cuántos signos de cada clase se observan.
+- [ ] Contrastar el periodo alrededor de 2019 con el resto de la serie.
+  Estimar también los cambios sin fijar una fecha. Separar pares recurrentes
+  de pares ausentes del entrenamiento para medir cuánto aporta la estructura.
+
+### 2. Asamblea General de la ONU · países por asunto y quinquenio
+
+La [versión pública de UN Votes](https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-03-23)
+ofrece una réplica con votos observados y seis asuntos. De 6.202 votaciones
+entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
+
+- [ ] Unir `issues.csv`, `roll_calls.csv` y `unvotes.csv` por `rcid`.
+  Empezar con los 1.897 identificadores de tema único de 1980 a 2019.
+  Los seis asuntos tienen entre 13 y 84 votaciones por quinquenio en
+  esas ocho ventanas. Si se incluyen varios temas por voto, excluir de
+  entrenamiento todos los identificadores presentes en la prueba.
+- [ ] Comparar votos sí/no entre países con suficientes votos comunes.
+  Tratar abstenciones por separado y medir sensibilidad a su codificación.
+  Contrastar el acuerdo observado con permutaciones que preserven los
+  márgenes de voto por país y resolución dentro de cada tema y ventana.
+  Esto permite distinguir un eje común de una mayoría casi unánime.
+- [ ] Probar si el eje de desarme y armas nucleares anticipa el conflicto
+  en derechos humanos, y si esa transferencia cambia entre quinquenios.
+
+### 3. Qué ampliar en las otras redes
+
+| Red | Prototipo | Límite que hay que controlar |
+|---|---|---|
+| [Senado de EE. UU.](https://github.com/unitedstates/congress) | Vincular votos nominales a proyectos y áreas legislativas por congreso. Comparar con el [análisis temporal](supra.md) en los mismos años. | El grafo agregado pierde el tema. Medir la proporción de votos vinculables y reservar el partido para Cl4. |
+| [Travian](df4.md) | Usar las cuatro semanas disponibles para probar si comercio y mensajes anticipan entre qué jugadores habrá ataques. | La acción determina el signo. Permutar destinos preservando actividad por tipo y semana. Cuatro ventanas limitan las inferencias sobre regímenes largos. |
+| [Reddit Hyperlinks](https://snap.stanford.edu/data/soc-RedditHyperlinks.html) | Recuperar fechas y enlaces en títulos y cuerpos desde la fuente original. Comparar comunidades por trimestre como prueba fuera de la política institucional. | Son canales de enlace. Auditar duplicados, dirección y la distinción entre sentimiento negativo y ausencia de negatividad antes de interpretar los signos. |
+
+## Cómo validar la extensión espectral
+
+El [prototipo actual](supra.md) acopla copias activas de un actor en
+periodos consecutivos. La extensión propuesta usa una Laplaciana con signo
+por tema y periodo, con dos pesos independientes.
+
+$$
+\mathcal L = \bigoplus_{t,\ell} L^\pm_{\ell,t}
++ \omega_T L_{\mathrm{tiempo}} + \omega_L L_{\mathrm{temas}}.
+$$
+
+- [ ] Simular capas alineadas y cruzadas con bandos estables, cambios
+  graduales y quiebres abruptos. Variar también la rotación de actores y
+  la densidad manteniendo los bandos fijos. Medir recuperación de bandos,
+  error de fecha del quiebre y falsas alarmas.
+- [ ] Comparar el eje por periodo, PCD, acoplamiento solo temporal,
+  solo temático y conjunto. Elegir los pesos en datos de entrenamiento.
+  Evaluar sobre los mismos pares y publicar cobertura, acierto por signo
+  e incertidumbre por periodo. Registrar también los casos sin mejora.
+- [ ] Repetir el ajuste bajo permutaciones de identidades entre capas
+  dentro de estratos de actividad, conservando la estructura de cada grafo.
+  Romper por separado la correspondencia temática y la temporal. Exigir
+  evidencia fuera de muestra antes de interpretar un modo localizado
+  como régimen o un consenso inducido por el acoplamiento como clivaje.
+
+Puntos de partida para la revisión metodológica
+[de la supra-Laplaciana temporal](https://arxiv.org/abs/2409.11984)
+y [del seguimiento de subespacios espectrales](https://arxiv.org/abs/2412.07378).

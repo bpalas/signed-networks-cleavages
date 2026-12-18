@@ -1,6 +1,13 @@
 # signed-networks-cleavages
 
-How common are cleavages outside politics? The thesis defines a cleavage
+> **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
+
+The [research roadmap](docs/roadmap.md) starts with Chilean news and UN
+votes, then tests how far the same pattern extends outside politics.
+The [current supra-Laplacian prototype](docs/supra.md) couples consecutive
+periods. Coupling topics within each period is the next experiment.
+
+The thesis defines a cleavage
 (DF4) as a bipartition of a signed network that is antagonistic (Cl1),
 aligned across topics (Cl2), persistent over time (Cl3) and anchored in
 external groups (Cl4), each clause against its own null. The repo builds
