@@ -14,7 +14,9 @@ métodos existentes.
 [Primer piloto de dimensión y rotación](research/pilot.md). En simulaciones,
 la dimensión distingue convergencia de rotación conjunta. En Chile, las cinco
 ternas con cobertura suficiente para el piloto cambian de tendencia al
-regularizar los grados. Priorizar la calibración con topologías observadas.
+regularizar los grados. La [prueba de potencia en topologías chilenas](research/power.md)
+favorece al estimador regularizado para un cambio de eje localizado en un tema.
+Queda contrastar la diferencia temporal bajo un eje común persistente.
 
 ## Qué observar
 
