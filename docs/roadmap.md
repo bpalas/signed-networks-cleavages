@@ -64,13 +64,61 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 - [ ] Probar si el eje de desarme y armas nucleares anticipa el conflicto
   en derechos humanos, y si esa transferencia cambia entre quinquenios.
 
-### 3. Qué ampliar en las otras redes
+### 3. DerStandard y Birdwatch · interacciones entre usuarios
+
+Priorizar [el corpus de foros de Fraxanet et al.](https://doi.org/10.1038/s41597-026-07267-3)
+por sus votos con signo y etiquetas temáticas. En la [visualización de
+DerStandard](https://emmafrax.github.io/scatter.html) hay 79 puntos de nivel
+tema y 121 de subtema. La correlación de Spearman entre SAIr y proporción
+negativa es 0,239 y −0,004 respectivamente (trazas de puntos, sin ponderar,
+[versión consultada](https://github.com/emmafrax/emmafrax.github.io/blob/3aa2669aa47c887477b03f7c1227f409d32ec1f4/scatter.html)).
+Son resúmenes descriptivos. La diferencia entre niveles motiva comprobar
+si la transferencia entre temas depende de la granularidad.
+
+- [ ] Verificar en los datos originales si se pueden enlazar votante, autor
+  del comentario, fecha y etiqueta mediante identificadores estables.
+  Si se puede, construir ventanas trimestrales y excluir hilos completos
+  al validar. Comparar etiquetas amplias y finas con igual volumen de votos.
+- [ ] Usar BW1, BW2 y DerStandard agregado para contrastar particiones con
+  [Fraxanet et al. (2024)](https://osf.io/ey5ct/). Reutilizar el
+  [lector de spectral-cleavage](https://github.com/bpalas/spectral-cleavage/blob/main/src/scleavage/datasets/fraxanet.py).
+  Sus etiquetas provienen de optimizar la frustración sobre el grafo y
+  sirven como referencia algorítmica. Para Cl4 hacen falta grupos externos.
+
+### 4. Qué ampliar en las otras redes
 
 | Red | Prototipo | Límite que hay que controlar |
 |---|---|---|
 | [Senado de EE. UU.](https://github.com/unitedstates/congress) | Vincular votos nominales a proyectos y áreas legislativas por congreso. Comparar con el [análisis temporal](supra.md) en los mismos años. | El grafo agregado pierde el tema. Medir la proporción de votos vinculables y reservar el partido para Cl4. |
 | [Travian](df4.md) | Usar las cuatro semanas disponibles para probar si comercio y mensajes anticipan entre qué jugadores habrá ataques. | La acción determina el signo. Permutar destinos preservando actividad por tipo y semana. Cuatro ventanas limitan las inferencias sobre regímenes largos. |
 | [Reddit Hyperlinks](https://snap.stanford.edu/data/soc-RedditHyperlinks.html) | Recuperar fechas y enlaces en títulos y cuerpos desde la fuente original. Comparar comunidades por trimestre como prueba fuera de la política institucional. | Son canales de enlace. Auditar duplicados, dirección y la distinción entre sentimiento negativo y ausencia de negatividad antes de interpretar los signos. |
+
+## Primer control reproducible
+
+Ejecutar `.venv/bin/python scripts/simulate_multiplex.py` desde la raíz.
+En `data/processed/synthetic/` quedan los grafos Arrow, los temas y los
+bandos plantados de la semilla 0 y `multiplex-scores.csv` con las diez
+semillas. Cada escenario usa 400 actores, ocho periodos y tres temas de
+3.000 pares disjuntos por periodo y tema. Entre escenarios se conservan
+los pares y los sorteos del ruido. Se invierte el 15 % de los signos en
+esperanza (50 % en el control sin señal).
+
+El eje de referencia usa el vector propio de mayor valor algebraico de la
+adyacencia con signo. Se predice el signo de cada par en C multiplicando
+los lados estimados de sus extremos. En t=4, la mitad de los actores cambia
+de lado en todos los temas o solo en C. Acierto balanceado medio en porcentaje:
+
+| Escenario | A+B actuales → C en t=4 | A+B anteriores → C en t=4 | A+B actuales → C en t=5 | C anterior → C en t=5 |
+|---|---:|---:|---:|---:|
+| Estable | 85,1 | 85,1 | 85,0 | 84,7 |
+| Cambian todos los temas | 85,1 | 49,8 | 85,0 | 84,7 |
+| Cambia solo C | 49,8 | 49,8 | 50,0 | 84,7 |
+| Ruido | 50,3 | 50,1 | 50,3 | 50,3 |
+
+Cuando solo C se reorganiza, recupera predictibilidad desde su propia
+historia al periodo siguiente. Ese contraste permite distinguir un eje
+propio del ruido en este control idealizado. Falta medir la sensibilidad a
+cambios parciales, escasez de observaciones y acoplamiento espectral.
 
 ## Cómo validar la extensión espectral
 
