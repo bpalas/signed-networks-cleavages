@@ -45,3 +45,20 @@ end
     lambdas, mass = supra_modes(graphs, 0.05, 3)
     @test issorted(lambdas) && all(sum(mass; dims = 2) .≈ 1)
 end
+
+@testset "independent time and topic links follow active IDs" begin
+    camp = Dict(1 => 1, 2 => -1, 3 => 1)
+    a = two_camp_layer([1, 2], camp)
+    b = two_camp_layer([2, 3], camp)
+    grid = [a b; b a; a a]
+    L, offsets = supra_laplacian(grid, 2., 3.)
+    @test offsets == collect(0:2:10)
+    @test L[2,3] == L[2,6] == -3
+    @test L[2,7] == -2
+    @test L[1,7] == L[2,10] == 0
+    @test issymmetric(L)
+    @test minimum(eigvals(Symmetric(Matrix(L)))) >= -1e-9
+    @test supra_laplacian([a,b], 2.) == supra_laplacian([a b], 2., 0.)
+    @test_throws ArgumentError supra_laplacian(grid, -1., 0.)
+    @test_throws ArgumentError supra_laplacian(grid, 1., Inf)
+end

@@ -2,9 +2,23 @@
 
 > **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
 
-Un caso especialmente informativo sería que los mismos dos bandos persistieran
-durante años, pero que algunos temas dejaran de separarlos mientras otros
-comenzaran a hacerlo. ¿Cambian los bandos o cambia la agenda que los divide?
+## Preguntas centrales
+
+1. **C1 · Estructura.** ¿Cuándo dividen los distintos temas a los mismos actores
+   en los mismos bandos? Evaluar si la división anticipa relaciones en temas reservados.
+2. **C2 · Evolución.** ¿Cómo emerge, persiste, se reorganiza o desaparece ese eje?
+   Distinguir cambios de bandos de cambios en los temas que los dividen.
+
+El [mapa de preguntas y criterios de evidencia](research/questions.md) distingue
+las preguntas centrales de las **metodológicas** (M1–M4), que permiten medir
+el fenómeno, y las **exploratorias** (E1–E4), que requieren una nueva muestra.
+
+**Próximo contraste de C1.** Evaluar transferencia entre temas de la ONU.
+Reservar resoluciones completas y elegir los pesos sin usar el período de prueba.
+El [control de la supra-Laplaciana](research/supra-controls.md) muestra por qué
+la alineación de los ejes ajustados no basta para validar la transferencia.
+
+## Evidencia y límites de los métodos
 
 **Primera línea de investigación.** [Dimensión temática y cambios de eje](research/dimensionality.md)
 reúne la hipótesis, los controles y la cobertura disponible en Chile.
@@ -53,23 +67,7 @@ Comparar ese mapa con los cambios de bando entre actores comunes.
 
 ## Prototipos en orden de prioridad
 
-### 1. Chile · noticias por tema y semestre
-
-Usar [la tabla agregada de la tesis](https://github.com/bpalas/signed-cleavage-chile/tree/main/data/mart)
-y conservar los conteos positivos y negativos por pareja, tema y semestre.
-Al excluir `otro` y `no_politico` y exigir más del 60 % de interacciones
-del mismo signo, quedan 56.566 filas en 372 de 375 combinaciones posibles
-de 15 temas y 25 semestres. La mediana es de 84 pares por celda ocupada,
-pero 58 celdas tienen menos de 30. Son cifras de cobertura del archivo
-publicado, previas a cualquier filtro de actividad.
-
-- [ ] Comparar semestres y años. Medir por celda cuántos actores y pares
-  tienen historia suficiente y cuántos signos de cada clase se observan.
-- [ ] Contrastar el periodo alrededor de 2019 con el resto de la serie.
-  Estimar también los cambios sin fijar una fecha. Separar pares recurrentes
-  de pares ausentes del entrenamiento para medir cuánto aporta la estructura.
-
-### 2. Asamblea General de la ONU · países por asunto y quinquenio
+### 1. Asamblea General de la ONU · países por asunto y quinquenio
 
 La [versión pública de UN Votes](https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-03-23)
 ofrece una réplica con votos observados y seis asuntos. De 6.202 votaciones
@@ -92,6 +90,22 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
   Esto permite distinguir un eje común de una mayoría casi unánime.
 - [ ] Probar si el eje de desarme y armas nucleares anticipa el conflicto
   en derechos humanos, y si esa transferencia cambia entre quinquenios.
+
+### 2. Chile · noticias por tema y semestre
+
+Usar [la tabla agregada de la tesis](https://github.com/bpalas/signed-cleavage-chile/tree/main/data/mart)
+y conservar los conteos positivos y negativos por pareja, tema y semestre.
+Al excluir `otro` y `no_politico` y exigir más del 60 % de interacciones
+del mismo signo, quedan 56.566 filas en 372 de 375 combinaciones posibles
+de 15 temas y 25 semestres. La mediana es de 84 pares por celda ocupada,
+pero 58 celdas tienen menos de 30. Son cifras de cobertura del archivo
+publicado, previas a cualquier filtro de actividad.
+
+- [ ] Comparar semestres y años. Medir por celda cuántos actores y pares
+  tienen historia suficiente y cuántos signos de cada clase se observan.
+- [ ] Contrastar el periodo alrededor de 2019 con el resto de la serie.
+  Estimar también los cambios sin fijar una fecha. Separar pares recurrentes
+  de pares ausentes del entrenamiento para medir cuánto aporta la estructura.
 
 ### 3. DerStandard y Birdwatch · interacciones entre usuarios
 
@@ -159,8 +173,8 @@ cambios parciales, escasez de observaciones y acoplamiento espectral.
 
 ## Cómo validar la extensión espectral
 
-El [prototipo actual](supra.md) acopla copias activas de un actor en
-periodos consecutivos. La extensión propuesta usa una Laplaciana con signo
+El [prototipo temporal](supra.md) acopla copias activas de un actor en
+periodos consecutivos. La [extensión en Julia](research/supra-controls.md) usa una Laplaciana con signo
 por tema y periodo, con dos pesos independientes.
 
 $$
@@ -168,6 +182,8 @@ $$
 + \omega_T L_{\mathrm{tiempo}} + \omega_L L_{\mathrm{temas}}.
 $$
 
+- [x] Contrastar acoplamientos fijos en paneles completos con bandos estables,
+  temas cruzados, quiebre conjunto y signos al azar (M2).
 - [ ] Simular capas alineadas y cruzadas con bandos estables, cambios
   graduales y quiebres abruptos. Variar también la rotación de actores y
   la densidad manteniendo los bandos fijos. Medir recuperación de bandos,

@@ -12,22 +12,39 @@ an unsigned coupling of weight omega between the copies of a node in
 consecutive layers where it is active. It is singular only when every layer
 is balanced and the coupled copies keep their side."""
 function supra_laplacian(graphs::Vector{ActiveGraph}, omega::Real)
-    sizes = [length(g.nodes) for g in graphs]
-    offsets = cumsum([0; sizes[1:end-1]])
-    n = sum(sizes)
+    return supra_laplacian(reshape(graphs, 1, :), omega, 0)
+end
+
+"""Rows are topics, columns are ordered periods. Match active actors by ID
+across adjacent periods within a topic and all topics within a period.
+Offsets follow Julia column order (topic varies fastest)."""
+function supra_laplacian(grid::AbstractMatrix{ActiveGraph}, temporal::Real, thematic::Real)
+    all(w -> isfinite(w) && w >= 0, (temporal, thematic)) ||
+        throw(ArgumentError("couplings must be finite and nonnegative"))
+    isempty(grid) && throw(ArgumentError("empty panel"))
+    graphs = vec(grid)
+    offsets = cumsum([0; [length(g.nodes) for g in graphs]])[1:end-1]
     I, J, V = Int[], Int[], Float64[]
-    for l in 1:length(graphs)-1
-        next = Dict(node => i for (i, node) in enumerate(graphs[l+1].nodes))
+    function couple(l, r, omega)
+        iszero(omega) && return
+        next = Dict(node => i for (i, node) in enumerate(graphs[r].nodes))
         for (i, node) in enumerate(graphs[l].nodes)
             j = get(next, node, 0)
             j == 0 && continue
-            a, b = offsets[l] + i, offsets[l+1] + j
+            a, b = offsets[l] + i, offsets[r] + j
             append!(I, (a, b, a, b)); append!(J, (a, b, b, a))
             append!(V, (omega, omega, -omega, -omega))
         end
     end
+    m = size(grid, 1)
+    for l in eachindex(graphs)
+        l + m <= length(graphs) && couple(l, l + m, temporal)
+        for r in (l+1):(m * cld(l, m))
+            couple(l, r, thematic)
+        end
+    end
     blocks = blockdiag((signed_normalized_laplacian(g.weighted) for g in graphs)...)
-    return blocks + sparse(I, J, V, n, n), offsets
+    return blocks + sparse(I, J, V, size(blocks)...), offsets
 end
 
 """Two smallest eigenvalues and the bottom eigenvector of a symmetric positive

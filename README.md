@@ -4,15 +4,17 @@
 
 ## Research guide
 
-Start with the [dimensionality hypothesis and Chilean coverage audit](docs/research/dimensionality.md).
-It distinguishes topics converging on one axis from a rotation of that axis over time.
+Start with the [research questions and evidence criteria](docs/research/questions.md).
+The two central questions concern shared divisions across topics and their
+evolution over time. The map tracks method validation and exploratory findings
+separately, with a proposed independent test for each finding.
 
 | Workstream | Entry point |
 |---|---|
 | Research question, comparisons and sources | [Roadmap](docs/roadmap.md) · [Focused literature review](docs/research/prior-art.md) |
 | Data and overlap between topics | [Arrow schema](shared/schema.md) · [Coverage script](scripts/topic_overlap.py) |
 | Controlled experiments | [Paired simulations](scripts/simulate_multiplex.py) · [Expected outcomes](docs/roadmap.md#primer-control-reproducible) |
-| Temporal estimation | [Supra-Laplacian prototype](docs/supra.md) · [Experiment](configs/experiments/supra.yaml) |
+| Temporal estimation | [Time and topic controls](docs/research/supra-controls.md) · [Supra-Laplacian prototype](docs/supra.md) · [Experiment](configs/experiments/supra.yaml) |
 
 Keep hypotheses and decision criteria in `docs/research/`, reusable estimators
 in `julia/SignedRoles/src/`, and data builders in `python/signed_roles/builders/`.
