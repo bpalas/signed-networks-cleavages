@@ -65,6 +65,11 @@ La [versión pública de UN Votes](https://github.com/rfordatascience/tidytuesda
 ofrece una réplica con votos observados y seis asuntos. De 6.202 votaciones
 entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 
+- [x] [Piloto de votos registrados](research/vote-replication.md) con dos décadas
+  de la ONU y dos quinquenios de la Corte Suprema de EE. UU. Se detecta alineación
+  entre temas. En la ONU la dirección del cambio depende de una capa.
+- [ ] Evaluar la transferencia de los otros cinco temas al conflicto palestino
+  fuera de 2000–19, manteniendo separadas las resoluciones de prueba.
 - [ ] Unir `issues.csv`, `roll_calls.csv` y `unvotes.csv` por `rcid`.
   Empezar con los 1.897 identificadores de tema único de 1980 a 2019.
   Los seis asuntos tienen entre 13 y 84 votaciones por quinquenio en
