@@ -20,6 +20,11 @@ El [contraste temporal](research/temporal-null.md) deja la caída media
 dentro de la referencia de un eje persistente. La señal exploratoria de
 pensiones, proceso constituyente y salud requiere una réplica independiente.
 
+[Robustez del cambio al retirar una capa](research/robustness.md). Dos escenarios
+con la misma dimensión inicial y final se distinguen al examinar la menor
+ganancia de alineación tras retirar un tema. El siguiente paso es calibrar
+esta prueba con los patrones de participación reales de cada fuente.
+
 ## Qué observar
 
 En cada periodo con antagonismo (Cl1), estimar los bandos dejando fuera un
