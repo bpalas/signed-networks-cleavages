@@ -25,6 +25,11 @@ con la misma dimensión inicial y final se distinguen al examinar la menor
 ganancia de alineación tras retirar un tema. El siguiente paso es calibrar
 esta prueba con los patrones de participación reales de cada fuente.
 
+[Recuperación con igual presupuesto de observaciones](research/recovery.md).
+Comparar la señal esperada con la recuperación espectral cerca del cruce
+entre sumar temas y sumar períodos. Repetir con varios tamaños y grados
+antes de proponer un umbral de detectabilidad.
+
 ## Qué observar
 
 En cada periodo con antagonismo (Cl1), estimar los bandos dejando fuera un

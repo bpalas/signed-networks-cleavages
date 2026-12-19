@@ -30,3 +30,27 @@ nulo y validación temporal. Priorizar trabajos que ya midan dimensión entre
 capas con signo y transferencia a temas excluidos.
 
 [Protocolo de medición](dimensionality.md) · [Revisión general del proyecto](../literature.md)
+
+## Recuperación del eje bajo ruido y persistencia
+
+La [simulación pareada](recovery.md) separa dos fuentes de evidencia sobre el
+presente. Podemos observar otros temas hoy o el mismo tema en períodos anteriores.
+La comparación mantiene fijo el número de observaciones. La revisión es parcial.
+En esta ampliación se consultaron documentos y bibliografías de implementaciones.
+El acceso directo a arXiv y Crossref estuvo bloqueado.
+
+| Fuente consultada | Implicación para el diseño |
+|---|---|
+| [Saade et al., bibliografía de BetheHessian.jl](https://github.com/alaa-saade/BetheHessian.jl/tree/c25305a4f8641592cb5795d7a9a35e01a87808ed) | Identifica *Spectral detection in the censored block model* (ISIT 2015). Es el antecedente a cotejar para la observación de productos binarios con ruido. La simulación usa grado medio fijo y un estimador distinto. |
+| [Xu y Hero, Xu, Dynamic SBM Toolbox](https://github.com/IdeasLabUT/Dynamic-Stochastic-Block-Model/tree/aa69433d908e60f04386fa85e21794d33996a041) | La implementación distingue modelos de evolución de aristas y de transición de bloques. Aquí la memoria reside en los actores y se remuestrean los pares. Conviene separar ambos mecanismos en el siguiente control. |
+| [Froyland, Kalia y Koltai, ejemplo del Senado](https://github.com/mkalia94/TemporalNetworks.jl/blob/dfc5a0dfd4cc127da55a76d8d0f4d595ccf3d239/docs/src/Senator.md) | La similitud de voto está entre 0 y 1. El ejemplo distingue senadores con composición variable y estados con panel fijo. Usar vínculos negativos y añadir temas exige especificar otra construcción. |
+| [Athamnah y Aviyente, SignedSC](https://github.com/SemaAthamnah/SignedSC/tree/66cdaeb96cc4280d47d4a2ecbb32b273e58af152), [MLSP 2025](https://doi.org/10.1109/MLSP62443.2025.11204257) | En redes cerebrales multicapa con signo, Signed SC-K suma proyectores espectrales para estimar consenso. Esto ya cubre el principio de combinar subespacios. Falta evaluar cómo cambia la recuperación al mezclar temas discordantes y períodos antiguos. |
+
+Dos lecturas prioritarias pendientes de verificación en texto completo son
+Taylor et al., [*Enhanced Detectability of Community Structure in Multilayer Networks through Layer Aggregation*](https://doi.org/10.1103/PhysRevLett.116.228301),
+y Ghasemian et al., [*Detectability Thresholds and Optimal Algorithms for Community Structure in Dynamic Networks*](https://doi.org/10.1103/PhysRevX.6.031005).
+Antes de atribuir novedad, comparar los supuestos de etiquetas compartidas,
+persistencia, observación del signo, límite de tamaño y presupuesto por estimador.
+La hipótesis de interés es si la dependencia entre aristas y la presencia de
+ejes alternativos explican que una estrategia recupere mejor los bandos aun
+cuando tenga menor acuerdo medio por arista con la partición verdadera.
