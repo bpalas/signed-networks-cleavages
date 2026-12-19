@@ -32,7 +32,7 @@ def axis(a):
     active = abs(a).sum(axis=0) > 1e-10
     out = np.zeros(len(a))
     if active.sum() >= 3:
-        out[active] = axes(a[np.ix_(active, active)])[1]
+        out[active] = axes(a[np.ix_(active, active)], regularized_only=True)[0]
     return out
 
 

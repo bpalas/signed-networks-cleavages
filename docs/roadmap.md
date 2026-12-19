@@ -136,6 +136,10 @@ negativa es 0,239 y −0,004 respectivamente (trazas de puntos, sin ponderar,
 Son resúmenes descriptivos. La diferencia entre niveles motiva comprobar
 si la transferencia entre temas depende de la granularidad.
 
+- [x] [Comparar los tres niveles de DerStandard y evaluar Birdwatch](research/fraxanet.md).
+  Dos clases muestran transferencia entre motivos de verificación. La señal
+  temporal es sensible a conservar una nota por tuit. El acceso a los
+  datos originales de DerStandard y OSF devolvió HTTP 403.
 - [ ] Verificar en los datos originales si se pueden enlazar votante, autor
   del comentario, fecha y etiqueta mediante identificadores estables.
   Si se puede, construir ventanas trimestrales y excluir hilos completos

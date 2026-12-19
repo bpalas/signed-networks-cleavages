@@ -111,14 +111,14 @@ def project(votes):
     return centered.T
 
 
-def axes(matrix):
+def axes(matrix, *, regularized_only=False):
     graph = matrix.copy()
     np.fill_diagonal(graph, 0)
     degree = np.abs(graph).sum(axis=1)
     if np.any(degree == 0):
         raise ValueError("Isolated actor")
     scores = []
-    for offset in (0, degree.mean()):
+    for offset in ((degree.mean(),) if regularized_only else (0, degree.mean())):
         scale = 1 / np.sqrt(degree + offset)
         values, vectors = np.linalg.eigh(graph * np.outer(scale, scale))
         if values[-1] - values[-2] < 1e-8:
