@@ -74,6 +74,7 @@ favorece matemáticamente no sirve por sí sola como validación independiente.
 | E5 → C1 | [ONU 1995–1999](un-transfer.md). En 102 de 132 votaciones hay menos de cinco países en la minoría | ¿Predicen los otros temas una minoría recurrente o dos coaliciones amplias? | Repetir en otra ventana por tamaño de minoría con márgenes de voto fijos |
 | E6 → M3, C2 | [ONU con panel fijo](persistence.md). Alta similitud de posiciones y baja continuidad de signos | ¿Cuándo una frontera de clasificación genera rotación aparente? | Comparar cortes y abstención en ventanas reservadas, con cobertura explícita |
 | E7 → M3 | [Industrias FF49](persistence.md). Un eje residual reproducible dentro de la ventana cambia respecto de la anterior | ¿Cambian los sectores o se intercambia el orden de dos modos? | Comparar proyectores de rango dos, brechas y sensibilidad a fechas y factores |
+| E8 → C1 | [Política y cine](cross-domain.md). La ventaja frente a frecuencias es grande en la Corte y débil o negativa en las otras fuentes | ¿Cuándo importa conocer las coaliciones además de la propensión individual? | Medir en entrenamiento si se alterna el bando favorable y contrastar la ganancia en categorías y fechas reservadas |
 
 Los contrastes temporales de ONU y Corte no establecieron un cambio significativo.
 E1 y E2 siguen abiertas. Para convertir una exploración en hipótesis de contraste,

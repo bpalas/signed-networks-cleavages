@@ -11,7 +11,7 @@
 
 El [mapa de preguntas y criterios de evidencia](research/questions.md) distingue
 las preguntas centrales de las **metodológicas** (M1–M4), que permiten medir
-el fenómeno, y las **exploratorias** (E1–E7), que requieren una nueva muestra.
+el fenómeno, y las **exploratorias** (E1–E8), que requieren una nueva muestra.
 
 **C1 y C2 · [Auditoría de persistencia](research/persistence.md).** En un panel
 fijo de 131 países, los cinco temas restantes anticipan derechos humanos en
@@ -20,10 +20,17 @@ estable que su clasificación en dos bandos. Un cambio de etiquetas por sí solo
 no establece una reorganización política. En la [Corte Suprema](research/margins.md)
 la transferencia se replica en otra composición judicial.
 
-**Próxima prueba.** Comparar el corte en cero con una regla que permita
-posiciones indeterminadas. Elegir la regla en entrenamiento y medir acierto
-y cobertura en otra muestra. En FF49 comprobar primero si el aparente cambio
-de eje refleja un intercambio entre modos espectrales.
+**C1 · [Comparación entre política y cine](research/cross-domain.md).**
+A tamaños de grupo fijos, el consenso de la red supera una regla basada en
+frecuencias individuales en la Corte (+12,99 puntos de acierto balanceado)
+y en la ONU (+1,14), pero queda por debajo en MovieLens (−0,84).
+La alineación entre capas de entrada por sí sola no predice qué capa
+reservada será fácil de recuperar.
+
+**Próxima prueba.** En otra red con decisiones repetidas, estimar si los
+grupos alternan entre apoyo y rechazo en entrenamiento. Medir en decisiones
+nuevas si la estructura añade información sobre las frecuencias individuales.
+Mantener como controles los casos sin mejora.
 
 El [control de la supra-Laplaciana](research/supra-controls.md) muestra por qué
 la alineación de los ejes ajustados no basta para validar la transferencia.
