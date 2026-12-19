@@ -1,0 +1,4 @@
+level,n,rho,partial_volume,top_k,both,expected,matched_pairs,median_gap
+General Tag,19,0.007018,0.034825,5,2,1.315789,7,0.078754
+Topic,79,0.238948,0.158500,20,8,5.063291,156,0.038155
+Subtopic,121,-0.004071,-0.016881,31,11,7.942149,332,0.040042
