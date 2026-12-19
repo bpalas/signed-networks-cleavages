@@ -68,7 +68,7 @@ totales de la evaluación como restricciones del contraste y no como predictores
 No atribuimos significancia al promedio global. Las rondas comparten datos.
 
 En la ONU en 1995–1999 el mismo 72,6 % de acierto se compara ahora con
-71,1 % de referencia frente al 61,1 % del control estratificado anterior.
+71,2 % de referencia frente al 61,1 % del control estratificado anterior.
 Solo derechos humanos supera el nuevo control ese quinquenio. En todo el
 período supera el control en cinco de cinco ventanas, con ventaja media de
 12,1 puntos. Desarrollo económico lo supera en 2010–2014 y 2015–2019.
