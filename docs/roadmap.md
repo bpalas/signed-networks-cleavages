@@ -11,14 +11,19 @@
 
 El [mapa de preguntas y criterios de evidencia](research/questions.md) distingue
 las preguntas centrales de las **metodológicas** (M1–M4), que permiten medir
-el fenómeno, y las **exploratorias** (E1–E5), que requieren una nueva muestra.
+el fenómeno, y las **exploratorias** (E1–E7), que requieren una nueva muestra.
 
-**C1 y C2 · [Coaliciones y persistencia](research/margins.md).** Al fijar
-los totales por actor y decisión, derechos humanos supera la referencia en
-los cinco quinquenios de la ONU. Los integrantes de los bandos cambian entre
-ventanas. En la Corte la transferencia se replica en seis temas con otra
-composición judicial. La próxima prueba debe controlar familias de resoluciones
-recurrentes y estimar incertidumbre por bloques temporales.
+**C1 y C2 · [Auditoría de persistencia](research/persistence.md).** En un panel
+fijo de 131 países, los cinco temas restantes anticipan derechos humanos en
+los cinco quinquenios de la ONU. La posición relativa de los actores es más
+estable que su clasificación en dos bandos. Un cambio de etiquetas por sí solo
+no establece una reorganización política. En la [Corte Suprema](research/margins.md)
+la transferencia se replica en otra composición judicial.
+
+**Próxima prueba.** Comparar el corte en cero con una regla que permita
+posiciones indeterminadas. Elegir la regla en entrenamiento y medir acierto
+y cobertura en otra muestra. En FF49 comprobar primero si el aparente cambio
+de eje refleja un intercambio entre modos espectrales.
 
 El [control de la supra-Laplaciana](research/supra-controls.md) muestra por qué
 la alineación de los ejes ajustados no basta para validar la transferencia.

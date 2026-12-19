@@ -17,14 +17,17 @@ def trade(x, a, b, rng):
         v[rows] = -choices
 
 
-def path(pred, votes, seed, size=4000):
+def path(pred, votes, seed, size=4000, weights=None):
     """Serial random-position Monte Carlo test for a reversible transition."""
     rng = np.random.default_rng(seed)
     index = rng.integers(size)
 
     def score(x):
         same, diff, _ = sensitivities(pred, x)
-        return ((same + diff) / 2).mean(axis=1)
+        scores = (same + diff) / 2
+        if weights is None:
+            return scores.mean(axis=1)
+        return np.average(scores, axis=1, weights=weights)
 
     draws = np.empty((size, len(pred)))
     draws[index] = score(votes)

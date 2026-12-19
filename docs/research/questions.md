@@ -72,6 +72,8 @@ favorece matemáticamente no sirve por sí sola como validación independiente.
 | E3 → M1 | [Simulación](recovery.md). Más señal media por arista puede coexistir con peor recuperación | ¿Cuánto influyen ejes competidores y dependencias entre pares? | Variar tamaño y grado alrededor del cruce de señal con semillas nuevas |
 | E4 → M2 | [Control sin señal](supra-controls.md). El ajuste conjunto genera ejes casi idénticos | ¿Cómo seleccionar pesos que eviten consenso artificial y retengan señal débil? | Comparar pesos elegidos por transferencia y por ajuste interno sobre paneles independientes |
 | E5 → C1 | [ONU 1995–1999](un-transfer.md). En 102 de 132 votaciones hay menos de cinco países en la minoría | ¿Predicen los otros temas una minoría recurrente o dos coaliciones amplias? | Repetir en otra ventana por tamaño de minoría con márgenes de voto fijos |
+| E6 → M3, C2 | [ONU con panel fijo](persistence.md). Alta similitud de posiciones y baja continuidad de signos | ¿Cuándo una frontera de clasificación genera rotación aparente? | Comparar cortes y abstención en ventanas reservadas, con cobertura explícita |
+| E7 → M3 | [Industrias FF49](persistence.md). Un eje residual reproducible dentro de la ventana cambia respecto de la anterior | ¿Cambian los sectores o se intercambia el orden de dos modos? | Comparar proyectores de rango dos, brechas y sensibilidad a fechas y factores |
 
 Los contrastes temporales de ONU y Corte no establecieron un cambio significativo.
 E1 y E2 siguen abiertas. Para convertir una exploración en hipótesis de contraste,
@@ -84,7 +86,9 @@ Mantener el vínculo con el hallazgo de origen.
 El [contraste con márgenes fijos](margins.md) distingue transferencia repetida
 y continuidad de los actores en cada bando. La primera puede subsistir cuando
 la segunda es débil. Evaluar ambas por separado y conservar el control por
-tamaño de minoría. No se modifica la definición DF4 a partir de estos pilotos.
+tamaño de minoría. La [auditoría de C2](persistence.md) matiza la primera
+lectura de la ONU. Los cambios en las etiquetas binarias coexisten con
+posiciones continuas y rangos similares en un panel fijo. No se modifica la definición DF4 a partir de estos pilotos.
 
 ## Protocolo del artículo y primera evaluación
 
