@@ -140,6 +140,11 @@ si la transferencia entre temas depende de la granularidad.
   Dos clases muestran transferencia entre motivos de verificación. La señal
   temporal es sensible a conservar una nota por tuit. El acceso a los
   datos originales de DerStandard y OSF devolvió HTTP 403.
+- [x] [Probar cinco temas inferidos del texto en Birdwatch](research/fraxanet.md#transferencia-entre-temas-en-birdwatch).
+  Elecciones, pandemia y policía muestran transferencia incluso en parejas
+  sin notas comunes en entrenamiento. La persistencia queda abierta.
+- [ ] Entrenar una sola partición y reservar varios temas simultáneamente
+  en una muestra nueva. Medir primero la cobertura de parejas y notas.
 - [ ] Verificar en los datos originales si se pueden enlazar votante, autor
   del comentario, fecha y etiqueta mediante identificadores estables.
   Si se puede, construir ventanas trimestrales y excluir hilos completos

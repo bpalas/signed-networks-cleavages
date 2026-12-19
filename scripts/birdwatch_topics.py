@@ -15,9 +15,9 @@ TOPICS = {
 
 def label(notes):
     text = notes.summary.fillna("").str.lower().str.replace(r"https?://\S+", " ", regex=True)
-    hits = pd.DataFrame({
-        key: text.str.contains(rf"\b(?:{pattern})\b") for key, pattern in TOPICS.items()
-    })
+    hits = pd.DataFrame(
+        {key: text.str.contains(rf"\b(?:{pattern})\b") for key, pattern in TOPICS.items()}
+    )
     unique = hits.groupby(notes.tweetId).transform("max").sum(axis=1).eq(1)
     return hits.idxmax(axis=1).where(unique & hits.any(axis=1))
 
@@ -27,4 +27,20 @@ def dataset():
     notes = read("notes", ["noteId", "tweetId", "summary"])
     notes = notes[notes.noteId.isin(data.noteId)].copy()
     notes["layer"] = label(notes)
-    return data.drop(columns="layer").merge(notes[["noteId","layer"]].dropna(), on="noteId", validate="m:1")
+    result = data.drop(columns="layer").merge(
+        notes[["noteId", "layer"]].dropna(), on="noteId", validate="m:1"
+    )
+    quarters = data.groupby("tweetId").date.transform(lambda x: x.dt.quarter.nunique())
+    result["crosses"] = result.tweetId.isin(data.loc[quarters.gt(1), "tweetId"])
+    return result
+
+
+def experiments(data):
+    for name in ("main", "one_note", "without_pandemic"):
+        layers = tuple(k for k in TOPICS if name != "without_pandemic" or k != "pandemic")
+        result = run(data, one_note=name == "one_note", layers=layers, history=True)
+        yield result.assign(sample=name)
+
+
+if __name__ == "__main__":
+    print(pd.concat(experiments(dataset())).to_csv(index=False, float_format="%.8f"), end="")

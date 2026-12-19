@@ -62,13 +62,15 @@ def source():
     return data.merge(notes[["noteId", "tweetId", "layer"]], on="noteId", validate="m:1")
 
 
-def split(data, temporal):
+def split(data, temporal, layers=LAYERS):
     single = data.groupby("tweetId").layer.transform("nunique").eq(1)
-    data = data[single & data.layer.isin(LAYERS)]
+    data = data[single & data.layer.isin(layers)]
     if not temporal:
         return data, data
     early = data.date < pd.Timestamp("2021-04-01", tz="UTC")
     clean = early.groupby(data.tweetId).transform("nunique") == 1
+    if "crosses" in data:
+        clean &= ~data.crosses
     return data[early & clean], data[~early & clean]
 
 
@@ -80,39 +82,69 @@ def table(data, actors):
     )
 
 
-def evaluate(train, test, target, seed):
+def pair_coverage(responses, x, z):
+    """Pool pair-note observations by co-rating history. Descriptive only."""
+    seen = np.isfinite(responses).astype(float)
+    shared = seen @ seen.T
+    i, j = np.triu_indices(len(z), 1)
+    same_camp = z[i] == z[j]
+    yes = (x == 1).astype(float)
+    no = (x == -1).astype(float)
+    agree = (yes @ yes.T + no @ no.T)[i, j]
+    differ = (yes @ no.T + no @ yes.T)[i, j]
+    out = {}
+    for name, mask in (("new", shared[i, j] == 0), ("repeat", shared[i, j] > 0)):
+        a, b = agree[mask].sum(), differ[mask].sum()
+        out[name + "_pairs"] = int(((agree + differ)[mask] > 0).sum())
+        out[name + "_agree"] = int(a)
+        out[name + "_differ"] = int(b)
+        if a and b:
+            out[name + "_pooled"] = (
+                agree[mask & same_camp].sum() / a + differ[mask & ~same_camp].sum() / b
+            ) / 2
+    return out
+
+
+def prepare_fold(train, test, target, layers):
     train = train[train.layer != target]
     test = test[test.layer == target]
     if set(train.tweetId) & set(test.tweetId):
         raise ValueError("Tweet leaked across folds")
     exposure = train.groupby("participantId").layer.agg(["size", "nunique"])
     actors = exposure.index[(exposure["size"] >= 5) & (exposure["nunique"] >= 2)]
-    inputs = [table(train[train.layer == k], actors) for k in LAYERS if k != target]
+    inputs = [table(train[train.layer == k], actors) for k in layers if k != target]
     pred = predict(inputs)
     responses = np.hstack(inputs)
     active = pred != 0
     v = table(test, actors)[active]
     z = pred[active]
-    counts = np.isfinite(responses[active]).sum(axis=1)
-    rate = (np.nanmean(responses[active], axis=1) + 1) / 2
-    strata = 10 * np.minimum((rate * 5).astype(int), 4) + np.digitize(counts, [10, 20, 50])
     valid = (v == 1).any(axis=0) & (v == -1).any(axis=0) & (np.isfinite(v).sum(axis=0) >= 3)
     x = v[:, valid]
+    return len(actors), len(test), v.shape[1], responses[active], x, z
+
+
+def evaluate(train, test, target, seed, layers=LAYERS, history=False):
+    panel, ratings, notes, responses, x, z = prepare_fold(train, test, target, layers)
+    counts = np.isfinite(responses).sum(axis=1)
+    rate = (np.nanmean(responses, axis=1) + 1) / 2
+    strata = 10 * np.minimum((rate * 5).astype(int), 4) + np.digitize(counts, [10, 20, 50])
     row = {
         "layer": target,
-        "training_panel": len(actors),
+        "training_panel": panel,
         "predicted": len(z),
         "smaller_camp": min((z < 0).sum(), (z > 0).sum()),
-        "notes": v.shape[1],
+        "notes": notes,
         "evaluated": x.shape[1],
-        "ratings": len(test),
+        "ratings": ratings,
         "used": np.isfinite(x).sum(),
     }
     mask = np.isfinite(x).astype(float)
     opposite = (x == 1).astype(float).T @ (x == -1).astype(float)
     row["common_pairs"] = np.triu(mask.T @ mask >= 2, 1).sum()
     row["movable_pairs"] = np.triu(opposite * opposite.T > 0, 1).sum()
-    if not valid.any():
+    if history:
+        row.update(pair_coverage(responses, x, z))
+    if not x.shape[1]:
         return row
     draws, idx = path(z[None, :], x, seed)
     score = draws[idx, 0]
@@ -139,10 +171,10 @@ def evaluate(train, test, target, seed):
     return row
 
 
-def run(data, one_note=False):
+def run(data, one_note=False, layers=LAYERS, history=False):
     frames = []
     for temporal in (False, True):
-        train, test = split(data, temporal)
+        train, test = split(data, temporal, layers)
         if one_note:
 
             def first(frame):
@@ -150,7 +182,10 @@ def run(data, one_note=False):
                 return frame[frame.noteId == chosen]
 
             train, test = first(train), first(test)
-        rows = [evaluate(train, test, t, 1400 + 10 * temporal + i) for i, t in enumerate(LAYERS)]
+        rows = [
+            evaluate(train, test, t, 1400 + 10 * temporal + i, layers, history)
+            for i, t in enumerate(layers)
+        ]
         frame = pd.DataFrame(rows)
         frame["design"] = "past" if temporal else "current"
         for name in ["fixed", "strata"]:

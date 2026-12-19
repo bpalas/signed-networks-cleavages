@@ -67,3 +67,65 @@ def test_regularization_can_identify_disconnected_graph():
     assert np.linalg.norm(axis(a)[2:]) > 0
     with pytest.raises(ValueError, match="Unidentified"):
         axis(np.sign(a))
+
+
+def test_topic_exclusions_apply_to_whole_tweet():
+    from scripts.birdwatch_topics import label
+
+    notes = pd.DataFrame(
+        {
+            "tweetId": [1, 1, 2, 3, 4, 5, 6, 6],
+            "summary": [
+                "vaccine",
+                "election",
+                "COVID-19 and guns",
+                "https://example.org/police",
+                None,
+                "BORDER https://example.org/vaccine",
+                "Ballots",
+                "unknown",
+            ],
+        }
+    )
+    assert label(notes).dropna().to_dict() == {5: "migration", 6: "elections"}
+
+
+def test_temporal_exclusion_survives_dropping_untagged_note():
+    data = pd.DataFrame(
+        {
+            "tweetId": [1, 2, 3],
+            "layer": ["guns", "guns", "migration"],
+            "crosses": [True, False, False],
+            "date": pd.to_datetime(["2021-02-01", "2021-03-01", "2021-05-01"], utc=True),
+        }
+    )
+    train, test = split(data, True, ("guns", "migration"))
+    assert list(train.tweetId) == [2]
+    assert list(test.tweetId) == [3]
+    current, _ = split(data, False, ("guns",))
+    assert list(current.tweetId) == [1, 2]
+
+
+def test_pair_history_distinguishes_shared_notes_from_same_topic():
+    from scripts.birdwatch_transfer import pair_coverage
+
+    training = np.array([[1, np.nan], [-1, np.nan], [np.nan, 1]])
+    held = np.array([[1, 1], [1, -1], [-1, np.nan]])
+    row = pair_coverage(training, held, np.array([1, 1, -1]))
+    assert row["new_pairs"] == row["new_differ"] == 2
+    assert row["new_agree"] == 0
+    assert "new_pooled" not in row
+    assert row["repeat_pairs"] == 1
+    assert row["repeat_agree"] == row["repeat_differ"] == 1
+    assert row["repeat_pooled"] == 0.5
+
+
+def test_new_pair_statistic_ignores_pairs_seen_in_training():
+    from scripts.birdwatch_new_pairs import unseen_score
+
+    train = np.array([[1, np.nan], [1, np.nan], [np.nan, 1]])
+    x = np.array([[1], [-1], [1]])
+    score = unseen_score(train, x, np.array([1, -1, 1]))
+    assert score(x) == 1
+    assert score(np.array([[1], [-1], [-1]])) == 0
+    assert score(np.ones_like(x)) == 0.5

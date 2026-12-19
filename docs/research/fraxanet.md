@@ -142,3 +142,67 @@ incluso si alguna nota carece de etiqueta. Repetir con una nota por tuit y,
 por separado, sin pandemia para comprobar la dependencia de la capa con más
 votos. Mantener Holm dentro de cada diseño y considerar las repeticiones
 análisis de sensibilidad. Registrar también los casos sin variación.
+
+## Transferencia entre temas en Birdwatch
+
+En enero–junio de 2021, las divisiones estimadas en los otros cuatro
+temas anticipan coincidencias en **elecciones, pandemia y policía**.
+De 7.065 evaluaciones clasificadas en 1.387 notas, se puntúan 1.418 votos
+en 276 notas divididas. El resultado se refiere a esta selección de
+evaluadores recurrentes. El diccionario puede confundir usos de palabras
+como «border» o «mask» y omitir alusiones indirectas. No hubo validación
+humana de las etiquetas.
+
+| Tema reservado | Notas evaluadas | Acierto por nota | Control fijo | Diferencia en puntos | p Holm |
+|---|---:|---:|---:|---:|---:|
+| Elecciones | 79 | 84,97 % | 69,77 % | +15,20 | 0,008 |
+| Pandemia | 96 | 73,57 % | 64,05 % | +9,52 | 0,0025 |
+| Policía | 59 | 74,42 % | 67,16 % | +7,26 | 0,01125 |
+| Armas | 28 | 76,56 % | 73,36 % | +3,20 | 0,3115 |
+| Migración | 14 | 76,07 % | sin variación | — | — |
+
+En los [contrastes de sensibilidad](birdwatch-topics.csv), las tres
+asociaciones se mantienen con una nota por tuit. Al retirar pandemia y
+reentrenar, elecciones y policía superan el control fijo (p ajustado de
+0,003 y 0,02775). Para elecciones, el control alternativo por estratos
+arroja p ajustado de 0,206 sin pandemia. Los paneles de actores cambian
+con las exclusiones. No podemos aislar el efecto de retirar esa capa.
+
+### ¿Basta recordar parejas que ya habían votado juntas?
+
+Añadimos este análisis **después** de observar la transferencia temática.
+En cada tema reservado puntuamos únicamente pares sin una sola nota común
+en los otros cuatro temas. Pueden haber interactuado fuera de la muestra.
+El modelo conserva las relaciones indirectas de cada actor. Ahora agrupamos
+las observaciones pareja–nota y promediamos la sensibilidad para coincidencias
+y discrepancias. Una nota con muchas parejas pesa más que en la tabla anterior.
+Aplicamos los mismos intercambios de votos y recalculamos el estadístico en
+cada paso, con 0,5 si falta una clase y Holm para los cinco temas.
+
+| Tema | Parejas distintas sin historia común | Acierto agrupado | Control fijo | p Holm |
+|---|---:|---:|---:|---:|
+| Elecciones | 432 | 77,51 % | 64,61 % | 0,006 |
+| Pandemia | 312 | 75,72 % | 62,83 % | 0,0025 |
+| Policía | 394 | 71,14 % | 64,72 % | 0,004 |
+| Armas | 145 | 75,80 % | 74,78 % | 0,3115 |
+| Migración | 90 | 79,75 % | sin variación | — |
+
+El [contraste de parejas](birdwatch-new-pairs.csv) muestra que la repetición
+directa de parejas es insuficiente para explicar los tres resultados. Cada
+exclusión estima sus propios bandos. Queda por determinar si una única
+partición predice simultáneamente varios temas reservados.
+
+### Persistencia y alcance
+
+De enero–marzo a abril–junio solo se puntúan 51 notas. En elecciones (13)
+y policía (26) los valores p ajustados son 0,269 y 0,424. En los otros tres
+temas el control fijo no varía. No podemos establecer persistencia ni
+disolución. Los temas pertenecen al debate público en una sola plataforma.
+La generalización fuera de la política requiere otra fuente.
+
+Para reproducir los dos CSV con las fuentes indicadas arriba, ejecutar
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -m scripts.birdwatch_topics > docs/research/birdwatch-topics.csv
+OPENBLAS_NUM_THREADS=1 python -m scripts.birdwatch_new_pairs > docs/research/birdwatch-new-pairs.csv
+```
