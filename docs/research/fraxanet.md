@@ -125,3 +125,20 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.birdwatch_transfer > docs/research/bird
 OPENBLAS_NUM_THREADS=1 python -m scripts.birdwatch_transfer --one-note > docs/research/birdwatch-one-note.csv
 python -m scripts.plot_fraxanet
 ```
+
+## Extensión temática exploratoria · protocolo previo al cálculo de aciertos
+
+A partir de los resúmenes en inglés de las notas, usar el diccionario de
+[scripts/birdwatch_topics.py](../../scripts/birdwatch_topics.py) sin enlaces.
+Excluir tuits con más de un tema y notas sin coincidencias. El recuento
+previo arroja 3.219 votos en pandemia, 2.135 en elecciones, 1.030 en policía,
+326 en migración y 355 en armas. Etiquetamos el texto de la nota y no
+disponemos del texto original de todos los tuits. Los cinco temas provienen
+de la misma plataforma que el análisis anterior y no son una réplica independiente.
+
+Aplicar el protocolo anterior con los cinco temas, en el semestre y entre
+trimestres. En la prueba temporal excluir tuits presentes en ambos trimestres
+incluso si alguna nota carece de etiqueta. Repetir con una nota por tuit y,
+por separado, sin pandemia para comprobar la dependencia de la capa con más
+votos. Mantener Holm dentro de cada diseño y considerar las repeticiones
+análisis de sensibilidad. Registrar también los casos sin variación.
