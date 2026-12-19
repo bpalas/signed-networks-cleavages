@@ -32,3 +32,15 @@ del quinquenio anterior, con el mismo panel de actores evaluables.
 
 El análisis es exploratorio. Los períodos de ambas fuentes ya se han usado
 en otros pilotos. No se seleccionarán ventanas ni pesos por significancia.
+
+### Réplica adicional definida tras el primer análisis
+
+El primer contraste mostró transferencia condicional en los seis temas
+judiciales. Para comprobar su alcance con una composición distinta reservamos
+los términos 2012–2014, tras verificar que los nueve identificadores de jueces
+se mantienen desde 2010. Usaremos 2010–2011 para estimar los mismos cinco
+temas de entrada por ronda. Evaluaremos el sexto solo en 2012–2014, con el
+mismo nulo, corrección de Holm sobre seis y sin seleccionar por rendimiento.
+Si una capa de entrenamiento carece de eje, se informará la limitación.
+Además mediremos la concordancia de bandos entre ventanas consecutivas
+del análisis inicial, sobre los mismos actores y permitiendo invertir etiquetas.
