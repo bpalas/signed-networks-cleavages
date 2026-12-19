@@ -13,10 +13,13 @@ El [mapa de preguntas y criterios de evidencia](research/questions.md) distingue
 las preguntas centrales de las **metodológicas** (M1–M4), que permiten medir
 el fenómeno, y las **exploratorias** (E1–E5), que requieren una nueva muestra.
 
-**C1 · [Transferencia en la ONU](research/un-transfer.md).** En 1995–1999
-los otros cinco temas anticipan el acuerdo en los seis temas excluidos.
-En 102 de 132 votaciones la minoría tiene menos de cinco países. El próximo
-contraste debe distinguir disidencia recurrente de coaliciones amplias.
+**C1 y C2 · [Coaliciones y persistencia](research/margins.md).** Al fijar
+los totales por actor y decisión, derechos humanos supera la referencia en
+los cinco quinquenios de la ONU. Los integrantes de los bandos cambian entre
+ventanas. En la Corte la transferencia se replica en seis temas con otra
+composición judicial. La próxima prueba debe controlar familias de resoluciones
+recurrentes y estimar incertidumbre por bloques temporales.
+
 El [control de la supra-Laplaciana](research/supra-controls.md) muestra por qué
 la alineación de los ejes ajustados no basta para validar la transferencia.
 
@@ -80,7 +83,7 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
   entre temas. En la ONU la dirección del cambio depende de una capa.
 - [x] Evaluar la transferencia de los otros cinco temas al conflicto palestino
   en 1995–1999. La ventaja sobre el nulo estratificado fue de dos puntos.
-- [ ] Contrastar E5 en una ventana independiente con márgenes fijos.
+- [x] Contrastar E5 con márgenes fijos y una réplica judicial en 2012–2014.
 - [ ] Unir `issues.csv`, `roll_calls.csv` y `unvotes.csv` por `rcid`.
   Empezar con los 1.897 identificadores de tema único de 1980 a 2019.
   Los seis asuntos tienen entre 13 y 84 votaciones por quinquenio en

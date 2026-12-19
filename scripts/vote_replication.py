@@ -57,15 +57,15 @@ def united_nations(start=2000, end=2019, *, whole=False):
     return votes.rename(columns={"country": "actor", "rcid": "event", "short_name": "topic"})
 
 
-def supreme_court():
+def supreme_court(start=1995, end=2004, split=2000):
     name = "SCDB_2015_03_justiceCentered_Docket.csv.gz"
     path = fetch(f"{SCDB}/{name}", "vote_layers", name, "SCDB 2015 release")
     data = pd.read_csv(path, encoding="latin1", low_memory=False)
-    data = data[data.term.between(1995, 2004)].copy()
+    data = data[data.term.between(start, end)].copy()
     # A consolidated decision can have multiple docket numbers.
     data = data[data.docketId == data.groupby("caseId").docketId.transform("min")].copy()
     data["year"] = data.term
-    data["period"] = (data.term >= 2000).astype(int)
+    data["period"] = (data.term >= split).astype(int)
     data["choice"] = data.majority.map({1: -1, 2: 1})
     data["topic"] = data.issueArea.map(AREAS)
     return data.rename(columns={"justice": "actor", "caseId": "event"})

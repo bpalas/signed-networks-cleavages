@@ -79,6 +79,13 @@ registrar antes de mirar la nueva muestra la predicción, el resultado que la
 debilitaría, el conjunto reservado, el nulo y la corrección por comparaciones.
 Mantener el vínculo con el hallazgo de origen.
 
+## Resultado de E5 y alcance para C2
+
+El [contraste con márgenes fijos](margins.md) distingue transferencia repetida
+y continuidad de los actores en cada bando. La primera puede subsistir cuando
+la segunda es débil. Evaluar ambas por separado y conservar el control por
+tamaño de minoría. No se modifica la definición DF4 a partir de estos pilotos.
+
 ## Protocolo del artículo y primera evaluación
 
 La [primera evaluación de C1](un-transfer.md) cubre 1995–1999. Para replicar **C1**
