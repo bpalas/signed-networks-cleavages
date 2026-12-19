@@ -16,7 +16,9 @@ la dimensión distingue convergencia de rotación conjunta. En Chile, las cinco
 ternas con cobertura suficiente para el piloto cambian de tendencia al
 regularizar los grados. La [prueba de potencia en topologías chilenas](research/power.md)
 favorece al estimador regularizado para un cambio de eje localizado en un tema.
-Queda contrastar la diferencia temporal bajo un eje común persistente.
+El [contraste temporal](research/temporal-null.md) deja la caída media
+dentro de la referencia de un eje persistente. La señal exploratoria de
+pensiones, proceso constituyente y salud requiere una réplica independiente.
 
 ## Qué observar
 
