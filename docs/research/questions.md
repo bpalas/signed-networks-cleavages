@@ -71,6 +71,7 @@ favorece matemáticamente no sirve por sí sola como validación independiente.
 | E2 → C2 | [Corte Suprema](vote-influence.csv). Las seis omisiones conservan la dirección del cambio | ¿La convergencia se distribuye entre temas? | Repetir en otra composición estable y calibrar M4 con el tamaño real de cada capa |
 | E3 → M1 | [Simulación](recovery.md). Más señal media por arista puede coexistir con peor recuperación | ¿Cuánto influyen ejes competidores y dependencias entre pares? | Variar tamaño y grado alrededor del cruce de señal con semillas nuevas |
 | E4 → M2 | [Control sin señal](supra-controls.md). El ajuste conjunto genera ejes casi idénticos | ¿Cómo seleccionar pesos que eviten consenso artificial y retengan señal débil? | Comparar pesos elegidos por transferencia y por ajuste interno sobre paneles independientes |
+| E5 → C1 | [ONU 1995–1999](un-transfer.md). En 102 de 132 votaciones hay menos de cinco países en la minoría | ¿Predicen los otros temas una minoría recurrente o dos coaliciones amplias? | Repetir en otra ventana por tamaño de minoría con márgenes de voto fijos |
 
 Los contrastes temporales de ONU y Corte no establecieron un cambio significativo.
 E1 y E2 siguen abiertas. Para convertir una exploración en hipótesis de contraste,
@@ -78,9 +79,10 @@ registrar antes de mirar la nueva muestra la predicción, el resultado que la
 debilitaría, el conjunto reservado, el nulo y la corrección por comparaciones.
 Mantener el vínculo con el hallazgo de origen.
 
-## Próxima prueba para el artículo
+## Protocolo del artículo y primera evaluación
 
-Priorizar **C1** en votos de la ONU. Separar resoluciones completas de tema único
+La [primera evaluación de C1](un-transfer.md) cubre 1995–1999. Para replicar **C1**
+en votos de la ONU, separar resoluciones completas de tema único
 antes de proyectarlas a pares. En ventanas anteriores elegir los pesos por
 transferencia dejando un tema fuera. Congelarlos antes de evaluar una ventana
 posterior reservada. Comparar con ejes independientes, agregación simple e historia

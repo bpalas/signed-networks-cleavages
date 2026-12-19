@@ -37,3 +37,79 @@ explícitos en `amend` y `para` elimina todas las votaciones de 1985–1994.
 Excluimos registros con un 1 en cualquiera de los campos y conservamos los
 faltantes como desconocidos. No podemos garantizar que todos correspondan a
 resoluciones completas. Se mantienen los demás filtros.
+
+## Resultado de 1995–1999
+
+La partición estimada desde los cinco temas restantes predice acuerdo y
+desacuerdo en los seis temas excluidos mejor que ambas permutaciones.
+La historia propia tiene mayor acierto en cuatro de seis temas. Esto es
+compatible con una división compartida que coexiste con dinámicas por tema.
+Los contrastes son contra identidades permutadas. Las diferencias con la
+historia son descriptivas.
+
+| Tema excluido | Votos evaluables / elegibles | Cinco temas | Nulo estratificado | p ajustado del nulo estratificado | Historia propia | Minoría ≥ 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Colonialismo | 13/23 | 73,9 % | 65,6 % | 0,003 | 82,7 % | 0 |
+| Desarme | 17/37 | 74,6 % | 55,2 % | 0,003 | 65,9 % | 7 |
+| Desarrollo económico | 11/13 | 82,4 % | 67,3 % | 0,003 | 83,7 % | 1 |
+| Derechos humanos | 39/42 | 65,6 % | 53,0 % | 0,003 | 70,6 % | 21 |
+| Conflicto palestino | 45/50 | 72,9 % | 70,9 % | 0,003 | 78,8 % | 0 |
+| Armas nucleares | 7/8 | 65,8 % | 54,9 % | 0,006 | 65,1 % | 1 |
+
+La media simple entre temas fue 72,6 % (72,8 % para acuerdo y 72,3 % para
+desacuerdo), frente a 50,0 % al permutar libremente, 61,1 % al estratificar,
+67,5 % al sumar redes, 72,6 % al incorporar el pasado y 74,5 % con la
+historia propia. Todos los p ajustados frente a permutación libre fueron 0,003.
+Las 842.028 observaciones de pares en 132 votaciones comparten países y
+resoluciones. La unidad permutada fue el país, sin tratar los pares como
+réplicas independientes.
+
+### Dos controles exploratorios posteriores
+
+1. En 102 de 132 votaciones evaluadas, el bando minoritario de la votación
+   tiene menos de cinco países en el panel. Con al menos cinco por lado quedan
+   30 decisiones. En desarme el acierto es 97,7 % en siete y en derechos
+   humanos 65,8 % en 21. En colonialismo y conflicto palestino no queda ninguna.
+   No podemos generalizar el resultado a conflictos entre bloques grandes.
+2. Clasificar por la frecuencia de sí en los cinco temas, asignando las
+   frecuencias más bajas al grupo pequeño y conservando su tamaño estimado,
+   alcanza 67,1 % en promedio (200 desempates aleatorios). Una propensión
+   general a disentir explica parte de la predictibilidad. En el conflicto
+   palestino la ventaja sobre el nulo estratificado es de solo 2,0 puntos.
+
+**Nueva pregunta E5.** ¿Cuándo la transferencia refleja una minoría recurrente
+y cuándo refleja dos coaliciones amplias? Evaluar en otra ventana con una
+curva por tamaño de minoría y un nulo que conserve totales de voto por
+país y resolución. Medir por separado la composición de los bandos y el
+tamaño de las minorías de cada votación.
+
+### Detalles para reproducir
+
+Usamos [UN Votes](vote-replication.md) y las redes de productos de residuos
+centrados por votación del piloto. Cada eje regularizado se normaliza a
+longitud uno antes de formar el proyector. El signo del vector principal de
+la suma determina los bandos. La mezcla suma proyectores previos multiplicados
+por el peso elegido. Es una comparación de ejes independientes, sin imponer
+igualdad mediante enlaces entre copias.
+
+Cada país debe tener al menos 25 % de sí o no en cada tema de entrada tanto
+en el quinquenio actual como en el anterior. Los paneles tienen 139–143 países.
+Dentro del tema evaluado solo se puntúan pares con voto binario en resoluciones
+que tienen acuerdo y desacuerdo. Si falta una predicción se concede medio
+acierto. La historia cubrió todos los pares evaluados. La cobertura por tema
+es la fracción de pares con voto binario que queda tras seleccionar el panel
+y las resoluciones evaluables, entre 29,4 % y 63,3 %.
+
+Los estratos combinan intervalos de diez puntos porcentuales de frecuencia de
+sí entre votos binarios y participación binaria por debajo o a partir de 75 %.
+Solo usan los cinco temas actuales de entrada. Aplicamos una misma reasignación
+por país a todas las resoluciones del tema en cada réplica. Los p son de cola
+superior con corrección de una réplica. La inferencia depende de que las
+identidades sean intercambiables dentro de cada estrato. Es una predicción
+contemporánea y no establece persistencia ni un clivaje completo bajo DF4.
+
+[CSV con todos los indicadores](un-transfer.csv) · [Código](../../scripts/un_transfer.py)
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -m scripts.un_transfer > docs/research/un-transfer.csv
+```

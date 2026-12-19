@@ -31,7 +31,7 @@ AREAS = {
 }
 
 
-def united_nations():
+def united_nations(start=2000, end=2019, *, whole=False):
     def read(name):
         path = fetch(
             f"{UN}/{name}.csv", "vote_layers", f"{name}.csv", "UN Votes, Voeten via TidyTuesday"
@@ -41,8 +41,15 @@ def united_nations():
     calls = read("roll_calls")
     issues = read("issues")
     single = issues[~issues.rcid.duplicated(keep=False)]
+    if whole:
+        calls = calls[
+            calls.unres.notna()
+            & ~calls.unres.duplicated(keep=False)
+            & calls.amend.ne(1)
+            & calls.para.ne(1)
+        ]
     events = calls.merge(single, on="rcid", validate="1:1")
-    events = events[events.date.between("2000-01-01", "2019-12-31")].copy()
+    events = events[events.date.between(f"{start}-01-01", f"{end}-12-31")].copy()
     events["year"] = events.date.str[:4].astype(int)
     events["period"] = (events.date >= "2010-01-01").astype(int)
     votes = read("unvotes").merge(events, on="rcid", validate="m:1")
