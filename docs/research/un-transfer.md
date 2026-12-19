@@ -29,3 +29,11 @@ Usamos 1980–1994 para desarrollo. Es una prueba retrospectiva en la misma fuen
   sostener transferencia transversal. Examinar por separado el desempeño
   frente a la historia propia. El contraste estratificado no fija los márgenes
   exactos. Este ejercicio aborda C1 y deja la trayectoria temporal abierta.
+
+### Ajuste de elegibilidad previo al cálculo
+
+La primera ejecución se detuvo antes de calcular aciertos. Exigir ceros
+explícitos en `amend` y `para` elimina todas las votaciones de 1985–1994.
+Excluimos registros con un 1 en cualquiera de los campos y conservamos los
+faltantes como desconocidos. No podemos garantizar que todos correspondan a
+resoluciones completas. Se mantienen los demás filtros.
