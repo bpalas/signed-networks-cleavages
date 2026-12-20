@@ -117,6 +117,11 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 
 ### 2. Chile · noticias por tema y semestre
 
+- [x] [Chile v5](research/chile-v5.md). Probar una partición por cuatrienio
+  en previsión y seguridad pública, con controles de cobertura y selección.
+- [ ] Auditar manualmente temas y signos, en especial las parejas nuevas
+  de previsión en 2022–2025.
+
 Usar [la tabla agregada de la tesis](https://github.com/bpalas/signed-cleavage-chile/tree/main/data/mart)
 y conservar los conteos positivos y negativos por pareja, tema y semestre.
 Al excluir `otro` y `no_politico` y exigir más del 60 % de interacciones
