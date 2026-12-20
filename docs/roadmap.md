@@ -117,6 +117,12 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 
 ### 2. Chile · noticias por tema y semestre
 
+- [x] [Descubrir temas abiertos con embeddings locales y BERTopic](research/edge-topics.md).
+  La misma entrada admite textos de otros dominios.
+- [ ] Comparar las mismas noticias con nombres visibles y enmascarados.
+  Revisar si cada grupo describe un asunto, un actor o una fuente antes
+  de convertirlo en capa.
+
 - [x] [Explorar temas desde la cita y su entorno](research/chile-topics.md).
   Medir cobertura y actores compartidos antes de estimar los bandos.
 - [ ] Validar las etiquetas con dos lectores en 300 casos y comparar

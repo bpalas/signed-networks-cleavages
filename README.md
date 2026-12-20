@@ -13,6 +13,7 @@ separately, with a proposed independent test for each finding.
 |---|---|
 | Research question, comparisons and sources | [Roadmap](docs/roadmap.md) · [Focused literature review](docs/research/prior-art.md) |
 | Cross-domain comparison | [Voting and film preferences](docs/research/cross-domain.md) · [Results by window](docs/research/domain-summary.csv) |
+| Open topic discovery, local GPU | [Installation and runs](docs/research/edge-topics.md) · [Chile and custom Parquet input](scripts/cluster_edges.py) |
 | Data and overlap between topics | [Arrow schema](shared/schema.md) · [Coverage script](scripts/topic_overlap.py) |
 | Controlled experiments | [Paired simulations](scripts/simulate_multiplex.py) · [Expected outcomes](docs/roadmap.md#primer-control-reproducible) |
 | Temporal estimation | [Time and topic controls](docs/research/supra-controls.md) · [Supra-Laplacian prototype](docs/supra.md) · [Experiment](configs/experiments/supra.yaml) |
