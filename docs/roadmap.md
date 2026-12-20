@@ -13,6 +13,7 @@ El [mapa de preguntas y criterios de evidencia](research/questions.md) distingue
 las preguntas centrales de las **metodológicas** (M1–M4), que permiten medir
 el fenómeno, y las **exploratorias** (E1–E8), que requieren una nueva muestra.
 
+**C1 y C2 · [Modelo de alineación continua](research/emergence.md).**\nEn 8.800 simulaciones separamos el límite de transferencia de la precisión\ndel estimador. En las votaciones de la ONU falla el decaimiento con intensidad\nconstante. Contrastar en otra red si la identidad de los bandos persiste\nmientras cambia la intensidad de la división.\n
 **C1 y C2 · [Auditoría de persistencia](research/persistence.md).** En un panel
 fijo de 131 países, los cinco temas restantes anticipan derechos humanos en
 los cinco quinquenios de la ONU. La posición relativa de los actores es más
