@@ -117,6 +117,11 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 
 ### 2. Chile · noticias por tema y semestre
 
+- [x] [Explorar temas desde la cita y su entorno](research/chile-topics.md).
+  Medir cobertura y actores compartidos antes de estimar los bandos.
+- [ ] Validar las etiquetas con dos lectores en 300 casos y comparar
+  titular, cita y contexto antes de fijar las capas.
+
 - [x] [Chile v5](research/chile-v5.md). Probar una partición por cuatrienio
   en previsión y seguridad pública, con controles de cobertura y selección.
 - [ ] Auditar manualmente temas y signos, en especial las parejas nuevas

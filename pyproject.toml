@@ -21,6 +21,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.8"]
 climate = ["h5py>=3.12"]
+topics = ["scikit-learn==1.7.2"]
 
 [tool.setuptools.packages.find]
 where = ["python"]
