@@ -27,3 +27,15 @@ de la grilla que alcanza 55 % de acierto medio contemporáneo y se mantiene
 por encima o igual en los valores mayores. Es un criterio operativo de
 cinco puntos sobre azar, elegido para describir el barrido. Compararlo con
 el límite del eje conocido y comprobar la ley de decaimiento temporal.
+
+## Contraste auxiliar fijado antes de calcular la curva de la ONU
+
+En los seis temas de las resoluciones completas de tema único de 1995–2019
+usar cinco quinquenios. Para cada pareja de países calcular su producto
+medio de votos binarios en cada tema y ventana. Conservar parejas con al
+menos una votación conjunta en las 30 combinaciones y repetir con al menos
+tres. Centrar cada vector de parejas y calcular la covarianza muestral media
+entre temas distintos del primer quinquenio y del quinquenio a distancia h.
+Calibrar la razón geométrica con h = 0 y 1, acotada a [0,1]. Predecir h = 2,
+3 y 4 y comparar el error absoluto medio con mantener el valor de h = 1.
+Es una comprobación descriptiva en datos ya explorados.
