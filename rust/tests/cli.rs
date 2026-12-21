@@ -73,6 +73,8 @@ fn stable_across_threads_and_skips_small_period() {
                 .skip(1)
                 .all(|row| row.starts_with("cl1-small,cl1,0,"))
         );
+        let bytes = fs::read(path.join("sides.arrow")).unwrap();
+        assert_eq!(&bytes[8..12], &[255; 4]); // IPC continuation marker for Arrow.jl
         let mut reader =
             FileReader::try_new(fs::File::open(path.join("sides.arrow")).unwrap(), None).unwrap();
         let b = reader.next().unwrap().unwrap();
