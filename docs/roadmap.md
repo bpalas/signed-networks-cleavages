@@ -2,6 +2,10 @@
 
 > **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
 
+**[Estado actual y siguiente experimento](research/status.md)** · Chile v5.
+La revisión temática y el control de persistencia en parejas nuevas pueden
+avanzar en paralelo con el procesamiento del corpus.
+
 ## Preguntas centrales
 
 1. **C1 · Estructura.** ¿Cuándo dividen los distintos temas a los mismos actores
@@ -88,7 +92,7 @@ Comparar ese mapa con los cambios de bando entre actores comunes.
   mientras cae la del pasado al presente. Comprobar si coincide con
   rotación de actores, cambios de cobertura o un cambio de bandos.
 
-## Prototipos en orden de prioridad
+## Prototipos por fuente
 
 ### 1. Asamblea General de la ONU · países por asunto y quinquenio
 
@@ -119,9 +123,14 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 
 - [x] [Descubrir temas abiertos con embeddings locales y BERTopic](research/edge-topics.md).
   La misma entrada admite textos de otros dominios.
-- [ ] Comparar las mismas noticias con nombres visibles y enmascarados.
-  Revisar si cada grupo describe un asunto, un actor o una fuente antes
-  de convertirlo en capa.
+- [x] [Comparar ocho configuraciones](research/topic-pilot.md) en los mismos
+  5.000 fragmentos con nombres visibles y enmascarados.
+- [x] Preparar formularios ciegos para 100 extractos del piloto abierto.
+- [ ] Completar las dos lecturas y conciliar los asuntos propuestos.
+- [ ] [Auditar el corpus completo](research/edge-topics.md#corrida-completa-en-cpu)
+  y revisar los grupos antes de fijar las capas.
+- [ ] [Contrastar C2 en parejas nuevas y recurrentes](research/status.md)
+  con los temas por titular y luego con las capas revisadas.
 
 - [x] [Explorar temas desde la cita y su entorno](research/chile-topics.md).
   Medir cobertura y actores compartidos antes de estimar los bandos.

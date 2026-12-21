@@ -81,6 +81,40 @@ cuando aparecen en el texto. Las columnas de actor, signo, polaridad y tipo
 de relación quedan fuera del vector de entrada. El clasificador por
 diccionarios de [la etapa anterior](chile-topics.md) sirve de referencia.
 
+## Corrida completa en CPU
+
+Desde la raíz, con el entorno de temas instalado y acceso a Chile v5,
+ejecutar en Bash. Esta revisión del corpus contiene 312.752 fragmentos.
+Comprobar ese recuento al cambiar de fuente o revisión. El ajuste usa
+30.000 artículos de todos los años y sirve para descubrimiento exploratorio.
+
+```bash
+set -e
+umask 077
+mkdir -p results
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=2
+for method in eom leaf
+do
+  .venv/bin/python -u -m scripts.cluster_edges --device cpu --limit 0 \
+    --fit-size 30000 --minimum 40 100 --mask-names --selection "$method" \
+    > "results/full-topics-$method.log" 2>&1
+  .venv/bin/python -m scripts.audit_edge_topics --size 312752 --full-selection "$method"
+done
+```
+
+Antes de relanzar, comprobar si sigue activo el proceso de
+`scripts.cluster_edges`. Revisar el último bloque con
+`tail results/full-topics-*.log`. Si el proceso se interrumpió, repetir
+con los mismos datos, modelo y parámetros para reutilizar los bloques de
+embeddings guardados. El registro se sobrescribe al reiniciar. Si el modelo
+ya está almacenado en `results/hf`, usar
+`export HF_HOME="$PWD/results/hf" HF_HUB_OFFLINE=1` antes del bucle.
+
+Comprobar en cada carpeta `results/edge_topics/audit-312752-{eom,leaf}/`
+las tablas `experiment_summary.csv`, `topic_coverage.csv` y
+`actor_overlap.csv`. Revisar los grupos según el [piloto](topic-pilot.md)
+antes de usar sus asignaciones como capas.
+
 ## Otro corpus
 
 ```sh
