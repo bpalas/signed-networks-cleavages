@@ -1,0 +1,5 @@
+network_id,clause,unit,statistic,obs,null_mean,null_sd,p,null,reps,n
+cl1-small,cl1,0,pol_e,1.00000,0.51917,0.06732,0.01923,sign_permutation_pcd,51,10
+cl1-small,cl1,0,cc_pos,1.00000,0.71667,0.04925,0.01923,sign_permutation_pcd,51,10
+cl1-small,cl1,0,cc_neg,1.00000,0.79851,0.05742,0.03846,sign_permutation_pcd,51,10
+cl1-small,cl1,0,assigned_share,1.00000,0.91569,0.08093,0.42308,sign_permutation_pcd,51,10
