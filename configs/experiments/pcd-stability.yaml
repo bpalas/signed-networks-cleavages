@@ -1,0 +1,5 @@
+name: pcd-stability
+output: results/pcd-stability
+steps:
+  - python: scripts/pcd_stability.py
+    args: ["{output}/panels"]
