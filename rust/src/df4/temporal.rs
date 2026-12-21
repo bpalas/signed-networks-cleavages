@@ -161,8 +161,8 @@ mod transition_tests {
             assert_eq!(row.n, 10);
             assert!((row.summary.obs - 1.).abs() < 1e-10);
         }
-        for i in 4..10 {
-            b.nodes[i] += 11;
+        for node in &mut b.nodes[4..] {
+            *node += 11;
         }
         assert!(persistence(&[a, b], settings).unwrap().is_empty());
     }
