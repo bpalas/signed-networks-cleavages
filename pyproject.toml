@@ -32,6 +32,7 @@ clustering = [
     "bertopic==0.17.4",
     "hdbscan==0.8.40",
     "umap-learn==0.5.9.post2",
+    "matplotlib>=3.9",
 ]
 
 [tool.setuptools.packages.find]

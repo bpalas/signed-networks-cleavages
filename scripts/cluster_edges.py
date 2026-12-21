@@ -53,12 +53,9 @@ def chile():
     return data.drop(columns=["context", "evidence_quote"])
 
 
-def mask_roster(texts):
-    """A sensitivity check for names, including mentions outside the two endpoints."""
+def roster_names():
+    """Folded name and surname tokens of every Chile v5 roster actor."""
     from scripts.chile_v5 import ROOT
-
-    def fold(word):
-        return unicodedata.normalize("NFD", word.lower()).encode("ascii", "ignore").decode()
 
     names = set()
     for prefix in ("from", "to"):
@@ -69,6 +66,16 @@ def mask_roster(texts):
         for name in column.dropna().unique():
             names.update(fold(word) for word in name.split() if len(word) >= 3)
     names.difference_update({"las", "los", "del", "san", "de", "van", "una", "con", "por"})
+    return names
+
+
+def fold(word):
+    return unicodedata.normalize("NFD", word.lower()).encode("ascii", "ignore").decode()
+
+
+def mask_roster(texts):
+    """A sensitivity check for names, including mentions outside the two endpoints."""
+    names = roster_names()
 
     def replace(match):
         word = match.group()

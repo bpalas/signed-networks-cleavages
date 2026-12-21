@@ -128,26 +128,32 @@ def embed(texts, cache, device, batch):
     return matrix, key
 
 
-def discover(docs, matrix, train, minimum, seed, selection="eom"):
-    from bertopic import BERTopic
-    from hdbscan import HDBSCAN
+STOPWORDS = (
+    "para como entre sobre tras desde hasta contra ante este esta estos estas otros otras "
+    "todo toda todos todas porque pero sino cuando donde tiene tienen hace hizo mismo misma parte "
+    "sido puede quien quienes dijo luego ayer solo tambien sera estan mientras ademas asi segun "
+    "aseguro senalo explico respecto tanto despues con una por del que los las mas sus fue sin "
+    "han esa eso hay ser son nos muy era dos uno ese hoy anos persona"
+)
+STOP = STOPWORDS.split()
+
+
+def vectorizer(max_features=30000, binary=False):
     from sklearn.feature_extraction.text import CountVectorizer
+
+    return CountVectorizer(
+        strip_accents="unicode",
+        stop_words=STOP,
+        token_pattern=r"(?u)\b[a-z]{3,}\b",
+        max_features=max_features,
+        binary=binary,
+    )
+
+
+def reducer(seed):
     from umap import UMAP
 
-    stop = (
-        "para como entre sobre tras desde hasta contra ante este esta estos estas otros otras "
-        "todo toda todos todas porque pero sino cuando donde tiene tienen hace hizo mismo misma parte "
-        "sido puede quien quienes dijo luego ayer solo tambien sera estan mientras ademas asi segun "
-        "aseguro senalo explico respecto tanto despues con una por del que los las mas sus fue sin "
-        "han esa eso hay ser son nos muy era dos uno ese hoy anos persona"
-    )
-    vectorizer = CountVectorizer(
-        strip_accents="unicode",
-        stop_words=stop.split(" "),
-        token_pattern=r"(?u)\b[a-z]{3,}\b",
-        max_features=30000,
-    )
-    reducer = UMAP(
+    return UMAP(
         n_neighbors=15,
         n_components=5,
         metric="cosine",
@@ -157,7 +163,33 @@ def discover(docs, matrix, train, minimum, seed, selection="eom"):
         n_jobs=1,
         low_memory=True,
     )
-    cluster = HDBSCAN(
+
+
+def reduce(matrix, train, seed):
+    """Fit UMAP on the training documents and project every document.
+
+    UMAP does not depend on the HDBSCAN settings, so one projection serves every
+    min_cluster_size and selection method for the same embeddings, sample and seed.
+    """
+    model = reducer(seed)
+    reduced = np.empty((len(matrix), 5), dtype="float32")
+    fitted = np.zeros(len(matrix), dtype=bool)
+    fitted[train] = True
+    reduced[train] = model.fit_transform(matrix[train])
+    rest = np.flatnonzero(~fitted)
+    for start in range(0, len(rest), 4096):
+        ids = rest[start : start + 4096]
+        reduced[ids] = model.transform(matrix[ids])
+    return reduced
+
+
+def cluster(docs, reduced, train, minimum, selection="eom", top=8):
+    """HDBSCAN and c-TF-IDF terms on a UMAP projection from reduce()."""
+    from bertopic import BERTopic
+    from bertopic.dimensionality import BaseDimensionalityReduction
+    from hdbscan import HDBSCAN
+
+    clusterer = HDBSCAN(
         min_cluster_size=minimum,
         cluster_selection_method=selection,
         min_samples=10,
@@ -168,9 +200,9 @@ def discover(docs, matrix, train, minimum, seed, selection="eom"):
     model = BERTopic(
         language="multilingual",
         embedding_model=None,
-        umap_model=reducer,
-        hdbscan_model=cluster,
-        vectorizer_model=vectorizer,
+        umap_model=BaseDimensionalityReduction(),
+        hdbscan_model=clusterer,
+        vectorizer_model=vectorizer(),
         calculate_probabilities=False,
         verbose=False,
     )
@@ -179,7 +211,7 @@ def discover(docs, matrix, train, minimum, seed, selection="eom"):
     fitted = np.zeros(len(docs), dtype=bool)
     fitted[train] = True
     labels[train], strengths[train] = model.fit_transform(
-        docs.text.iloc[train].tolist(), matrix[train]
+        docs.text.iloc[train].tolist(), reduced[train]
     )
     if (labels[train] < 0).all():
         raise ValueError(
@@ -188,14 +220,16 @@ def discover(docs, matrix, train, minimum, seed, selection="eom"):
     rest = np.flatnonzero(~fitted)
     for start in range(0, len(rest), 4096):
         ids = rest[start : start + 4096]
-        labels[ids], strengths[ids] = model.transform(docs.text.iloc[ids].tolist(), matrix[ids])
+        labels[ids], strengths[ids] = model.transform(docs.text.iloc[ids].tolist(), reduced[ids])
     assignments = docs.assign(topic=labels, strength=strengths, fit=fitted)
-    terms = {
-        i: " · ".join(w for w, _ in model.get_topic(i)[:8] if w)
-        for i in np.unique(labels)
-        if i >= 0
-    }
-    return assignments, terms
+    words = {i: [w for w, _ in model.get_topic(i)[:top] if w] for i in np.unique(labels) if i >= 0}
+    return assignments, words
+
+
+def discover(docs, matrix, train, minimum, seed, selection="eom"):
+    reduced = reduce(matrix, train, seed)
+    assignments, words = cluster(docs, reduced, train, minimum, selection)
+    return assignments, {i: " · ".join(w) for i, w in words.items()}
 
 
 def export(folder, docs, mapping, terms, metadata):
