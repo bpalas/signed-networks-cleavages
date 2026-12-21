@@ -263,3 +263,9 @@ $$
 Puntos de partida para la revisión metodológica
 [de la supra-Laplaciana temporal](https://arxiv.org/abs/2409.11984)
 y [del seguimiento de subespacios espectrales](https://arxiv.org/abs/2412.07378).
+
+## Migración del motor de cálculo
+
+La [spec de Rust](rust/spec.md) y el [plan de migración](rust/plan.md)
+separan la validación del motor de las preguntas científicas. El primer
+objetivo técnico es reproducir el antagonismo de Cl1 en redes sintéticas.

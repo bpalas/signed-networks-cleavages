@@ -37,6 +37,9 @@ Target: PLOS Complex Systems, special issue COMPLEX NETWORKS 2026
 (submission deadline 2027-03-19). Spun off from the MSc thesis
 `tesis-msc-datascience` (Chilean elite case).
 
+The proposed Rust migration has a [technical specification](docs/rust/spec.md)
+and a [phased plan](docs/rust/plan.md). Julia remains the reference engine.
+
 ## Pipeline
 
 ```
