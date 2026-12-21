@@ -13,6 +13,8 @@ texts, the clustering or the topic labels; actor ids are only counted afterwards
 
 Everything is written under results/edge_topics (ignored by git). Texts, embeddings
 and run folders stay there. Every step is cached, so a repeated command resumes.
+A stage fixes --limit, --fit-size and --seed. To change any of them, for example
+to check stability across seeds, use a new stage name such as pilot-seed7.
 """
 
 import argparse
@@ -67,6 +69,29 @@ def peak_gb():
 
 def log(message):
     print(f"[{time.strftime('%H:%M:%S')}] {message} (RSS {rss_gb():.1f} GB)", flush=True)
+
+
+def check_stage(stage, settings):
+    """A stage names one sample and fit. Refuse to reuse its caches and runs with others."""
+    path = WORK / stage / "stage.json"
+    if path.exists():
+        stored = json.loads(path.read_text())
+    else:
+        # Stages run before this check: recover the settings from finished runs.
+        stored = next(
+            (
+                {k: m[k] for k in settings}
+                for m in map(json.loads, map(Path.read_text, sorted(RUNS.glob("*/metrics.json"))))
+                if m.get("stage") == stage
+            ),
+            None,
+        )
+    if stored is not None and stored != settings:
+        raise SystemExit(
+            f"Stage {stage} was run with {stored}, not {settings}. Choose another --stage."
+        )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(settings))
 
 
 def prepare(stage, limit):
@@ -217,6 +242,7 @@ def run(args):
     os.umask(0o077)
     device = device_name(args.device)
     log(f"Embeddings on {device}. UMAP and HDBSCAN on CPU.")
+    check_stage(args.stage, {"limit": args.limit, "fit_size": args.fit_size, "seed": args.seed})
     docs, mapping = prepare(args.stage, args.limit)
     train = training_indices(docs, None, args.fit_size, args.seed)
     log(f"{len(docs)} documents, {len(train)} articles to fit")

@@ -155,8 +155,8 @@ def compare(root, size, full_selection=None):
     missing = [case for case in cases if case not in runs]
     if missing:
         raise ValueError(f"Missing completed runs for {size} documents: {missing}")
-    sample, info = runs[cases[-1]]
-    vectors = load_vectors(root, info["cache"], size)
+    sample, _ = runs[cases[-1]]
+    vectors = {}
     cols = ["edge_row", "doc", "article_id", "period", "from_aid", "to_aid", "fit"]
     template = pd.read_parquet(sample / "edge_topics.parquet", columns=cols)
     reference = reference_labels(template)
@@ -166,13 +166,16 @@ def compare(root, size, full_selection=None):
         folder, meta = runs[mask, selection, minimum]
         if meta["cache"] != cache_keys.setdefault(mask, meta["cache"]):
             raise ValueError("Inconsistent text embeddings")
+        # Visible and masked texts have their own embeddings.
+        if mask not in vectors:
+            vectors[mask] = load_vectors(root, meta["cache"], size)
         data = pd.read_parquet(folder / "edge_topics.parquet")
         pd.testing.assert_frame_equal(template, data[cols])
         docs = pd.read_parquet(folder / "documents.parquet").set_index("doc").sort_index()
         docs["reference"] = reference.to_numpy()
         docs["block"] = (docs.period.str[:4].astype(int) - 2014) // 4
         terms = pd.read_csv(folder / "topics.csv").set_index("topic").terms
-        summary, rows, overlaps = audit(docs, data, terms, vectors)
+        summary, rows, overlaps = audit(docs, data, terms, vectors[mask])
         case = {"masked": mask, "selection": selection, "minimum": minimum}
         summaries.append({**case, **summary})
         topics.extend({**case, **row} for row in rows)
