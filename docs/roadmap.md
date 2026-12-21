@@ -6,6 +6,9 @@
 La revisión temática y el control de persistencia en parejas nuevas pueden
 avanzar en paralelo con el procesamiento del corpus.
 
+La [especificación del artículo](spec.md) delimita las preguntas RQ0–RQ3 y
+las afirmaciones candidatas K1–K4 dentro de este programa de investigación.
+
 ## Preguntas centrales
 
 1. **C1 · Estructura.** ¿Cuándo dividen los distintos temas a los mismos actores

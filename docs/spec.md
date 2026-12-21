@@ -20,7 +20,7 @@ En inglés, para el paper:
 > *When do conflicts over different issues split the same actors into the same
 > two camps, which issues carry that split, and how does it change over time?*
 
-El título tiene dos palabras clave y cada una corresponde a una parte:
+Cada término del título cumple una función en el diseño del estudio.
 
 | Título | Pregunta | Qué se mide | Pregunta del roadmap |
 |---|---|---|---|
@@ -30,34 +30,68 @@ El título tiene dos palabras clave y cada una corresponde a una parte:
 
 ### Subpreguntas
 
-- **RQ0 · Existencia.** En cada período, ¿hay una bipartición antagónica
-  más allá de lo que explican grados y proporción de signos? (Cl1 contra
-  SCM-FT). Un período sin clivaje sale del resto del análisis y se informa.
-- **RQ1 · Estructura por temas.** Con un tema reservado, ¿el eje de los
-  demás anticipa sus signos? Construir la matriz T[i, j]: ventaja sobre el
-  nulo del eje aprendido solo con el tema *i* al predecir el tema *j*, con
-  igual presupuesto de pares. De ella salen tres papeles:
-  - **Organizador**: su eje predice a muchos otros temas (fila alta).
-  - **Alineado**: lo predice el eje común (columna alta).
-  - **Transversal**: tiene antagonismo propio pero no transfiere en ninguna dirección.
-- **RQ2 · Más allá de la coalición.** ¿El eje común es solo
-  gobierno contra oposición? Comparar con la partición por coalición (Cl4)
-  y repetir RQ1 dentro de cada coalición. Un tema que organiza la división
-  dentro de un mismo bloque sostiene un clivaje propio.
-- **RQ3 · Evolución.** ¿Cambian los bandos, cambian los temas que los
-  dividen o cambian ambos? Separar continuidad de posiciones en el panel
-  común y cambio en la matriz T entre períodos (emergencia, persistencia,
-  realineamiento, disolución; ver [questions.md](research/questions.md)).
+- **RQ0 · Antagonismo.** En cada período, ¿una bipartición explica los signos
+  mejor de lo esperable por azar? Aplicar Cl1 de [DF4](df4.md) repitiendo
+  la detección al permutar signos. Si se usa SCM-FT como sensibilidad,
+  registrar qué conserva y presentar ambos resultados por separado.
+  Para RQ1, calcular el diagnóstico en entrenamiento y reservar los signos
+  de prueba hasta congelar la partición. Mantener todas las ventanas
+  en la serie, incluidas las de evidencia insuficiente, para poder estudiar
+  emergencia y disolución.
+- **RQ1 · Estructura por temas.** ¿Una misma bipartición anticipa los signos
+  de varios temas reservados? ¿Qué temas aportan información sobre los demás?
+- **RQ2 · Más allá de la coalición.** Medir el anclaje en coaliciones (Cl4).
+  Comparar el eje y la división por coalición sobre las mismas parejas
+  reservadas. Repetir RQ1 dentro de cada bloque con cobertura suficiente.
+  La transferencia interna sugiere estructura adicional. Establecer un
+  clivaje propio requiere además evidencia de persistencia.
+- **RQ3 · Evolución.** Separar la continuidad de posiciones en el panel común,
+  la predicción desde el período anterior y el cambio de las transferencias
+  entre temas. Comparar parejas recurrentes y ausentes del entrenamiento
+  anterior frente a las [frecuencias por actor](research/status.md).
+  Para interpretar una transición, comprobar la cobertura y la recuperación
+  dentro de cada tema a ambos lados del cambio ([criterios de C2](research/questions.md)).
+
+### Cómo evaluar RQ1
+
+**Prueba principal de eje común.** Reservar dos temas y retirar del ajuste
+todas las unidades que contribuyen a cualquiera de ellos. Estimar una sola
+partición con el resto y congelarla. En el panel común, informar por tema
+el acierto balanceado menos su media bajo el nulo de la fuente, en puntos
+porcentuales. Exigir ventaja positiva en ambos. Seguir la [prueba conjunta](research/joint.md)
+con el mayor de los dos valores p y corrección de Holm si se prueban varios
+pares. Fijar antes la familia de comparaciones, el nivel y el nulo por fuente.
+Una pareja exitosa aporta evidencia para esos dos temas. Junto con el
+antagonismo identifica un eje candidato. Para hablar de clivaje se requiere
+además persistencia.
+
+**Diagnóstico del papel de cada tema.** En la matriz dirigida `T[i,j]`,
+aprender el eje solo en *i* y medir su ventaja en *j* con igual presupuesto
+de pares y unidades disjuntas. Una columna alta puede combinar predicciones
+de ejes distintos. Para medir alineación, estimar por separado `A[j]` con
+todos los temas salvo *j* y evaluar en *j*. Los papeles pueden coexistir.
+
+- **Organizador.** Su fila muestra transferencia hacia varios temas.
+- **Alineado.** El eje del resto predice sus signos según `A[j]`.
+- **Transversal.** Hay antagonismo y recuperación propios, pero los límites
+  superiores de la transferencia en ambas direcciones quedan por debajo
+  de la ventaja mínima relevante en las comparaciones previstas.
+
+Fijar en simulación la ventaja mínima relevante, la cobertura y el número
+de destinos exigidos antes de clasificar temas. Si faltan datos, potencia o
+alguno de los signos, marcar el diagnóstico como **indeterminado**. Un
+resultado no significativo por sí solo deja abierta la transversalidad.
 
 ### Afirmaciones candidatas del paper
 
-Cada afirmación tiene una figura, una configuración reproducible y una nota.
-El estado se lleva en `docs/paper/claims.md` (sección 4).
+Esta tabla resume el punto de partida. En F1 el estado pasará al registro
+propuesto en la sección 4. El [estado actual](research/status.md) indica
+qué experimentos se pueden retomar.
 
 | ID | Afirmación | Caso principal | Réplica o control | Estado actual |
 |---|---|---|---|---|
-| K1 | Un test de transferencia con tema reservado y nulo estratificado distingue eje común, conflictos cruzados e información insuficiente | Simulación pareada | ONU, Corte Suprema, MovieLens como control negativo | Exploratoria, con resultados en las tres fuentes |
-| K2 | En Chile hay un eje común entre temas, y los temas no lo sostienen por igual | Chile v5, 2014–2025 | ONU por asunto | Señal en previsión y seguridad. Faltan capas validadas y matriz completa |
+| K1 | La transferencia conjunta y la recuperación individual permiten distinguir un eje común, conflictos cruzados e información insuficiente | Simulación pareada | ONU, Corte Suprema y MovieLens como contrastes | Exploratoria, con resultados en las tres fuentes |
+| K2 | En Chile hay un eje común entre temas, y los temas no lo sostienen por igual | Chile v5, 2014–2025 | ONU por asunto | [Piloto por titulares](research/chile-v5.md) en previsión y seguridad. Faltan capas validadas y matriz completa |
 | K3 | El papel de un tema cambia con el tiempo, aunque los bandos persistan | Chile alrededor de 2019 | ONU por quinquenio | Pendiente |
 | K4 | La organización por temas no se reduce a la coalición | Chile con coalición como Cl4 | Corte Suprema con nominador | Pendiente |
 
@@ -65,11 +99,12 @@ El estado se lleva en `docs/paper/claims.md` (sección 4).
 
 **Dentro del paper.** Redes temporales con signo y varias capas temáticas
 entre actores políticos. Chile v5 es el caso principal. La ONU y la Corte
-Suprema replican con votos observados. Birdwatch y MovieLens sirven como
-contraste fuera de la política y como caso donde el método debe decir que no
-hay eje compartido.
+Suprema replican con votos observados. Birdwatch y MovieLens permiten medir
+el alcance de los resultados en discusiones y preferencias cinematográficas.
+Su estructura se evalúa empíricamente. Los controles negativos se construyen
+en simulación con ausencia conocida de eje común.
 
-**Fuera del paper, archivado para la generalización.** Finanzas, regulación
+**Fuera del paper, propuesta de archivo para la generalización.** Finanzas, regulación
 génica, cerebro, clima, juegos, prevalencia en Netzschleuder y roles de nodos.
 Ese trabajo se conserva y se reutiliza cuando el método se exprese para
 capas y nodos arbitrarios. [priorities.md](priorities.md) queda reemplazado
@@ -81,56 +116,73 @@ cambia los datos y la interpretación, no el código.
 
 ## 3. Unidad de análisis y contrato de datos
 
-Todos los casos se reducen a la misma tabla: una observación con signo entre
-dos actores, en una capa y un período, ligada a la unidad que se reserva
-completa en validación (artículo, resolución, caso judicial, nota).
+Guardar la pertenencia a la unidad original hasta separar entrenamiento y
+prueba. El [contrato vigente](../shared/schema.md) admite una fila por
+`(u, v, t, topic)` en `topics.arrow`. Dos artículos sobre la misma pareja
+pueden terminar en esa fila y perder su identidad.
 
-Extender `topics.arrow` de [shared/schema.md](../shared/schema.md) con
+**Propuesta de tabla previa a la agregación.** Conservar cada contribución
+con actores, período, tema, signo y peso, además de estos campos.
 
 | Columna | Tipo | Regla |
 |---|---|---|
-| `unit` | String | artículo, resolución o caso; toda la unidad cae en la misma partición |
-| `layer_version` | String | identificador de la versión congelada de capas |
+| `unit` | String | Identificador estable en la fuente, compartido por todas las contribuciones del mismo artículo, resolución, caso, nota o película |
+| `layer_version` | String | Identificador de la versión congelada de capas |
 
-Las capas de Chile siguen este camino, y cada paso deja un archivo versionado:
+Separar unidades completas antes de proyectar votos o agregar aristas.
+Si un artículo aporta a un tema de prueba y a otro de entrenamiento,
+excluir el artículo entero del ajuste. Verificar que la intersección de
+identificadores entre particiones esté vacía. Agregar por separado para
+cada partición y versión, conservando el esquema actual de `topics.arrow`.
 
-1. **Descubrir** temas con nombres enmascarados ([edge-topics.md](research/edge-topics.md)).
-2. **Validar** con dos lectores en 300 casos y medir kappa ([chile-topics.md](research/chile-topics.md#revisión-a-ciegas)).
-3. **Congelar** las capas como `layer_version`, antes de estimar cualquier bando.
-4. **Construir** la red por capa y período, y recién entonces aplicar el análisis.
+### Capas de Chile
+
+1. **Descubrir** temas con [nombres enmascarados](research/edge-topics.md).
+   El ajuste con todos los años es exploratorio. Para predicción temporal,
+   aprender el vocabulario y los grupos con el pasado y asignar el futuro
+   con el modelo congelado.
+2. **Nombrar** candidatos con la [lectura de 100 extractos](research/topic-pilot.md).
+   La [muestra de 300 casos](research/chile-topics.md#revisión-a-ciegas)
+   evalúa el diccionario anterior. Mantener ambos ejercicios separados.
+3. **Validar** las capas candidatas en una muestra independiente con dos
+   lectores, categorías comunes y reglas de adjudicación. Informar acuerdo
+   y kappa antes de conciliar, además de cobertura y errores por tema.
+4. **Congelar** las reglas y el modelo como `layer_version` antes de estimar
+   los bandos. Construir la red por capa y período tras separar las unidades.
 
 Una vez congelada una versión, no se cambia después de mirar transferencias.
 Si hay que corregirla, se crea otra versión y se informan ambas.
 
 ### Ficha de clivaje
 
-Un solo análisis, con la misma salida para cada red y período, responde RQ0–RQ3:
+La ficha propuesta resume RQ0–RQ3 por red, período y transición.
 
 | Bloque | Contenido |
 |---|---|
-| Existencia | Cl1 contra SCM-FT, tamaño de bandos, cobertura |
-| Matriz T | Ventaja sobre el nulo por par de temas, con pares evaluables e intervalo |
+| Existencia | Cl1 con permutación de signos, tamaño de bandos, cobertura y sensibilidad a SCM-FT si se evalúa |
+| Eje común | Temas reservados, ventaja por tema, panel común y prueba conjunta ajustada |
+| Matriz T y alineación A | Ventaja por par de temas y del resto hacia cada tema, con pares evaluables e intervalo |
 | Papeles | Organizador, alineado, transversal o indeterminado por tema |
 | Coalición | Acuerdo con Cl4 y matriz T dentro de cada coalición |
-| Continuidad | Concordancia de bandos con el período anterior en el panel común |
+| Continuidad | Concordancia en el panel común y acierto del eje anterior en parejas recurrentes y nuevas |
 
-La ficha vive en un módulo (`python/signed_roles/card.py` o su equivalente en
-Julia) y produce una tabla larga en `results/<study>/<run>/card.csv`. Las
+La ficha se implementaría en un módulo (`python/signed_roles/card.py` o su equivalente en
+Julia) y produciría una tabla larga en `results/<study>/<run>/card.csv`. Las
 figuras del paper leen solo de esas tablas.
 
 ## 4. Organización del repositorio
 
-### Problemas actuales
+### Punto de partida
 
-- `scripts/` tiene 58 entradas planas que mezclan descarga, construcción,
+- `scripts/` tiene entradas planas que mezclan descarga, construcción,
   análisis de un estudio y figuras.
 - `docs/` combina notas del paper de prevalencia, del paper multiplex y de
   dominios fuera de alcance. `docs/research/` mezcla notas y tablas CSV.
-- La pregunta aparece en tres lugares (README, roadmap, questions.md) y
-  [priorities.md](priorities.md) contradice el roadmap sobre qué va primero.
+- El [roadmap](roadmap.md) reúne los estudios y el [mapa de preguntas](research/questions.md)
+  define criterios de evidencia. Esta spec delimita el artículo.
 - No hay un registro único de qué afirmación sostiene cada resultado.
 
-### Estructura objetivo
+### Estructura objetivo (pendiente de acuerdo)
 
 ```
 docs/
@@ -162,7 +214,7 @@ Tablas pequeñas citadas por una nota pueden quedar junto a ella en
 
 ### Registro de afirmaciones
 
-`docs/paper/claims.md` tiene una fila por afirmación y una por cada prueba que
+`docs/paper/claims.md` tendrá una fila por afirmación y una por cada prueba que
 la sostiene:
 
 | Campo | Contenido |
@@ -177,7 +229,7 @@ la sostiene:
 El roadmap deja de listar resultados y apunta a este registro. Se mantiene la
 práctica actual de commitear la especificación antes de puntuar.
 
-### Convenciones
+### Convenciones propuestas para la migración
 
 - Código, nombres de archivos, columnas y paper en inglés. Notas internas en
   español.
@@ -213,6 +265,6 @@ mover scripts cambia los comandos documentados.
    dan una matriz más rica pero menos pares por celda.
 4. **Archivar o no** los dominios no políticos de este paper. La propuesta
    es archivarlos y retomarlos en la generalización.
-5. **Título.** Si RQ2 sale bien, el título podría nombrar los temas:
+5. **Título.** Si se enfatiza RQ1, el título podría nombrar los temas.
    *Which Issues Carry a Political Cleavage? Tracking Structure and
    Evolution in Signed Multilayer Networks.*

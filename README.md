@@ -4,6 +4,9 @@
 
 ## Research guide
 
+The [paper specification](docs/spec.md) maps the research questions to the
+proposed tests, data requirements and manuscript claims.
+
 Start with the [current priorities and next test](docs/research/status.md).
 See the [research questions and evidence criteria](docs/research/questions.md)
 for the study design.
