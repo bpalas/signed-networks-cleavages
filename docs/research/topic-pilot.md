@@ -33,3 +33,51 @@ tiempo y compararse entre actores. Se omiten los signos en esta selección.
 - Revisar los términos y la concentración por actor antes de elegir la
   variante a ampliar. Una partición que agrupe a políticos concretos puede
   inducir artificialmente la alineación que se quiere medir.
+
+## Comparación de las ocho corridas
+
+![Cobertura temática y concentración por actor](topic-pilot.png)
+
+Los 5.000 documentos representan 4.952 artículos. Con nombres visibles
+y mínimo 20, la mediana del peso del actor más frecuente es 64,9 % para EOM
+y 67,4 % para leaf. La máscara reduce ese peso a 29,6 % para leaf con
+mínimo 20. Con EOM y mínimo 20 aparecen dos grupos. Uno recoge 4.889
+documentos y su vocabulario mezcla cargos, partidos y elecciones.
+Su similitud media excede la media global por 0,0003.
+
+Con nombres enmascarados y mínimo 50, EOM asigna el 48,3 % de los documentos.
+Nueve grupos pasan el filtro y reúnen el 40,9 % del total. Leaf asigna
+el 39,5 % y doce grupos pasan el filtro. Reúnen el 34,5 % del total. En
+los pares con etiqueta de diccionario, EOM y leaf muestran 46,5 % y 49,2 %
+de coincidencia dentro de grupo. Las referencias por cuatrienio son
+16,6 % y 17,4 %. Cada método asigna grupos a un conjunto distinto de
+extractos. Se observan vocabularios de pensiones y retiros, y de estado
+de excepción en la Araucanía, junto con grupos de procedimientos
+legislativos, encuestas y partidos. La inspección de ejemplos y la
+validación de etiquetas continúan pendientes.
+
+Se inició la ejecución de las dos variantes enmascaradas sobre el corpus
+completo, con hasta 30.000 artículos para el ajuste y mínimos de 40 y 100.
+Ambas reutilizan los mismos embeddings. El piloto guardó bloques a una
+velocidad conjunta de 14,5 documentos por segundo durante las dos corridas
+en paralelo. A ese ritmo, codificar 312.752 extractos tomaría unas seis
+horas. Se suma el tiempo de ajuste y asignación. El resultado completo
+queda pendiente de la corrida.
+
+## Archivos y reproducción
+
+[Resumen de los ocho ajustes](topic-pilot.csv) ·
+[Grupos y cobertura](topic-pilot-groups.csv) ·
+[Solapamiento de actores](topic-pilot-overlap.csv)
+
+Correr las cuatro combinaciones de `--selection` y `--mask-names` con
+`--limit 5000 --minimum 20 50`, desde la raíz. Después ejecutar
+
+```bash
+python -m scripts.audit_edge_topics
+```
+
+El auditor verifica que las ocho salidas vinculen los mismos documentos
+a las mismas aristas. Las asignaciones por arista y los extractos de
+revisión quedan en results/edge_topics. Las tablas publicadas contienen
+resultados agregados.

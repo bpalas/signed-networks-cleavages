@@ -21,7 +21,8 @@ def corpus(edges, limit, seed):
     if edges.groupby("article_id").period.nunique().max() != 1:
         raise ValueError("An article crosses periods")
     edges = edges.copy()
-    edges["text"] = edges.text.str.split().str.join(" ")
+    # A list of tokens per row materializes tens of millions of strings on Chile v5.
+    edges["text"] = edges.text.map(lambda value: " ".join(value.split()))
     if edges.text.eq("").any() or edges.edge_row.duplicated().any():
         raise ValueError("Empty text or repeated edge_row")
     documents = edges[required].drop_duplicates()
