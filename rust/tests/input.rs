@@ -107,3 +107,26 @@ fn rejects_missing_metadata_null_wrong_type_and_empty_input() {
         assert!(read(&[batch], "").unwrap_err().to_string().contains(reason));
     }
 }
+
+#[test]
+fn sparse_unordered_batches_have_sorted_rows_and_symmetric_signs() {
+    let net = read(
+        &[
+            edge(1, 2, -1, 7., 4),
+            edge(0, 1, 1, 0.5, 4),
+            edge(0, 2, -1, 1., 2),
+        ],
+        "",
+    )
+    .unwrap();
+    let mut graphs = net.graphs();
+    let first = graphs.next().unwrap();
+    assert_eq!(first.period, 2);
+    assert_eq!(first.nodes, [0, 2]);
+    assert_eq!(first.neighbors, [1, 0]);
+    let second = graphs.next().unwrap();
+    assert_eq!(second.period, 4);
+    assert_eq!(second.offsets, [0, 1, 3, 4]);
+    assert_eq!(second.neighbors, [1, 0, 2, 1]);
+    assert_eq!(second.signs, [1, 1, -1, -1]);
+}
