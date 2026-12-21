@@ -5,7 +5,7 @@ use std::collections::HashMap;
 pub const MIN_CL1_NODES: usize = 10;
 
 /// Symmetric CSR. Row and column indices refer to positions in `nodes`.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct ActiveGraph {
     pub period: i64,
     pub nodes: Vec<i64>,
