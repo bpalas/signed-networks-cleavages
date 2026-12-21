@@ -1,0 +1,4 @@
+dataset,layers,required,edge_delta,conditional_delta,min_delta,p_majority,holm
+movies,6,4,0.007905,-0.00835094668,-0.0191612957,1,1
+senate,2,2,0.42203,0.135083535,0.00390159249,0.0025,0.0075
+un,6,4,0.02614,-8.19365035e-05,-0.273350102,1,1

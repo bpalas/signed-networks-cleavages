@@ -1,5 +1,7 @@
 # DF4 · ¿Cuánto queda de cada cláusula al descontar el azar?
 
+[Seguimiento con márgenes y grados fijos](cl2-conditional.md).
+
 Propuesta exploratoria sobre [DF4](../df4.md) de la tesis, capítulos 3 y 4.
 Conservamos su interpretación gradual. El nuevo perfil separa magnitud, evidencia
 y cobertura. No sustituye el veredicto histórico del repositorio.
