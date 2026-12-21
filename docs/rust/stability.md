@@ -58,8 +58,9 @@ Al cambiar únicamente la semilla dentro de Julia o dentro de Rust, cambia
 en 616 de 1.225 pares en cada motor (50,29 %). Al igualar las etiquetas de
 los cuatro actores inestables desaparecen todas las discrepancias cruzadas
 en ambas direcciones. Con 80 % se seleccionan los mismos cuatro actores.
-Con 95 % se seleccionan siete y quedan 28 discrepancias en una dirección
-y ninguna en la otra. El diagnóstico no es monótono.
+Con 95 % se seleccionan siete. Desaparecen las discrepancias originales,
+pero aparecen 28 nuevas en una dirección y ninguna en la otra.
+El diagnóstico no es monótono.
 
 En random-150, con el corte de 90 %, las discrepancias pasan de 1.138 a
 149 al copiar las etiquetas de Julia a Rust y a 164 en sentido inverso.
