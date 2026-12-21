@@ -20,16 +20,20 @@ debe quedar registrada antes de examinar cuánto predice el eje.
    del [piloto abierto](topic-pilot.md) sin ver los grupos. Conservar sus
    respuestas originales y conciliar después. Los 300 casos del
    [diccionario](chile-topics.md) corresponden a otra evaluación.
-2. **Control temporal con los datos existentes.** Usar el [piloto por
+2. **Control temporal con los datos existentes.** Se usó el [piloto por
    titulares](chile-v5.md) para ensayar el contraste de C2 descrito abajo.
-   Se puede ejecutar aunque el descubrimiento de temas siga pendiente.
+   El resultado queda pendiente de réplica con temas revisados.
 3. **Descubrimiento.** Tras las [dos auditorías del corpus](edge-topics.md#corrida-completa-en-cpu),
    comparar EOM y leaf con los [criterios del piloto](topic-pilot.md).
    Registrar por grupo el asunto dominante, ambigüedad, concentración por
    actor y cobertura semestral. Revisar ejemplos de los grupos completos
    antes de darles nombre. Los identificadores del piloto pueden cambiar.
 
-## Siguiente contraste de C2 · propuesta exploratoria
+## Contraste de C2 · piloto completado
+
+[Resultados y simulaciones](axis-continuity.md). El siguiente contraste compara la variación entre ventanas con la de dos ajustes independientes dentro de cada ventana.
+
+### Diseño original
 
 ¿El eje anterior anticipa el signo de una relación entre actores conocidos
 que nunca aparecieron juntos en el entrenamiento anterior?
