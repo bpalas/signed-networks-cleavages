@@ -70,7 +70,85 @@ fn orthogonalize(v: &[f64], n: usize, cols: usize, w: &mut [f64], h: &mut [f64])
 
 /// Largest algebraic eigenpair, oriented by the largest absolute component.
 pub fn leading_eigen(a: &ActiveGraph) -> Result<(f64, Vec<f64>)> {
-    solve(a, MAX_RESTARTS)
+    let n = a.nodes.len();
+    ensure!(n > 0, "empty graph");
+    // Match SignedRoles' small-graph path. Keep the same residual check.
+    if n <= 100 {
+        return dense_leading(a);
+    }
+    match solve(a, MAX_RESTARTS) {
+        Err(error) if n <= 2000 => {
+            dense_leading(a).with_context(|| format!("dense fallback after {error}"))
+        }
+        result => result,
+    }
+}
+
+fn dense_leading(a: &ActiveGraph) -> Result<(f64, Vec<f64>)> {
+    let n = a.nodes.len();
+    let mut residual = vec![0.; n];
+    let mut dense = DMatrix::zeros(n, n);
+    for i in 0..n {
+        for k in a.offsets[i]..a.offsets[i + 1] {
+            dense[(i, a.neighbors[k])] = f64::from(a.signs[k]);
+        }
+    }
+    let eig = SymmetricEigen::try_new(dense.clone(), f64::EPSILON, 10000)
+        .context("dense eigensolver did not converge")?;
+    let index = eig.eigenvalues.imax();
+    let theta = eig.eigenvalues[index];
+    let mut x = eig.eigenvectors.column(index).as_slice().to_vec();
+    orient(&mut x);
+    if !valid_residual(a, theta, &x, &mut residual) {
+        refine(&dense, theta, &mut x)?;
+        orient(&mut x);
+    }
+    ensure!(
+        valid_residual(a, theta, &x, &mut residual),
+        "invalid dense eigenpair residual"
+    );
+    Ok((theta, x))
+}
+
+// A nearly converged eigenvalue may still have an inaccurate vector.
+// Two shifted inverse iterations on the small dense matrix refine the vector.
+fn refine(matrix: &DMatrix<f64>, theta: f64, x: &mut [f64]) -> Result<()> {
+    let shift = theta + 1e-9 * theta.abs().max(1.);
+    let mut shifted = matrix.clone();
+    for i in 0..matrix.nrows() {
+        shifted[(i, i)] -= shift;
+    }
+    let lu = shifted.lu();
+    let mut v = nalgebra::DVector::from_column_slice(x);
+    for _ in 0..2 {
+        ensure!(lu.solve_mut(&mut v), "singular shifted eigenproblem");
+        v.normalize_mut();
+    }
+    x.copy_from_slice(v.as_slice());
+    Ok(())
+}
+
+fn orient(x: &mut [f64]) {
+    let s = dot(x, x).sqrt();
+    let imax = x
+        .iter()
+        .enumerate()
+        .fold((0, 0.0f64), |acc, (i, val)| {
+            if val.abs() > acc.1 {
+                (i, val.abs())
+            } else {
+                acc
+            }
+        })
+        .0;
+    let s = if x[imax] < 0.0 { -s } else { s };
+    x.iter_mut().for_each(|val| *val /= s);
+}
+
+fn valid_residual(a: &ActiveGraph, theta: f64, x: &[f64], w: &mut [f64]) -> bool {
+    matvec(a, x, w);
+    axpy(-theta, x, w);
+    dot(w, w).sqrt() <= 1e-8 * theta.abs().max(1.0)
 }
 
 fn solve(a: &ActiveGraph, limit: usize) -> Result<(f64, Vec<f64>)> {
@@ -129,30 +207,18 @@ fn solve(a: &ActiveGraph, limit: usize) -> Result<(f64, Vec<f64>)> {
         let theta = eig.eigenvalues[order[0]];
         let residual = (beta * eig.eigenvectors[(m - 1, order[0])]).abs();
         if residual <= TOL * theta.abs().max(f64::EPSILON.powf(2.0 / 3.0)) || m == n {
-            let y = eig.eigenvectors.column(order[0]);
+            let mut y = eig.eigenvectors.column(order[0]).into_owned();
+            if (&t * &y - theta * &y).norm() > TOL * theta.abs().max(1.) {
+                refine(&t, theta, y.as_mut_slice())?;
+            }
             let mut x = vec![0.0; n];
             for l in 0..m {
                 axpy(y[l], column(&v, n, l), &mut x);
             }
-            let s = dot(&x, &x).sqrt();
-            let imax = x
-                .iter()
-                .enumerate()
-                .fold((0, 0.0f64), |acc, (i, val)| {
-                    if val.abs() > acc.1 {
-                        (i, val.abs())
-                    } else {
-                        acc
-                    }
-                })
-                .0;
-            let s = if x[imax] < 0.0 { -s } else { s };
-            x.iter_mut().for_each(|val| *val /= s);
-            matvec(a, &x, &mut w);
-            axpy(-theta, &x, &mut w);
+            orient(&mut x);
             ensure!(
-                dot(&w, &w).sqrt() <= 1e-8 * theta.abs().max(1.0),
-                "invalid eigenpair residual"
+                valid_residual(a, theta, &x, &mut w),
+                "invalid Lanczos eigenpair residual"
             );
             return Ok((theta, x));
         }

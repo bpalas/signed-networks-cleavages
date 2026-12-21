@@ -3,22 +3,9 @@
 La [propuesta de arquitectura y adopción](https://github.com/bpalas/signed-networks-cleavages/pull/4)
 describe R0–R5. Esta lista permite implementar un cambio por sesión. La
 [referencia R0](../../tests/rust_reference/README.md) ya está disponible.
-Revisar el diagnóstico de R2 antes de iniciar R3a. Julia sigue siendo el motor
-predeterminado. No se requieren datos privados.
-
-## Instrucción para copiar
-
-> Ejecuta únicamente R3a de docs/rust/tasks.md. Comprueba antes las
-> dependencias indicadas. Lee la referencia R0 y los archivos de esa tarea.
-> Trabaja en una rama propia. Conserva los resultados congelados, las APIs
-> existentes y los cambios ajenos. Añade las pruebas de aceptación, ejecútalas
-> y reporta archivos modificados, comandos y resultados. Si una prueba falla,
-> explica la causa y deja la tarea abierta. No avances a la siguiente tarea.
-
-Para las sesiones posteriores sustituir R3a por el identificador deseado.
-Confirmar la entrega en Git antes de marcar la casilla. Usar el último
-commit validado de la tarea anterior como base. Las rutas bajo `src/`
-pertenecen a `rust/`. Los comandos se ejecutan desde la raíz del repo.
+R0–R3 están implementados. Consultar el [piloto R3](r3.md) antes de
+diseñar R4. Julia sigue siendo el motor predeterminado y Python orquesta
+los experimentos. No se requieren datos privados para estas pruebas.
 
 ## R1 · Lectura
 
@@ -89,15 +76,15 @@ cargo test --manifest-path rust/Cargo.toml --locked --test kernels independent_r
 
 ## R3 · Réplicas y CLI
 
-- [ ] **R3a · Resumen.** Requiere R2b. En `src/null.rs` consumir resultados
+- [x] **R3a · Resumen.** Requiere R2b. En `src/null.rs` consumir resultados
   ya calculados por bloques de 50. Probar h = 0 y 10, presupuestos de
   49, 50 y 51, empates y NaN. Reconstruir las cuatro filas de `cl1.csv`
   desde la traza, con cinco decimales y desviación muestral.
-- [ ] **R3b · Paralelismo.** Requiere R2e y R3a. Integrar el detector y
+- [x] **R3b · Paralelismo.** Requiere R2e y R3a. Integrar el detector y
   permutaciones uniformes. Asignar semillas por réplica y reducir en orden.
   Exigir igualdad entre uno y dos hilos con la misma semilla en Rust.
   Reservar la comparación entre generadores distintos para R4.
-- [ ] **R3c · Salidas.** Requiere R3b y la spec del PR #4. Implementar
+- [x] **R3c · Salidas.** Requiere R3b y la spec del PR #4. Implementar
   `cl1` con publicación atómica de CSV, lados Arrow y manifiesto. Probar
   con R0 que solo se emiten filas del período 0, que se registra la
   exclusión y que un error no deja resultados parciales.
