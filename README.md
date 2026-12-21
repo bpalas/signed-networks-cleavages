@@ -1,6 +1,32 @@
 # signed-networks-cleavages
 
-How common are cleavages outside politics? The thesis defines a cleavage
+> **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
+
+## Research guide
+
+Start with the [current priorities and next test](docs/research/status.md).
+See the [research questions and evidence criteria](docs/research/questions.md)
+for the study design.
+The two central questions concern shared divisions across topics and their
+evolution over time. The map tracks method validation and exploratory findings
+separately, with a proposed independent test for each finding.
+
+| Workstream | Entry point |
+|---|---|
+| Research question, comparisons and sources | [Roadmap](docs/roadmap.md) · [Focused literature review](docs/research/prior-art.md) |
+| Cross-domain comparison | [Voting and film preferences](docs/research/cross-domain.md) · [Results by window](docs/research/domain-summary.csv) |
+| Chile v5 | [Two held-out topics](docs/research/chile-v5.md) · [Open topic pilot and blinded review](docs/research/topic-pilot.md) |
+| Open topic discovery, CPU and GPU | [Installation and runs](docs/research/edge-topics.md) · [Chile and custom Parquet input](scripts/cluster_edges.py) |
+| Data and overlap between topics | [Arrow schema](shared/schema.md) · [Coverage script](scripts/topic_overlap.py) |
+| Controlled experiments | [Paired simulations](scripts/simulate_multiplex.py) · [Expected outcomes](docs/roadmap.md#primer-control-reproducible) |
+| Temporal estimation | [Time and topic controls](docs/research/supra-controls.md) · [Supra-Laplacian prototype](docs/supra.md) · [Experiment](configs/experiments/supra.yaml) |
+
+Keep hypotheses and decision criteria in `docs/research/`, reusable estimators
+in `julia/SignedRoles/src/`, and data builders in `python/signed_roles/builders/`.
+Use `scripts/` for entry points and `configs/experiments/` for repeatable runs.
+Link each result from the roadmap to its configuration or reproduction command.
+
+The thesis defines a cleavage
 (DF4) as a bipartition of a signed network that is antagonistic (Cl1),
 aligned across topics (Cl2), persistent over time (Cl3) and anchored in
 external groups (Cl4), each clause against its own null. The repo builds

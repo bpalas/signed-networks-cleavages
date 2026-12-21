@@ -1,0 +1,3 @@
+a,b,panel,predicted,common,smaller,a_objects,a_used,a_p,a_informative,a_score,a_reference,a_excess,b_objects,b_used,b_p,b_informative,b_score,b_reference,b_excess,both_used,p,min_excess,sample
+pandemic,elections,50,47,42,15,40,40,0.19700000,True,0.65909127,0.63125237,0.02783891,28,37,0.00150000,True,0.68826144,0.59137951,0.09688193,35,0.19700000,0.02783891,one_test
+pandemic,elections,45,44,40,17,53,38,0.00075000,True,0.80750225,0.69885216,0.10865009,41,36,0.00025000,True,0.93215078,0.68178617,0.25036461,34,0.00075000,0.10865009,one_train

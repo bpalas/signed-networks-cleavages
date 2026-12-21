@@ -21,6 +21,7 @@ include("triangles.jl")
 include("scan.jl")
 include("df4.jl")
 include("supra.jl")
+include("dimensionality.jl")
 include("annotations.jl")
 include("ops.jl")
 include("batch.jl")
@@ -37,6 +38,7 @@ export each_period, free_fraction, pinned_fraction, null_samples, planted_signed
 export default_beta, pcd_bipartition, antagonism_stats, permute_signs, antagonism, concordance, anchoring
 export axis_stability, period_axes, persistence, align, alignment, pooled_adjacency, empirical_p
 export ActiveGraph, slice, load_groups, load_topics, groups_at
+export topic_dimensions, axis_rotation, topic_trajectory
 export signed_normalized_laplacian, supra_laplacian, smallest_eigen, supra_axis, supra_modes, layer_axis, side_flips
 
 end

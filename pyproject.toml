@@ -21,6 +21,19 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.8"]
 climate = ["h5py>=3.12"]
+topics = ["scikit-learn==1.7.2"]
+clustering = [
+    "numpy<2.4",
+    "scikit-learn==1.7.2",
+    "torch==2.8.0",
+    "sentence-transformers==5.1.2",
+    "sentencepiece>=0.2",
+    "transformers==4.57.3",
+    "bertopic==0.17.4",
+    "hdbscan==0.8.40",
+    "umap-learn==0.5.9.post2",
+    "matplotlib>=3.9",
+]
 
 [tool.setuptools.packages.find]
 where = ["python"]

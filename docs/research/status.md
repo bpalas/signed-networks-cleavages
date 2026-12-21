@@ -1,0 +1,63 @@
+# Estado de la investigación
+
+**Prioridad actual · Chile v5.** Determinar si los temas extraídos del texto
+permiten evaluar un eje común entre capas (C1) y seguirlo en el tiempo (C2).
+El próximo entregable es una tabla de temas candidatos con su interpretación,
+cobertura temporal y actores compartidos. La decisión de conservar un tema
+debe quedar registrada antes de examinar cuánto predice el eje.
+
+## Qué sabemos y qué queda abierto
+
+| Pregunta | Evidencia disponible | Límite |
+|---|---|---|
+| C1 · ¿Un mismo eje anticipa dos temas? | En [Chile v5](chile-v5.md) una partición por cuatrienio anticipa previsión y seguridad pública en tres bloques. | Los temas se definieron por titular. Falta auditar la extracción de actores y signos. El resultado todavía no se ha replicado con temas abiertos. |
+| C2 · ¿Se mantienen los bandos? | En el [panel chileno](chile-v5.md#continuidad-temporal) el 83,49 % y el 82,97 % de los actores comunes conserva su bando tras orientar las etiquetas. | Son dos comparaciones descriptivas. Las parejas repetidas podrían explicar parte de la continuidad predictiva. |
+| Alcance fuera de Chile | En [Birdwatch](joint.md) ninguno de los diez pares supera Holm en el análisis principal. La conclusión es sensible al muestreo de notas. | La [comparación con cine y votaciones](cross-domain.md) deja abierta la generalidad del fenómeno. |
+
+## Trabajo que puede avanzar en paralelo
+
+1. **Lectura independiente.** Dos lectores clasifican los mismos 100 extractos
+   del [piloto abierto](topic-pilot.md) sin ver los grupos. Conservar sus
+   respuestas originales y conciliar después. Los 300 casos del
+   [diccionario](chile-topics.md) corresponden a otra evaluación.
+2. **Control temporal con los datos existentes.** Usar el [piloto por
+   titulares](chile-v5.md) para ensayar el contraste de C2 descrito abajo.
+   Se puede ejecutar aunque el descubrimiento de temas siga pendiente.
+3. **Descubrimiento.** Tras las [dos auditorías del corpus](edge-topics.md#corrida-completa-en-cpu),
+   comparar EOM y leaf con los [criterios del piloto](topic-pilot.md).
+   Registrar por grupo el asunto dominante, ambigüedad, concentración por
+   actor y cobertura semestral. Revisar ejemplos de los grupos completos
+   antes de darles nombre. Los identificadores del piloto pueden cambiar.
+
+## Siguiente contraste de C2 · propuesta exploratoria
+
+¿El eje anterior anticipa el signo de una relación entre actores conocidos
+que nunca aparecieron juntos en el entrenamiento anterior?
+
+- Usar las transiciones 2014–2017 → 2018–2021 y 2018–2021 → 2022–2025.
+  Congelar el eje anterior. Evaluar previsión y seguridad por separado.
+- Entre actores con pronóstico, separar parejas observadas en el entrenamiento
+  anterior de parejas ausentes, sin distinguir el orden de los dos actores.
+  Mantener los artículos completos en un solo bloque.
+- En las mismas parejas comparar el acierto balanceado del eje con una
+  predicción basada en la frecuencia de signos por actor del bloque anterior.
+  Informar cobertura, número de parejas y recuentos por signo. Si falta un
+  signo, marcar el contraste como no evaluable.
+- Una ventaja limitada a parejas repetidas debilitaría la interpretación de
+  persistencia más allá de esas relaciones. Una ventaja en parejas ausentes
+  justificaría replicar el contraste con temas revisados. Las ventanas ya
+  exploradas sirven para desarrollar el método.
+
+## Cómo retomar el proyecto
+
+Leer esta página, luego las [preguntas y criterios](questions.md) y la nota
+del experimento elegido. El [roadmap](../roadmap.md) conserva las líneas
+abiertas y el [README](../../README.md#layout) ubica código, pruebas y datos.
+El manuscrito apunta a PLOS Complex Systems, con plazo del 19 de marzo de 2027.
+
+Al cerrar un experimento, guardar en su nota la muestra, el comando, el
+control, el resultado agregado y su principal limitación. Actualizar aquí la
+decisión y el siguiente contraste, y marcar el hito en el roadmap. Mantener
+textos, formularios, claves y asignaciones individuales fuera de Git en
+`data/` o `results/`. Consultar los registros locales para conocer el progreso
+de una ejecución en curso.

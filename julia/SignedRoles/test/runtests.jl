@@ -92,3 +92,30 @@ include("cleavage.jl")
 include("df4.jl")
 
 include("supra.jl")
+
+@testset "Topic dimensionality and rotation" begin
+    a = [1, 1, -1, -1]
+    b = [1, -1, 1, -1]
+    aligned = topic_dimensions(hcat(a, -a, 3a .+ 1))
+    crossed = topic_dimensions(hcat(a, b, a))
+    rotated = topic_dimensions(hcat(b, b, b))
+    @test aligned.dimension ≈ 1
+    @test crossed.dimension ≈ 1.8
+    @test crossed.alignment ≈ 2/3
+    @test axis_rotation(aligned, crossed) < 1e-12
+    @test axis_rotation(aligned, rotated) ≈ 1
+    @test isnan(axis_rotation(aligned, topic_dimensions(hcat(a, b))))
+    @test_throws ArgumentError topic_dimensions(hcat(a, ones(4)))
+
+    # Actor 5 only appears in the first period. All comparisons use the other four.
+    edges = [(i, j, t, topic) for t in 0:1 for topic in ["A", "B", "C"]
+             for i in 1:4 for j in (i+1):(5-t)]
+    blocks = [a; 1]
+    topics = (u = first.(edges), v = getindex.(edges, 2), t = getindex.(edges, 3),
+              topic = last.(edges), sign = [Float64(blocks[i]*blocks[j]) for (i,j,_,_) in edges])
+    rows = topic_trajectory(topics)
+    @test all(row -> row.actors == 4 && row.dimension ≈ 1, rows)
+    @test isnan(rows[1].rotation) && rows[2].rotation < 1e-12
+    @test all(row -> row.dimension ≈ 1, topic_trajectory(topics; regularized = true))
+    @test_throws ArgumentError topic_trajectory(topics; min_degree = 4)
+end

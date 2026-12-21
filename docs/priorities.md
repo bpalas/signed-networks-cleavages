@@ -1,5 +1,8 @@
 # Prioridad de construcción de redes
 
+> Archivo de la planificación inicial de fuentes. Consultar el
+> [estado de la investigación](research/status.md) para decidir qué ejecutar ahora.
+
 > 2026-12-11. Criterio: valor para el paper × costo de construcción × riesgo
 > de licencia. Plazo: 19-mar-2027.
 

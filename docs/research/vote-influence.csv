@@ -1,0 +1,13 @@
+dataset,excluded,removed_before,removed_after,delta_standard,delta_regularized
+UN,co,24,20,-0.258203,-0.184205
+UN,di,38,23,-0.636265,-0.448759
+UN,ec,37,61,-0.411912,-0.325639
+UN,hr,135,126,-0.422241,-0.331524
+UN,me,108,89,0.153954,0.105168
+UN,nu,54,48,-0.494859,-0.411038
+SCOTUS,civil_rights,63,37,-0.198264,-0.142547
+SCOTUS,criminal,77,65,-0.206449,-0.141061
+SCOTUS,economic,25,25,-0.134438,-0.098509
+SCOTUS,federalism,16,17,-0.198211,-0.133256
+SCOTUS,first_amendment,17,23,-0.117115,-0.085324
+SCOTUS,judicial,24,26,-0.207667,-0.146228

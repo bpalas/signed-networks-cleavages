@@ -1,0 +1,2 @@
+a,b,panel,predicted,common,smaller,a_objects,a_used,a_p,a_informative,a_score,a_reference,a_excess,b_objects,b_used,b_p,b_informative,b_score,b_reference,b_excess,both_used,p,min_excess,holm,passes,sample
+Action,Adventure,602,602,601,222,293,601,0.36425000,True,0.55171505,0.55137370,0.00034135,59,601,0.45775000,True,0.54795232,0.54778510,0.00016722,601,0.45775000,0.00016722,0.45775000,False,movies
