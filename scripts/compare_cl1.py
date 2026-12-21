@@ -117,10 +117,11 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--reps", type=int, default=199)
+    parser.add_argument("--cl4-reps", type=int)
     parser.add_argument("--seeds", type=int, default=5)
     args = parser.parse_args()
-    if args.seeds < 1:
-        parser.error("--seeds must be positive")
+    if args.seeds < 1 or (args.cl4_reps is not None and args.cl4_reps < 1):
+        parser.error("--seeds and --cl4-reps must be positive")
     args.out.mkdir(exist_ok=True, parents=True)
     runs = run_rust(args.out, args.threads, args.reps, args.seeds)
     start = time.perf_counter()
@@ -133,6 +134,7 @@ def main():
             "julia/compare_cl1.jl",
             str(args.out.resolve() / "runs.json"),
             str(args.reps),
+            str(args.cl4_reps if args.cl4_reps is not None else args.reps),
             *NETWORKS,
         ],
         cwd=ROOT,

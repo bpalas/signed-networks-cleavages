@@ -1,7 +1,8 @@
 # Validation only. Cl4 receives either Julia sides or Rust sides on identical nodes.
 using SignedRoles, Arrow, JSON3, Random, Statistics, Printf, LinearAlgebra
 BLAS.set_num_threads(1)
-const REPS_PERM = parse(Int, ARGS[2])
+const CL1_REPS = parse(Int, ARGS[2])
+const REPS_PERM = parse(Int, ARGS[3])
 const MIN_GROUP = 5
 include("df4_rows.jl")
 
@@ -29,7 +30,7 @@ function compare_run(run, networks, baseline)
                     id = net.network_id
                     rx = [pop!(sides,(id,t,node)) for node in g.nodes]
                     pcd(A) = pcd_bipartition(A; seed=Int(run.pcd_seed))
-                    elapsed = @elapsed x, obs, sims = antagonism(g.signs, REPS_PERM;
+                    elapsed = @elapsed x, obs, sims = antagonism(g.signs, CL1_REPS;
                         rng=Xoshiro(Int(run.null_seed)), pcd, h=Int(run.h))
                     key = (id, t, run.pcd_seed)
                     if run.h == 0
@@ -54,7 +55,7 @@ function compare_run(run, networks, baseline)
     isempty(sides) || error("unexpected Rust sides")
 end
 
-networks = load_network.(ARGS[3:end])
+networks = load_network.(ARGS[4:end])
 baseline = Dict()
 for run in JSON3.read(read(ARGS[1],String))
     compare_run(run,networks,baseline)
