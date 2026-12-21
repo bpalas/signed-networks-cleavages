@@ -53,3 +53,21 @@ jobs:
       - run: julia --project=julia/SignedRoles -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
       # R0: regenerate the Rust reference with one and two threads and compare byte for byte.
       - run: bash tests/rust_reference/verify.sh
+
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
