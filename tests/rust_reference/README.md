@@ -1,7 +1,7 @@
 # R0 · Referencia de Cl1 para Rust
 
 Se congeló el comportamiento de SignedRoles en
-`12d5b96cc15d4105b7093b2e2a1f2d29fd7341f7`, con Julia 1.13.4 en Linux x86_64
+`12d5b96cc15d4105b7093b2e2a1f2d29fd7341f7`, con Julia 1.13.5 en Linux x86_64
 y el Manifest del repositorio. La versión del generador figura en el JSON.
 Estas entradas son sintéticas y se pueden usar sin credenciales.
 
@@ -32,7 +32,7 @@ python -m pytest -q tests/test_rust_reference.py
 ```
 
 Para regenerar en carpetas temporales y comparar byte a byte con uno y dos
-hilos, usar Julia 1.13.4 y el entorno indicado arriba.
+hilos, usar Julia 1.13.5 y el entorno indicado arriba.
 
 ```bash
 julia --project=julia/SignedRoles -e 'using Pkg; Pkg.instantiate()'
