@@ -185,6 +185,11 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
         tmp.path().join("run.json"),
         serde_json::to_vec_pretty(&manifest)?,
     )?;
+    // Make the contents durable before the rename publishes them, and the rename after.
+    for entry in fs::read_dir(tmp.path())? {
+        File::open(entry?.path())?.sync_all()?;
+    }
+    sync_dir(tmp.path())?;
     #[cfg(target_os = "linux")]
     rustix::fs::renameat_with(
         rustix::fs::CWD,
@@ -195,5 +200,15 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
     )?;
     #[cfg(not(target_os = "linux"))]
     fs::rename(tmp.path(), out)?;
+    sync_dir(parent)?;
+    Ok(())
+}
+
+/// Flush a directory entry list to disk. Directories cannot be opened this way on Windows.
+fn sync_dir(dir: &Path) -> io::Result<()> {
+    #[cfg(unix)]
+    File::open(dir)?.sync_all()?;
+    #[cfg(not(unix))]
+    let _ = dir;
     Ok(())
 }
