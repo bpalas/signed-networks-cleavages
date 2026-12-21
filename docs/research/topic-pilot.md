@@ -81,3 +81,28 @@ El auditor verifica que las ocho salidas vinculen los mismos documentos
 a las mismas aristas. Las asignaciones por arista y los extractos de
 revisión quedan en results/edge_topics. Las tablas publicadas contienen
 resultados agregados.
+
+## Revisión a ciegas antes de proponer capas
+
+Se prepararon dos formularios privados con 100 extractos del ajuste EOM
+enmascarado de mínimo 50. Hay ocho por grupo y doce sin asignar, con
+un solo extracto por artículo. El orden está mezclado. Los formularios
+muestran la cita original y su contexto, y una clave aparte conserva el
+grupo. Se generan con `scripts.review_topic_pilot` a partir de la carpeta
+del ajuste, con destino en `data/interim/revision_piloto_abierto`.
+
+Cada lector escribe el asunto en una frase breve y registra si el extracto
+trata un asunto concreto, una persona o partido, un procedimiento genérico,
+varios asuntos o si falta contexto. La valoración admite temas políticos
+y de otros ámbitos. Después se concilian las etiquetas y se mide qué
+fracción de cada grupo comparte el asunto predominante, cuántos casos
+quedan ambiguos y qué temas aparecen entre los omitidos. Con ocho casos
+por grupo, la revisión sirve para nombrar y depurar candidatos. Para
+estimar precisión se necesita otra muestra.
+
+Tras la revisión se congelarán los nombres y reglas para fusionar grupos.
+Se medirá cobertura por semestre y superposición de actores en las aristas
+firmadas. Para probar transferencia, una sola partición deberá predecir
+dos temas reservados. La selección de capas usa texto y cobertura. Las
+particiones se ajustan y evalúan considerando artículos completos, con un
+contraste adicional en parejas ausentes del entrenamiento.
