@@ -1,5 +1,7 @@
 # Cl2 · ¿Qué predice un eje común una vez fijadas las frecuencias individuales?
 
+[Seguimiento temporal con ambas direcciones y el historial de cada capa](directional-transfer.md).
+
 **Piloto exploratorio.** El [perfil DF4](df4-profile.md) compara la alineación
 con signos permutados entre parejas. Ahora preguntamos cuánto del acierto queda
 cuando la referencia conserva además información de cada actor. Se mantienen
