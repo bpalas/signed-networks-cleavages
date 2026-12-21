@@ -1,4 +1,4 @@
-"""DF4 verdicts from julia/df4.jl output: df4.py <outdir> <tests.csv>..."""
+"""DF4 verdicts from Julia or Rust output: df4.py <outdir> <tests.csv>..."""
 
 import argparse
 from pathlib import Path

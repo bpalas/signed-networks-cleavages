@@ -78,15 +78,26 @@ fn values(stats: Stats, n: usize) -> Values {
     ]
 }
 
-fn sample(
+pub(crate) fn sample(
     settings: Settings,
     obs: f64,
     draw: impl Fn(u64) -> Result<Values> + Sync,
 ) -> Result<Vec<Values>> {
+    let mut hits = 0;
+    batches(settings, draw, |block| {
+        hits += block.iter().filter(|v| v[0] >= obs).count();
+        hits >= settings.h
+    })
+}
+
+pub(crate) fn batches<T: Send>(
+    settings: Settings,
+    draw: impl Fn(u64) -> Result<T> + Sync,
+    mut stop: impl FnMut(&[T]) -> bool,
+) -> Result<Vec<T>> {
     ensure!(settings.reps > 0, "at least one replicate required");
     let mut seeds = Xoshiro256PlusPlus::seed_from_u64(settings.null_seed);
     let mut draws = Vec::new();
-    let mut hits = 0;
     while draws.len() < settings.reps {
         let count = BATCH.min(settings.reps - draws.len());
         // Assign seeds before scheduling. Indexed collection preserves replica order.
@@ -94,10 +105,9 @@ fn sample(
         let results: Vec<_> = batch.into_par_iter().map(&draw).collect();
         for result in results {
             let row = result.with_context(|| format!("replicate {}", draws.len() + 1))?;
-            hits += usize::from(row[0] >= obs);
             draws.push(row);
         }
-        if settings.h > 0 && hits >= settings.h {
+        if settings.h > 0 && stop(&draws[draws.len() - count..]) {
             break;
         }
     }

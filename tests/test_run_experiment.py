@@ -53,3 +53,21 @@ def test_failed_step_stops_the_run(tmp_path):
     result = run(config)
     assert result.returncode != 0
     assert not (tmp_path / "out" / "run.json").exists()
+
+
+def test_df4_backend_uses_python_without_julia_and_allows_rollback(tmp_path):
+    config = ROOT / "configs/experiments/df4-rust.yaml"
+    out = tmp_path / "new"
+    rust = run(config, "--output", str(out), "--dry-run")
+    assert rust.returncode == 0
+    assert "-m signed_roles.rust_df4" in rust.stdout
+    assert "julia/df4.jl" not in rust.stdout
+    assert not out.exists()
+    julia = run(config, "--output", str(out), "--df4-backend", "julia", "--dry-run")
+    assert julia.returncode == 0
+    assert "julia/df4.jl" in julia.stdout
+    assert "signed_roles.rust_df4" not in julia.stdout
+    out.mkdir()
+    (out / "keep").write_text("prior")
+    assert run(config, "--output", str(out)).returncode != 0
+    assert (out / "keep").read_text() == "prior"

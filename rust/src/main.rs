@@ -9,6 +9,7 @@ use clap::{Parser, Subcommand};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use signed_cleavages::{
+    df4::{self, Annotations, Row},
     input::Network,
     null::{self, Settings},
 };
@@ -32,22 +33,34 @@ struct Cli {
 #[derive(Subcommand)]
 enum Commands {
     /// Run the Cl1 sign-permutation null for each eligible period.
-    Cl1 {
-        #[arg(long, required = true)]
-        input: Vec<PathBuf>,
-        #[arg(long)]
-        out_dir: PathBuf,
+    Cl1(Common),
+    /// Run all evaluable DF4 clauses, using optional groups and topics companions.
+    Df4 {
+        #[command(flatten)]
+        common: Common,
         #[arg(long, default_value = "1000")]
-        reps: NonZeroUsize,
-        #[arg(long, default_value_t = 0)]
-        seq_h: usize,
-        #[arg(long, default_value_t = 11)]
-        null_seed: u64,
-        #[arg(long, default_value_t = 42)]
-        pcd_seed: u64,
-        #[arg(long, default_value = "1")]
-        threads: NonZeroUsize,
+        perm_reps: NonZeroUsize,
+        #[arg(long, default_value = "5")]
+        min_group: NonZeroUsize,
     },
+}
+
+#[derive(clap::Args)]
+struct Common {
+    #[arg(long, required = true)]
+    input: Vec<PathBuf>,
+    #[arg(long)]
+    out_dir: PathBuf,
+    #[arg(long, default_value = "1000")]
+    reps: NonZeroUsize,
+    #[arg(long, default_value_t = 0)]
+    seq_h: usize,
+    #[arg(long, default_value_t = 11)]
+    null_seed: u64,
+    #[arg(long, default_value_t = 42)]
+    pcd_seed: u64,
+    #[arg(long, default_value = "1")]
+    threads: NonZeroUsize,
 }
 
 fn main() -> Result<()> {
@@ -55,7 +68,15 @@ fn main() -> Result<()> {
         println!("signed-cleavages {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
-    let Commands::Cl1 {
+    let (common, full) = match Cli::parse().cmd {
+        Commands::Cl1(common) => (common, None),
+        Commands::Df4 {
+            common,
+            perm_reps,
+            min_group,
+        } => (common, Some((perm_reps.get(), min_group.get()))),
+    };
+    let Common {
         input,
         out_dir,
         reps,
@@ -63,7 +84,7 @@ fn main() -> Result<()> {
         null_seed,
         pcd_seed,
         threads,
-    } = Cli::parse().cmd;
+    } = common;
     let settings = Settings {
         reps: reps.get(),
         h: seq_h,
@@ -73,7 +94,7 @@ fn main() -> Result<()> {
     let pool = rayon::ThreadPoolBuilder::new()
         .num_threads(threads.get())
         .build()?;
-    pool.install(|| run(&input, &out_dir, settings))
+    pool.install(|| run(&input, &out_dir, settings, full))
 }
 
 fn peak_kib() -> Option<u64> {
@@ -87,7 +108,25 @@ fn peak_kib() -> Option<u64> {
         .ok()
 }
 
-fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
+fn emit(csv: &mut csv::Writer<File>, id: &str, row: Row) -> Result<()> {
+    let r = row.summary;
+    csv.serialize((
+        id,
+        row.clause,
+        row.unit,
+        row.statistic,
+        format!("{:.5}", r.obs),
+        format!("{:.5}", r.mean),
+        format!("{:.5}", r.sd),
+        format!("{:.5}", r.p),
+        row.null,
+        r.reps,
+        row.n,
+    ))?;
+    Ok(())
+}
+
+fn run(inputs: &[PathBuf], out: &Path, s: Settings, full: Option<(usize, usize)>) -> Result<()> {
     let start = Instant::now();
     ensure!(!out.try_exists()?, "destination exists: {}", out.display());
     let parent = out
@@ -98,7 +137,11 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
     let tmp = tempfile::Builder::new()
         .prefix(".cl1-")
         .tempdir_in(parent)?;
-    let mut csv = csv::Writer::from_path(tmp.path().join("cl1.csv"))?;
+    let mut csv = csv::Writer::from_path(tmp.path().join(if full.is_some() {
+        "df4.csv"
+    } else {
+        "cl1.csv"
+    }))?;
     csv.write_record([
         "network_id",
         "clause",
@@ -136,6 +179,17 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
         let id = &net.network_id;
         ensure!(ids.insert(id.clone()), "duplicate network_id: {id}");
         sources.push(json!({"path":path,"network_id":id,"sha256":format!("{:x}",hash.finalize())}));
+        let annotations = if full.is_some() {
+            Annotations::read(path, net.n_nodes)?
+        } else {
+            Annotations::default()
+        };
+        sources.extend(annotations.sources);
+        let mut graphs = Vec::new();
+        let perm = Settings {
+            reps: full.map_or(s.reps, |x| x.0),
+            ..s
+        };
         for g in net.graphs() {
             let t = g.period;
             let n = g.nodes.len();
@@ -147,29 +201,45 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
             let analysis = null::analyze(&g, s).with_context(|| format!("{id}, period {t}"))?;
             periods.push(json!({"network_id":id,"t":t,"n":n,"executed":analysis.executed,"seconds":now.elapsed().as_secs_f64()}));
             for (name, r) in null::NAMES.iter().zip(analysis.rows) {
-                csv.serialize((
+                emit(
+                    &mut csv,
                     id,
-                    "cl1",
-                    t,
-                    name,
-                    format!("{:.5}", r.obs),
-                    format!("{:.5}", r.mean),
-                    format!("{:.5}", r.sd),
-                    format!("{:.5}", r.p),
-                    "sign_permutation_pcd",
-                    r.reps,
-                    n,
-                ))?;
+                    Row {
+                        clause: "cl1",
+                        unit: t.to_string(),
+                        statistic: name,
+                        summary: r,
+                        null: "sign_permutation_pcd",
+                        n,
+                    },
+                )?;
+            }
+            if let Some((_, min_group)) = full
+                && let Some(row) =
+                    df4::anchoring(&annotations.groups, &g, &analysis.side, min_group, perm)?
+            {
+                emit(&mut csv, id, row)?;
             }
             sides.write(&RecordBatch::try_new(
                 schema.clone(),
                 vec![
                     Arc::new(StringArray::from_iter_values(std::iter::repeat_n(id, n))),
                     Arc::new(Int64Array::from(vec![t; n])),
-                    Arc::new(Int64Array::from(g.nodes)),
+                    Arc::new(Int64Array::from(g.nodes.clone())),
                     Arc::new(Int8Array::from(analysis.side)),
                 ],
             )?)?;
+            if full.is_some() {
+                graphs.push(g);
+            }
+        }
+        if full.is_some() {
+            for row in df4::persistence(&graphs, perm)?
+                .into_iter()
+                .chain(df4::alignment(&annotations.topics, perm)?)
+            {
+                emit(&mut csv, id, row)?;
+            }
         }
     }
     csv.flush()?;
@@ -180,7 +250,7 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
         "commit":env!("BUILD_COMMIT"),"compiler":env!("COMPILER"),"os":env::consts::OS,"arch":env::consts::ARCH,
         "threads":rayon::current_num_threads(),"reps":s.reps,"seq_h":s.h,"batch":(null::BATCH),
         "null_seed":s.null_seed,"pcd_seed":s.pcd_seed,"rng":"Xoshiro256PlusPlus",
-        "inputs":sources,"periods":periods,"seconds":start.elapsed().as_secs_f64(),"peak_rss_kib":peak_kib()});
+        "perm_reps":full.map(|p|p.0),"min_group":full.map(|p|p.1),"inputs":sources,"periods":periods,"seconds":start.elapsed().as_secs_f64(),"peak_rss_kib":peak_kib()});
     fs::write(
         tmp.path().join("run.json"),
         serde_json::to_vec_pretty(&manifest)?,
