@@ -4,6 +4,8 @@
 
 ## Research guide
 
+See the [agent guide](AGENTS.md) for setup, data handling and the two workstreams on GitHub.
+
 Start with the [current priorities and next test](docs/research/status.md).
 See the [research questions and evidence criteria](docs/research/questions.md)
 for the study design.
