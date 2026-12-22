@@ -93,18 +93,21 @@ set -e
 umask 077
 mkdir -p results
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=2
+.venv/bin/python -u -m scripts.cluster_edges --device cpu --limit 0 \
+  --fit-size 30000 --minimum 40 100 --mask-names --selection eom leaf \
+  > results/full-topics.log 2>&1
 for method in eom leaf
 do
-  .venv/bin/python -u -m scripts.cluster_edges --device cpu --limit 0 \
-    --fit-size 30000 --minimum 40 100 --mask-names --selection "$method" \
-    > "results/full-topics-$method.log" 2>&1
   .venv/bin/python -m scripts.audit_edge_topics --size 312752 --full-selection "$method"
 done
 ```
 
+EOM y leaf comparten una sola proyección UMAP. Los resultados de la corrida en
+GPU están en la [auditoría del corpus](corpus-audit.md).
+
 Antes de relanzar, comprobar si sigue activo el proceso de
 `scripts.cluster_edges`. Revisar el último bloque con
-`tail results/full-topics-*.log`. Si el proceso se interrumpió, repetir
+`tail results/full-topics.log`. Si el proceso se interrumpió, repetir
 con los mismos datos, modelo y parámetros para reutilizar los bloques de
 embeddings guardados. El registro se sobrescribe al reiniciar. Si el modelo
 ya está almacenado en `results/hf`, usar

@@ -13,8 +13,8 @@ texts, the clustering or the topic labels; actor ids are only counted afterwards
 
 Everything is written under results/edge_topics (ignored by git). Texts, embeddings
 and run folders stay there. Every step is cached, so a repeated command resumes.
-A stage fixes --limit, --fit-size and --seed. To change any of them, for example
-to check stability across seeds, use a new stage name such as pilot-seed7.
+A stage fixes --limit, --fit-size, --seed and the device. To change any of them, for
+example to check stability across seeds, use a new stage name such as pilot-seed7.
 """
 
 import argparse
@@ -86,7 +86,8 @@ def check_stage(stage, settings):
             ),
             None,
         )
-    if stored is not None and stored != settings:
+    # Older stage files lack the device.
+    if stored is not None and {**settings, **stored} != settings:
         raise SystemExit(
             f"Stage {stage} was run with {stored}, not {settings}. Choose another --stage."
         )
@@ -242,7 +243,8 @@ def run(args):
     os.umask(0o077)
     device = device_name(args.device)
     log(f"Embeddings on {device}. UMAP and HDBSCAN on CPU.")
-    check_stage(args.stage, {"limit": args.limit, "fit_size": args.fit_size, "seed": args.seed})
+    settings = {"limit": args.limit, "fit_size": args.fit_size, "seed": args.seed}
+    check_stage(args.stage, {**settings, "device": device})
     docs, mapping = prepare(args.stage, args.limit)
     train = training_indices(docs, None, args.fit_size, args.seed)
     log(f"{len(docs)} documents, {len(train)} articles to fit")

@@ -23,8 +23,10 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 2. **Control temporal con los datos existentes.** Usar el [piloto por
    titulares](chile-v5.md) para ensayar el contraste de C2 descrito abajo.
    Se puede ejecutar aunque el descubrimiento de temas siga pendiente.
-3. **Descubrimiento.** Tras las [dos auditorías del corpus](edge-topics.md#corrida-completa-en-cpu),
-   comparar EOM y leaf con los [criterios del piloto](topic-pilot.md).
+3. **Descubrimiento.** Las [dos auditorías del corpus](corpus-audit.md) están
+   completas. Dejan sin tema entre el 66 % y el 78 % de los documentos.
+   EOM con mínimo 100 es el punto de partida para la lectura humana según
+   los [criterios del piloto](topic-pilot.md).
    Registrar por grupo el asunto dominante, ambigüedad, concentración por
    actor y cobertura semestral. Revisar ejemplos de los grupos completos
    antes de darles nombre. Los identificadores del piloto pueden cambiar.

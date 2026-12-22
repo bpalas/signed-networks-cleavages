@@ -127,8 +127,8 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
   5.000 fragmentos con nombres visibles y enmascarados.
 - [x] Preparar formularios ciegos para 100 extractos del piloto abierto.
 - [ ] Completar las dos lecturas y conciliar los asuntos propuestos.
-- [ ] [Auditar el corpus completo](research/edge-topics.md#corrida-completa-en-cpu)
-  y revisar los grupos antes de fijar las capas.
+- [x] [Auditar el corpus completo](research/corpus-audit.md).
+- [ ] Revisar los grupos completos antes de fijar las capas.
 - [ ] [Contrastar C2 en parejas nuevas y recurrentes](research/status.md)
   con los temas por titular y luego con las capas revisadas.
 
