@@ -1,5 +1,7 @@
 # Piloto de temas abiertos · Chile v5
 
+Para las siguientes corridas consultar [métodos candidatos](topic-methods.md) y [criterios v1](topic-quality.md). La cohesión con nombres visibles requiere el recálculo indicado en la [PR 3](https://github.com/bpalas/signed-networks-cleavages/pull/3).
+
 ## Criterios fijados antes de leer los resultados de 5.000 documentos
 
 Cruzar nombres visibles y enmascarados, selección EOM y leaf de HDBSCAN y

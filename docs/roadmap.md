@@ -1,5 +1,7 @@
 # Clivajes en redes multiplex temporales con signo
 
+**Diseño de Chile v5.** [A1 · métodos](research/topic-methods.md) · [A5 · criterios de calidad](research/topic-quality.md) · [B1 · contribución y refutación](research/contribution.md).
+
 > **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
 
 **[Estado actual y siguiente experimento](research/status.md)** · Chile v5.
