@@ -1,0 +1,19 @@
+version: chile-b2-v1
+status: proposed
+windows: ["2014-2017", "2018-2021", "2022-2025"]
+# One pair of themes frozen by A8. Do not omit unavailable tests.
+family:
+  - C1_2014
+  - C1_2018
+  - C1_2022
+  - C2_2014_2018
+  - C2_2018_2022
+alpha: 0.05
+permutations: 9999
+seed: 271828
+minimum_training_degree: 5
+minimum_coverage: 0.50
+minimum_per_sign: 30
+target_gain_pp: 5
+minimum_joint_power: 0.80
+calibration_replicates: 2000
