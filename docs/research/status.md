@@ -1,5 +1,7 @@
 # Estado de la investigación
 
+**Diseño A1, A5 y B1.** Se documentaron los [métodos candidatos](topic-methods.md), el [protocolo de calidad v1](topic-quality.md) y el [contraste científico](contribution.md). Antes de comparar modelos, verificar las auditorías de A2. En paralelo, B2 puede fijar los criterios de evidencia. Los nuevos cortes de calidad aún requieren validación.
+
 **Prioridad actual · Chile v5.** Determinar si los temas extraídos del texto
 permiten evaluar un eje común entre capas (C1) y seguirlo en el tiempo (C2).
 El próximo entregable es una tabla de temas candidatos con su interpretación,

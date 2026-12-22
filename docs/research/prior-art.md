@@ -1,5 +1,7 @@
 # Antecedentes para el estudio de dimensión temática
 
+Para el diseño de Chile v5 ver [métodos de descubrimiento A1](topic-methods.md) y [contribución y contrastes B1](contribution.md).
+
 Revisión dirigida inicial. La pregunta para la conferencia es si una
 reducción de dimensión entre temas anticipa transferencia fuera de muestra
 a igual antagonismo. La media de proyectores, la razón de participación y
