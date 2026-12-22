@@ -1,5 +1,7 @@
 # Preguntas de investigación y criterios de evidencia
 
+[B2 · Hipótesis, familia de cinco pruebas y reglas de evidencia para Chile v5](b2-evidence.md).
+
 > **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
 
 Una capa representa un tipo de relación o un tema. Un período es una ventana
