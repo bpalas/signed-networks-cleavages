@@ -16,6 +16,27 @@ las afirmaciones candidatas K1–K4 dentro de este programa de investigación.
 2. **C2 · Evolución.** ¿Cómo emerge, persiste, se reorganiza o desaparece ese eje?
    Distinguir cambios de bandos de cambios en los temas que los dividen.
 
+## Foco hasta el envío · 19 de marzo de 2027
+
+Propuesta pendiente de acuerdo con el equipo. La [spec](spec.md#2-alcance)
+fija el papel de cada red y el [calendario](spec.md#5-calendario).
+
+| Orden | Trabajo | Fecha |
+|---:|---|---|
+| 1 | Acordar foco y redes. Integrar o cerrar los PR abiertos | 8 de enero |
+| 2 | Fijar las capas por cita de Chile y un solo análisis principal | 15 de enero |
+| 3 | Revisar si las votaciones del Senado se pueden vincular a áreas legislativas | 15 de enero |
+| 4 | Calibrar la ficha de clivaje en simulaciones con la cobertura de Chile | 31 de enero |
+| 5 | Evaluar Chile, Senado y ONU con la misma configuración | 15 de febrero |
+| 6 | Completar el borrador y las figuras | 5 de marzo |
+
+**En pausa hasta el envío.** Migración a Rust, DerStandard, Birdwatch,
+MovieLens, Reddit, Travian y cerebro. Las secciones de abajo conservan esos
+resultados y sus tareas para la generalización. No abrir experimentos nuevos
+en esas fuentes.
+
+## Criterios y resultados previos
+
 El [mapa de preguntas y criterios de evidencia](research/questions.md) distingue
 las preguntas centrales de las **metodológicas** (M1–M4), que permiten medir
 el fenómeno, y las **exploratorias** (E1–E8), que requieren una nueva muestra.
@@ -40,7 +61,7 @@ y en la ONU (+1,14), pero queda por debajo en MovieLens (−0,84).
 La alineación entre capas de entrada por sí sola no predice qué capa
 reservada será fácil de recuperar.
 
-**Próxima prueba.** En otra red con decisiones repetidas, estimar si los
+**Prueba pendiente para la generalización.** En otra red con decisiones repetidas, estimar si los
 grupos alternan entre apoyo y rechazo en entrenamiento. Medir en decisiones
 nuevas si la estructura añade información sobre las frecuencias individuales.
 Mantener como controles los casos sin mejora.
@@ -159,7 +180,7 @@ publicado, previas a cualquier filtro de actividad.
   Estimar también los cambios sin fijar una fecha. Separar pares recurrentes
   de pares ausentes del entrenamiento para medir cuánto aporta la estructura.
 
-### 3. DerStandard y Birdwatch · interacciones entre usuarios
+### 3. DerStandard y Birdwatch · en pausa hasta el envío
 
 Priorizar [el corpus de foros de Fraxanet et al.](https://doi.org/10.1038/s41597-026-07267-3)
 por sus votos con signo y etiquetas temáticas. En la [visualización de
@@ -197,11 +218,11 @@ si la transferencia entre temas depende de la granularidad.
 
 | Red | Prototipo | Límite que hay que controlar |
 |---|---|---|
-| [Senado de EE. UU.](https://github.com/unitedstates/congress) | Vincular votos nominales a proyectos y áreas legislativas por congreso. Comparar con el [análisis temporal](supra.md) en los mismos años. | El grafo agregado pierde el tema. Medir la proporción de votos vinculables y reservar el partido para Cl4. |
+| [Senado de EE. UU.](https://github.com/unitedstates/congress) · **réplica del paper** | Vincular votos nominales a proyectos y áreas legislativas por congreso. Comparar con el [análisis temporal](supra.md) en los mismos años. | El grafo agregado pierde el tema. Medir la proporción de votos vinculables y reservar el partido para Cl4. |
 | [Travian](df4.md) | Usar las cuatro semanas disponibles para probar si comercio y mensajes anticipan entre qué jugadores habrá ataques. | La acción determina el signo. Permutar destinos preservando actividad por tipo y semana. Cuatro ventanas limitan las inferencias sobre regímenes largos. |
 | [Reddit Hyperlinks](https://snap.stanford.edu/data/soc-RedditHyperlinks.html) | Recuperar fechas y enlaces en títulos y cuerpos desde la fuente original. Comparar comunidades por trimestre como prueba fuera de la política institucional. | Son canales de enlace. Auditar duplicados, dirección y la distinción entre sentimiento negativo y ausencia de negatividad antes de interpretar los signos. |
 
-## Cerebro · ¿puede replicarse un eje inducido por el procesamiento?
+## Cerebro · en pausa hasta el envío
 
 En [BrainSpace](brain-replication.md) la partición de un grupo predice
 los signos residuales de otro con 92,1 % de acierto balanceado. Un modelo

@@ -1,6 +1,6 @@
 # Spec · Organización del proyecto y del paper
 
-> Borrador 2026-12-20. Título tentativo (propuesta de Martín):
+> Borrador 2026-12-22, pendiente de acuerdo con el equipo. Título tentativo (propuesta de Martín):
 > **Tracking the Structure and Evolution of Political Cleavages in Signed Networks.**
 > Envío: PLOS Complex Systems, número especial COMPLEX NETWORKS 2026, 19-mar-2027.
 
@@ -27,6 +27,16 @@ Cada término del título cumple una función en el diseño del estudio.
 | *Structure* | ¿Existe un eje común y qué temas lo sostienen? | Antagonismo contra el nulo, transferencia entre temas reservados y papel de cada tema | C1 |
 | *Evolution* | ¿Emerge, persiste, se reorganiza o se disuelve? | Transferencia del pasado al presente y continuidad de bandos en un panel común | C2 |
 | *Tracking* | ¿Cuándo podemos afirmarlo con los datos disponibles? | Potencia y casos indeterminados | M1–M4 |
+
+### Qué agrega frente a medir polarización
+
+[Fraxanet et al. (2024)](https://osf.io/ey5ct/) miden cuánto antagonismo hay
+y cuánto se alinea con una división. Aquí se pregunta si esa división es un
+clivaje, con cuatro condiciones que pueden fallar por separado ([DF4](df4.md)):
+antagonismo (Cl1), alineación entre temas (Cl2), persistencia (Cl3) y anclaje
+en grupos externos (Cl4). El aporte propuesto es evaluar los bandos en temas y
+períodos que no se usaron para estimarlos, y comparar los cambios de lado con
+los que produciría el solo error de estimación.
 
 ### Subpreguntas
 
@@ -88,31 +98,72 @@ Esta tabla resume el punto de partida. En F1 el estado pasará al registro
 propuesto en la sección 4. El [estado actual](research/status.md) indica
 qué experimentos se pueden retomar.
 
-| ID | Afirmación | Caso principal | Réplica o control | Estado actual |
+| ID | Afirmación | Caso principal | Réplica o contraste | Estado actual |
 |---|---|---|---|---|
-| K1 | La transferencia conjunta y la recuperación individual permiten distinguir un eje común, conflictos cruzados e información insuficiente | Simulación pareada | ONU, Corte Suprema y MovieLens como contrastes | Exploratoria, con resultados en las tres fuentes |
-| K2 | En Chile hay un eje común entre temas, y los temas no lo sostienen por igual | Chile v5, 2014–2025 | ONU por asunto | [Piloto por titulares](research/chile-v5.md) en previsión y seguridad. Faltan capas validadas y matriz completa |
-| K3 | El papel de un tema cambia con el tiempo, aunque los bandos persistan | Chile alrededor de 2019 | ONU por quinquenio | Pendiente |
-| K4 | La organización por temas no se reduce a la coalición | Chile con coalición como Cl4 | Corte Suprema con nominador | Pendiente |
+| K1 | La transferencia conjunta y la recuperación individual permiten distinguir un eje común, conflictos cruzados e información insuficiente | Simulación pareada | Senado de EE. UU. y ONU | Exploratoria |
+| K2 | En Chile hay un eje común entre temas, y los temas no lo sostienen por igual | Chile v5, 2014–2025 | Senado por área legislativa y ONU por asunto | [Piloto por titulares](research/chile-v5.md) en previsión y seguridad. Faltan capas validadas y matriz completa |
+| K3 | El eje anticipa el período siguiente, y los cambios de lado superan los que produce el error de estimación | Chile entre cuatrienios | Senado por congreso | Exploratoria ([PR 12](https://github.com/bpalas/signed-networks-cleavages/pull/12)). Falta descartar efectos de cobertura |
+| K4 | La organización por temas no se reduce a la coalición | Chile con coalición como Cl4 | Senado con partido | Pendiente |
+
+El cambio en el papel de cada tema, que antes era K3, queda como análisis
+secundario de K2 y K3. Exige más datos por tema y período que el eje común.
+
+### Esqueleto del manuscrito
+
+| Sección | Contenido | Sostiene | Figura o tabla |
+|---|---|---|---|
+| 1. Introducción | Por qué polarización y clivaje son preguntas distintas | Pregunta principal | |
+| 2. Definición | Antagonismo, alineación, persistencia y anclaje | RQ0–RQ3 | Tabla de condiciones y nulos |
+| 3. Método | Estimación de bandos, temas reservados y nulos | K1 | Esquema del diseño |
+| 4. Simulaciones | Cuándo se detecta un clivaje y cuándo faltan datos | K1 | Potencia y falsos positivos |
+| 5. Chile | Qué temas comparten el eje y cómo cambia | K2, K3, K4 | Mapa de temas por período. Cambios de lado frente al eje estable |
+| 6. Réplica y contraste | Senado y ONU | K1–K4 según cobertura | Ficha por red |
+| 7. Discusión | Sesgo de prensa, errores de extracción y límites | | |
 
 ## 2. Alcance
 
-**Dentro del paper.** Redes temporales con signo y varias capas temáticas
-entre actores políticos. Chile v5 es el caso principal. La ONU y la Corte
-Suprema replican con votos observados. Birdwatch y MovieLens permiten medir
-el alcance de los resultados en discusiones y preferencias cinematográficas.
-Su estructura se evalúa empíricamente. Los controles negativos se construyen
-en simulación con ausencia conocida de eje común.
+Entran redes longitudinales con signo entre actores políticos, donde el
+concepto de clivaje tiene sentido y los conflictos se pueden separar por tema.
 
-**Fuera del paper, propuesta de archivo para la generalización.** Finanzas, regulación
-génica, cerebro, clima, juegos, prevalencia en Netzschleuder y roles de nodos.
-Ese trabajo se conserva y se reutiliza cuando el método se exprese para
-capas y nodos arbitrarios. [priorities.md](priorities.md) queda reemplazado
-por esta sección.
+| Red | Papel | Por qué entra | Qué falta |
+|---|---|---|---|
+| Chile v5 | Caso principal | Doce años, temas e incluye actores que no votan | Capas validadas y revisión de signos |
+| Senado de EE. UU. (Voteview) | Réplica | Votos observados y partido como referencia externa. En los congresos 115–117 [supera el nulo con márgenes fijos](https://github.com/bpalas/signed-networks-cleavages/blob/6cc3ddd37cc2131aab46259e3b101b546712bf97/docs/research/cl2-conditional.md) | Las dos capas actuales son tipos de trámite. Vincular votaciones a áreas legislativas y ampliar los congresos |
+| Asamblea General de la ONU | Contraste | Asuntos y varias décadas. En conjunto [no supera ese mismo nulo](https://github.com/bpalas/signed-networks-cleavages/blob/6cc3ddd37cc2131aab46259e3b101b546712bf97/docs/research/cl2-conditional.md) | Fijar antes la codificación de abstenciones y el centrado |
+| Corte Suprema de EE. UU. | Opcional | Temas y [transferencia en dos composiciones](research/margins.md) | Solo nueve jueces por período. Entra si no retrasa las otras tres |
+| Simulaciones | Control | Se conoce la respuesta correcta | Reproducir la cobertura y el recambio de Chile |
+
+Si la vinculación del Senado a áreas legislativas no alcanza cobertura
+suficiente antes del 15 de enero, usarlo para antagonismo, persistencia y
+anclaje. En ese caso no presentarlo como réplica de la alineación entre temas.
+
+**Fuera del paper.** Birdwatch, MovieLens, DerStandard, Bitcoin, Reddit,
+finanzas, regulación génica, cerebro, clima, juegos, prevalencia en
+Netzschleuder y roles de nodos. Sus notas se conservan para la generalización.
+Esta sección reemplaza a [priorities.md](priorities.md) y a la propuesta de
+redes de [datasets.md](datasets.md).
+
+**Código.** Pausar la migración a Rust hasta el envío. Conservar lo que ya
+produce resultados citados y no abrir componentes nuevos.
 
 **Regla para el futuro.** El método se escribe en vocabulario general (nodos,
 capas, períodos) y la política entra como instancia. Así la generalización
 cambia los datos y la interpretación, no el código.
+
+### Un solo análisis principal
+
+El repositorio usa hoy dos detectores y dos medidas de acierto. Para el paper
+se propone fijar una combinación principal y dejar la otra como sensibilidad.
+
+| Decisión | Principal | Sensibilidad |
+|---|---|---|
+| Estimación de bandos | [Eje espectral del piloto](../scripts/chile_v5.py) | PCD |
+| Medida | Acierto balanceado menos la media del nulo | Align de la tesis |
+| Nulo de transferencia | Permutar bandos dentro de estratos de actividad y fracción positiva | Márgenes o grados con signo fijos |
+
+El protocolo de Chile está en desarrollo en la rama `research/b2-evidence`.
+Fijar la combinación antes de evaluar las capas validadas y aplicarla a todas
+las redes. Informar ambos resultados cuando no coincidan.
 
 ## 3. Unidad de análisis y contrato de datos
 
@@ -137,18 +188,24 @@ cada partición y versión, conservando el esquema actual de `topics.arrow`.
 
 ### Capas de Chile
 
-1. **Descubrir** temas con [nombres enmascarados](research/edge-topics.md).
-   El ajuste con todos los años es exploratorio. Para predicción temporal,
-   aprender el vocabulario y los grupos con el pasado y asignar el futuro
-   con el modelo congelado.
-2. **Nombrar** candidatos con la [lectura de 100 extractos](research/topic-pilot.md).
-   La [muestra de 300 casos](research/chile-topics.md#revisión-a-ciegas)
-   evalúa el diccionario anterior. Mantener ambos ejercicios separados.
-3. **Validar** las capas candidatas en una muestra independiente con dos
-   lectores, categorías comunes y reglas de adjudicación. Informar acuerdo
-   y kappa antes de conciliar, además de cobertura y errores por tema.
+1. **Elegir las capas principales.** Preferir etiquetas por cita con un esquema
+   externo de categorías, asignadas sin ver nombres ni signos. La cita dice de
+   qué trata la relación. El titular describe el artículo completo.
+2. **Usar los temas abiertos como robustez.** Los grupos con
+   [nombres enmascarados](research/edge-topics.md) dejan sin tema a la mayoría
+   de los documentos. Sirven para comprobar si el resultado depende del
+   esquema. El ajuste con todos los años es exploratorio.
+3. **Validar** las capas en una muestra independiente con dos lectores,
+   categorías comunes y reglas de adjudicación. Informar acuerdo y kappa antes
+   de conciliar, además de cobertura y errores por tema. Mantener separadas la
+   [lectura de 100 extractos](research/topic-pilot.md) y la
+   [muestra de 300 casos](research/chile-topics.md#revisión-a-ciegas), que
+   evalúan métodos distintos.
 4. **Congelar** las reglas y el modelo como `layer_version` antes de estimar
    los bandos. Construir la red por capa y período tras separar las unidades.
+
+Si no hay etiquetas por cita disponibles a mediados de enero, usar los temas
+por titular del [piloto](research/chile-v5.md) y declarar ese límite.
 
 Una vez congelada una versión, no se cambia después de mirar transferencias.
 Si hay que corregirla, se crea otra versión y se informan ambas.
@@ -194,10 +251,10 @@ docs/
   studies/
     chile/                chile-topics, edge-topics, chile-v5, revisión a ciegas
     un/                   vote-replication, un-transfer, persistence, emergence
-    scotus/               margins, judicial holdout
-    contrast/             birdwatch, movielens, derstandard
+    senate/               perfil DF4, capas por área legislativa
+    scotus/               margins, judicial holdout (opcional)
   methods/                df4, null-power, power, recovery, robustness, supra
-  archive/                finanzas, cerebro, génica, clima, prevalencia, roles
+  archive/                birdwatch, movielens, derstandard, finanzas, cerebro, génica, clima, prevalencia, roles
   data.md
 scripts/
   data/                   fetch_* y build_*
@@ -240,31 +297,36 @@ práctica actual de commitear la especificación antes de puntuar.
 - Una prueba de CI verifica que los enlaces relativos de `docs/` resuelven,
   para que mover archivos no rompa referencias.
 
-## 5. Plan de migración
+## 5. Calendario
 
-Primero se ordena la documentación; después se mueve el código, porque
-mover scripts cambia los comandos documentados.
+Las fechas siguen el envío del 19 de marzo. Primero se integran los PR
+abiertos y se ordena la documentación. Mover scripts cambia los comandos
+documentados, por lo que se deja para el final y solo si no retrasa el borrador.
 
 | Fase | Fecha objetivo | Entregable | Hecho cuando |
 |---|---|---|---|
-| F0 | 2026-12-23 | Esta spec acordada con el equipo | Decisiones abiertas resueltas |
-| F1 | 2026-12-30 | `docs/paper/`, `claims.md` con K1–K4, `archive/`, chequeo de enlaces en CI | README y roadmap apuntan a la spec y al registro |
-| F2 | 2027-01-15 | Capas de Chile validadas y congeladas | kappa informado y `layer_version` publicada internamente |
-| F3 | 2027-01-31 | Ficha de clivaje implementada con pruebas en simulación | Recupera los papeles plantados en el sintético |
-| F4 | 2027-02-20 | Fichas para Chile, ONU y Corte | K2–K4 con estado evaluado o descartado |
-| F5 | 2027-03-12 | Scripts reorganizados, figuras y borrador | Todas las figuras se regeneran desde YAML |
+| F0 | 2027-01-08 | Foco, redes y estructura acordados con el equipo | Decisiones abiertas resueltas |
+| F1 | 2027-01-08 | PR abiertos integrados o cerrados, `claims.md` con K1–K4 y chequeo de enlaces en CI | `main` contiene toda la evidencia citada aquí |
+| F2 | 2027-01-15 | Capas de Chile y análisis principal fijados. Cobertura del Senado por área revisada | `layer_version` congelada, kappa informado y configuración en YAML |
+| F3 | 2027-01-31 | Ficha de clivaje probada en simulación | Recupera los escenarios plantados y controla falsos positivos |
+| F4 | 2027-02-15 | Fichas para Chile, Senado y ONU | K1–K4 con estado evaluado o descartado |
+| F5 | 2027-03-05 | Borrador completo y figuras | Todas las figuras se regeneran desde YAML |
+| F6 | 2027-03-19 | Envío | Revisión de coautores incorporada |
 
 ## 6. Decisiones abiertas
 
-1. **Caso principal.** Chile v5 da la novedad temática, y la ONU da votos
-   observados sin extracción automática. La propuesta es Chile como caso
-   principal y ONU como réplica.
-2. **Ventana temporal en Chile.** Cuatrienios (más potencia) o años (más
+1. **Redes.** La propuesta es Chile como caso principal, Senado como réplica y
+   ONU como contraste. La Corte Suprema queda opcional.
+2. **Capas principales de Chile.** Qué etiquetas por cita se pueden usar y
+   quiénes hacen la validación humana.
+3. **Análisis principal.** Confirmar eje espectral y acierto balanceado, con
+   PCD y Align como sensibilidad.
+4. **Ventana temporal en Chile.** Cuatrienios (más potencia) o años (más
    resolución alrededor de 2019).
-3. **Cuántos temas.** Entre cuatro y diez capas tras la validación. Más capas
+5. **Cuántos temas.** Entre cuatro y diez capas tras la validación. Más capas
    dan una matriz más rica pero menos pares por celda.
-4. **Archivar o no** los dominios no políticos de este paper. La propuesta
-   es archivarlos y retomarlos en la generalización.
-5. **Título.** Si se enfatiza RQ1, el título podría nombrar los temas.
+6. **Publicación de agregados.** Acordar con quien provee los datos de Chile v5
+   qué conteos y resultados pueden estar en un repositorio público.
+7. **Título.** Mantener el tentativo o nombrar los temas.
    *Which Issues Carry a Political Cleavage? Tracking Structure and
    Evolution in Signed Multilayer Networks.*
