@@ -1,0 +1,8 @@
+scope,source,documents,layers,assigned_documents,assigned_relations,layers_passing,passing_documents,passing_relations,median_top_actor
+sample,open,6000,32,0.3355,0.2640,8,0.1522,0.1344,0.3300
+sample,open_policy,6000,13,0.1478,0.1132,3,0.0795,0.0636,0.3793
+sample,taxonomy,6000,24,0.4073,0.3128,11,0.3225,0.2496,0.2361
+sample,dictionary,6000,10,0.1980,0.1508,5,0.0958,0.0730,0.2520
+full,open,312752,32,0.3360,0.2633,12,0.1847,0.1572,0.2886
+full,open_policy,312752,13,0.1474,0.1082,5,0.0820,0.0621,0.3258
+full,dictionary,312752,10,0.2023,0.1566,8,0.1337,0.1041,0.2142

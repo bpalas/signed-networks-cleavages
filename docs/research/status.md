@@ -25,8 +25,9 @@ debe quedar registrada antes de examinar cuánto predice el eje.
    Se puede ejecutar aunque el descubrimiento de temas siga pendiente.
 3. **Descubrimiento.** Las [dos auditorías del corpus](corpus-audit.md) están
    completas. Dejan sin tema entre el 66 % y el 78 % de los documentos.
-   EOM con mínimo 100 es el punto de partida para la lectura humana según
-   los [criterios del piloto](topic-pilot.md).
+   La fuente principal de capas es ahora la [taxonomía versión 1](policy-layers.md),
+   pendiente de validar con dos lectores en 220 casos nuevos. EOM con mínimo
+   100 queda como control de robustez.
    Registrar por grupo el asunto dominante, ambigüedad, concentración por
    actor y cobertura semestral. Revisar ejemplos de los grupos completos
    antes de darles nombre. Los identificadores del piloto pueden cambiar.
