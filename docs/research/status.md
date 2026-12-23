@@ -31,7 +31,7 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 
 ## Contraste de C2 · piloto completado
 
-[Resultados y simulaciones](axis-continuity.md). El siguiente contraste compara la variación entre ventanas con la de dos ajustes independientes dentro de cada ventana.
+[Resultados y simulaciones](axis-continuity.md). La [calibración sintética B3](b3-stable.md) muestra cambios aparentes incluso con bandos fijos. Verificar los artículos privados antes de atribuir la diferencia a un realineamiento. Comparar después dos ajustes independientes dentro de cada ventana con la variación entre ventanas.
 
 ### Diseño original
 
