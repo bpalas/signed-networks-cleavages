@@ -1,5 +1,10 @@
 # Piloto de temas abiertos · Chile v5
 
+> **Corrección del 22 de diciembre de 2026.** La [auditoría](corpus-audit.md#piloto-recalculado)
+> recalculó estas corridas. La cohesión de las variantes visibles y todas las
+> cifras de EOM enmascarado con mínimo 20 quedan reemplazadas. El texto
+> siguiente conserva el registro original.
+
 ## Criterios fijados antes de leer los resultados de 5.000 documentos
 
 Cruzar nombres visibles y enmascarados, selección EOM y leaf de HDBSCAN y

@@ -12,6 +12,8 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 |---|---|---|
 | C1 · ¿Un mismo eje anticipa dos temas? | En [Chile v5](chile-v5.md) una partición por cuatrienio anticipa previsión y seguridad pública en tres bloques. | Los temas se definieron por titular. Falta auditar la extracción de actores y signos. El resultado todavía no se ha replicado con temas abiertos. |
 | C2 · ¿Se mantienen los bandos? | En el [panel chileno](chile-v5.md#continuidad-temporal) el 83,49 % y el 82,97 % de los actores comunes conserva su bando tras orientar las etiquetas. | Son dos comparaciones descriptivas. Las parejas repetidas podrían explicar parte de la continuidad predictiva. |
+| C1 · DerStandard | En [dos trimestres de 2019](derstandard-pilot.md), una partición estimada en cada uno anticipa dos temas reservados. Mejora la predicción de votos individuales basada en frecuencias, salvo en deportes. | Paneles de unas 2.000 personas muy activas, con 1.277 en común. |
+| C2 · DerStandard | Los [bandos de enero–marzo de 2019](derstandard-persistence.md) predicen temas políticos reservados hasta 2022, también en parejas nuevas. Hay indicio de quiebre desde octubre de 2021, también sin artículos sobre coronavirus. | Solo personas que siguen activas. El quiebre está al final de la serie y no se sabe si dura. |
 | Alcance fuera de Chile | En [Birdwatch](joint.md) ninguno de los diez pares supera Holm en el análisis principal. La conclusión es sensible al muestreo de notas. | La [comparación con cine y votaciones](cross-domain.md) deja abierta la generalidad del fenómeno. |
 
 ## Trabajo que puede avanzar en paralelo
@@ -23,8 +25,11 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 2. **Control temporal con los datos existentes.** Usar el [piloto por
    titulares](chile-v5.md) para ensayar el contraste de C2 descrito abajo.
    Se puede ejecutar aunque el descubrimiento de temas siga pendiente.
-3. **Descubrimiento.** Tras las [dos auditorías del corpus](edge-topics.md#corrida-completa-en-cpu),
-   comparar EOM y leaf con los [criterios del piloto](topic-pilot.md).
+3. **Descubrimiento.** Las [dos auditorías del corpus](corpus-audit.md) están
+   completas. Dejan sin tema entre el 66 % y el 78 % de los documentos.
+   La fuente principal de capas es ahora la [taxonomía versión 1](policy-layers.md),
+   pendiente de validar con dos lectores en 220 casos nuevos. EOM con mínimo
+   100 queda como control de robustez.
    Registrar por grupo el asunto dominante, ambigüedad, concentración por
    actor y cobertura semestral. Revisar ejemplos de los grupos completos
    antes de darles nombre. Los identificadores del piloto pueden cambiar.
