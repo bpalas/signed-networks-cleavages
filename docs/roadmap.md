@@ -2,8 +2,10 @@
 
 > **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
 
+**C2 · [Continuidad del eje y parejas nuevas](research/axis-continuity.md).** En Chile el eje previo supera la referencia de frecuencia en los dos temas y ambas transiciones aun entre parejas ausentes del entrenamiento previo. Pendiente calibrar la pérdida temporal frente al error de estimación.
+
 **[Estado actual y siguiente experimento](research/status.md)** · Chile v5.
-La revisión temática y el control de persistencia en parejas nuevas pueden
+La revisión temática y la calibración del error de estimación pueden
 avanzar en paralelo con el procesamiento del corpus.
 
 ## Preguntas centrales
