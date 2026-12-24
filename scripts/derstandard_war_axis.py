@@ -123,20 +123,20 @@ def correlation(own, general, rng):
     }
 
 
-def precision(held, sides, old, rng):
+def precision(held, sides, old, rng, reps=REPS):
     """Per-sign precision against the frequency of each sign, on the same pairs."""
     n = len(old)
     a, d = (x.astype(float) for x in pair_counts(held, n))
     np.fill_diagonal(a, 0)
     np.fill_diagonal(d, 0)
     usable = np.logical_and.reduce([z != 0 for z in sides.values()])
-    w = rng.exponential(size=(REPS, n))
+    w = rng.exponential(size=(reps, n))
     for scope, keep in (("all", True), ("new", ~old)):
         agree, differ = ((x & keep).astype(float) for x in (a > d, a < d))
         for name, z in sides.items():
             z = z * usable
             m = measures(agree, differ, z)
-            boot = measures(agree, differ, np.tile(z, (REPS, 1)), w)
+            boot = measures(agree, differ, np.tile(z, (reps, 1)), w)
             active = np.outer(z, z) != 0
             row = {"camps": name, "scope": scope}
             row["pairs"] = int(((agree + differ) * active).sum() / 2)
