@@ -99,3 +99,15 @@ def test_null_path_separates_signal_from_propensities(tmp_path):
     p_value = [(d.w1 >= d.w1[d.observed].item() - 1e-12).mean() for d, _ in results]
     assert p_value[0] == 1 / 200
     assert p_value[1] > 0.01
+
+
+def test_load_rejects_a_cache_of_other_months(tmp_path, monkeypatch):
+    monkeypatch.setattr(dt, "month", lambda name: pd.DataFrame({"month": [name]}))
+    monkeypatch.setattr(dt, "panel", lambda votes: votes)
+    first = dt.load(["01_19"], tmp_path)
+    pd.testing.assert_frame_equal(dt.load(["01_19"], tmp_path), first)
+    with pytest.raises(SystemExit, match="Use another --name"):
+        dt.load(["04_19"], tmp_path)
+    (tmp_path / "months.json").unlink()
+    with pytest.raises(SystemExit, match="unrecorded months"):
+        dt.load(["01_19"], tmp_path)

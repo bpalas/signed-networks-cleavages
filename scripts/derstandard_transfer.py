@@ -333,10 +333,18 @@ def without_most_active(votes, share):
 
 
 def load(quarter, out):
-    cache = out / "votes.parquet"
+    """Panel votes of the given months, cached in `out` together with the month list."""
+    cache, record = out / "votes.parquet", out / "months.json"
     if not cache.exists():
         out.mkdir(parents=True, exist_ok=True)
-        panel(pd.concat(map(month, quarter), ignore_index=True)).to_parquet(cache)
+        data = panel(pd.concat(map(month, quarter), ignore_index=True))
+        record.write_text(json.dumps(list(quarter)))
+        data.to_parquet(cache)
+    elif not record.exists() or json.loads(record.read_text()) != list(quarter):
+        stored = record.read_text() if record.exists() else "unrecorded months"
+        raise SystemExit(
+            f"{cache} holds {stored}, not {list(quarter)}. Use another --name or delete it."
+        )
     return pd.read_parquet(cache)
 
 
