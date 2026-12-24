@@ -1,0 +1,61 @@
+# DerStandard · Abril–diciembre de 2022: confirmación, quiebre y guerra
+
+## Protocolo fijado antes de abrir los datos
+
+Escrito el 24 de diciembre de 2026, con los resultados de
+[persistencia](derstandard-persistence.md) hasta marzo de 2022 ya escritos. De
+abril–diciembre de 2022 solo se conocía la cobertura, contada sin leer el signo de los
+votos, y la proporción total de negativos por tema. Contrasta C2.
+
+### 1 · Confirmación (principal)
+
+Es la [fijada el 23 de diciembre](derstandard-history.md), sin cambios. La partición de
+enero–marzo de 2019 se aplica a `inland` e `international` en 2022 T2, T3 y T4. Criterio
+por trimestre: p ajustado ≤ 0,05, ventaja ≥ 2 puntos en ambos temas y acierto mayor que
+la regla de frecuencias, con Holm sobre tres contrastes. Como 2022 T1 superó el criterio,
+**la predicción es que lo superen los tres**. Otro resultado es «no confirmado».
+
+### 2 · ¿Dura el cambio de octubre de 2021?
+
+Repetir el análisis de quiebres con 16 trimestres. El cambio **dura** si el coeficiente
+de octubre de 2021 en `inland`+`international` sigue siendo ≥ 2 puntos y su banda
+simultánea excluye el cero.
+
+### 3 · ¿La división de la pandemia anticipa la de la guerra?
+
+Dos particiones de las mismas personas, estimadas en julio–diciembre de 2021, antes de
+la invasión del 24 de febrero de 2022:
+
+- **Pandemia:** artículos con etiqueta de coronavirus (`inland` y `panorama`).
+- **Política:** `inland` sin esa etiqueta, sorteando artículos completos hasta el mismo
+  número de votos. Se promedian 20 sorteos.
+
+Panel: al menos 50 votos en cada conjunto, 8.379 personas. No se usa `international`
+para entrenar. Prueba en abril–diciembre de 2022, con comentarios de tres o más votos
+del panel y ambos signos, en tres conjuntos: **guerra** (`international` con etiqueta
+Ucrania o Rusia, 486 artículos), **resto de `international`** y **`inland` sin
+coronavirus**. Medida: acierto balanceado por comentario, igual peso por hilo.
+
+Δ = acierto de Pandemia − acierto de Política, sobre los mismos comentarios.
+Intervalo del 95 % con 1.000 remuestreos de artículos.
+
+| Resultado | Lectura |
+|---|---|
+| Δ guerra ≥ 2 puntos, intervalo > 0, y Δ guerra − Δ resto ≥ 2 puntos, intervalo > 0 | La división de la pandemia **reaparece** en la guerra |
+| Solo la primera condición | La pandemia ordena mejor en general, no en particular la guerra |
+| Δ guerra ≤ −2 puntos, intervalo < 0 | La guerra sigue la división política anterior |
+| Otro caso | Sin diferencia clara |
+
+Las dos primeras lecturas exigen además que Pandemia supere en guerra a su nulo (200
+permutaciones de bandos dentro de estratos de tasa negativa y actividad, p ≤ 0,05).
+
+Descriptivo, sin valor confirmatorio: coincidencia entre las dos particiones, regla de
+frecuencias, comentarios de autores no votados por el panel en el entrenamiento, y
+partición aprendida en artículos de guerra de enero–marzo de 2022 como referencia.
+
+## Límites conocidos
+
+- Los votos heredan el mes del archivo de su comentario.
+- Etiquetar no es clasificar: hay debate sobre la guerra y la pandemia sin etiqueta.
+- El panel de la parte 3 votó mucho en ambos asuntos en 2021 y no describe al foro.
+- Una coincidencia de bandos no identifica posiciones ni causas.
