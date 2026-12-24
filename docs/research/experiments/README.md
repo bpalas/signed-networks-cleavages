@@ -5,11 +5,34 @@ La réplica completa con temas abiertos y validados de Chile v5 sigue pendiente.
 
 | Experimento | Pregunta | Hallazgo | Datos |
 |---|---|---|---|
-| [01 · Predicción temporal](../c2-pilot.md) | ¿Se anticipa el signo de parejas nuevas? | El eje supera en promedio al control individual en cinco de seis escenarios. Tres intervalos excluyen cero. | [CSV](../c2-public.csv) |
+| [01 · Capacidad predictiva temporal](../c2-pilot.md) | ¿Qué proporción de acuerdos y conflictos pronosticados se observa en parejas inéditas? | La precisión de ambos signos supera a la referencia en cinco de seis escenarios. Los acuerdos quedan por debajo del 50 % en los seis. | [Precisión](../c2-precision.csv) · [Acierto balanceado](../c2-public.csv) |
 | [02 · Parejas comunes](../c2-matched.md) | ¿Mejora el eje más reciente? | Cubre más parejas, sin ventaja robusta en las mismas parejas. | [CSV](../c2-matched.csv) |
 | [03 · Transferencia temática](03.md) | ¿Los temas comparten una división? | El acierto supera la media aleatorizada en los tres bloques. Sigue abierta la posibilidad de varios ejes. | [Figura](03-transfer.png) · [CSV](03-summary.csv) |
 | [04 · Actores elegibles fijos](04.md) | ¿Se sostiene la transferencia con el mismo panel por origen? | Cuatro cruces son comparables. Hay señal en los dos últimos bloques, sin evidencia concluyente de un máximo temporal. | [CSV](04-summary.csv) · [Calidad](04-quality.md) · [Simulaciones](04-noise.md) |
 | [05 · Temas y comunidades con neutrales](05/README.md) | ¿Separar por temas mejora el pronóstico? | La red global supera en promedio a la variante temática seleccionada en ambas pruebas temporales. | [Temas](05/summary.csv) · [Comunidades](05/communities.csv) |
+
+## Cómo documentar un experimento
+
+1. **Issue e hipótesis.** Formular una pregunta verificable y definir qué
+   resultado la debilitaría. En el [experimento 01](../c2-pilot.md), la
+   pregunta es si el eje pasado anticipa el signo de parejas inéditas.
+2. **Protocolo.** Antes de evaluar, fijar la unidad, el periodo, las exclusiones,
+   los modelos de referencia, la métrica principal y el criterio de decisión.
+   Explicar cómo se evita usar información futura. Identificar cualquier
+   métrica añadida después de ver los resultados.
+3. **Implementación y pruebas.** Registrar fuente y versión, código, comandos
+   y semillas. Probar la separación temporal, los empates, las clases sin
+   pronósticos y los actores sin datos suficientes.
+4. **Resultados.** En cada prueba de predicción de signos, dar la precisión
+   de acuerdo y de conflicto por separado, con aciertos y número de pronósticos.
+   Mostrar además cuántos casos reales de cada signo se detectaron, frecuencia
+   por signo, acierto balanceado, cobertura e incertidumbre. Comparar modelos
+   en las mismas parejas y declarar cuándo una métrica no es evaluable.
+   Para otros objetivos, definir explícitamente qué cuenta como acierto.
+5. **PR, revisión científica y cierre.** Enlazar el informe y los agregados
+   reproducibles con la issue. Verificar denominadores, cobertura, controles
+   y límites antes de cerrar. Registrar también resultados negativos o
+   insuficientes y la decisión sobre el siguiente contraste.
 
 ## Experimentos pendientes
 

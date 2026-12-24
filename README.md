@@ -4,6 +4,13 @@
 
 ## Experimentos
 
+**[01 · Capacidad predictiva temporal](docs/research/c2-pilot.md)**
+
+¿Puede una división política aprendida en el pasado anticipar acuerdos y
+conflictos entre actores sin historial conjunto en la red observada?
+El informe muestra cuántos pronósticos se cumplen para cada signo y a
+qué proporción de las parejas nuevas alcanza el modelo.
+
 [Resultados de los experimentos 01–05](docs/research/experiments/README.md) · [Experimentos pendientes e issues](docs/research/experiments/README.md#experimentos-pendientes)
 
 ## Research guide
