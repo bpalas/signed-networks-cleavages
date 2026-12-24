@@ -84,11 +84,10 @@ en acuerdos y de 51,3 a 60,8 % en conflictos. Fuera de la guerra no ayudan: en p
 aciertan 31,5 % de los conflictos en inéditas, frente a 32,3 % de los bandos generales y 23,5 %
 del azar.
 
-## Siguiente contraste
+## Réplica
 
-Los asuntos con división fuerte podrían ser los de mayor confrontación del momento. Para
-comprobarlo hay que medir la ventaja propia en muchos asuntos de 2013–2021 y fijar antes qué
-la anticiparía. Sería también la prueba de si este resultado se repite.
+El patrón se repite en 2013–2021 y se puede anticipar: ver
+[divisiones por asunto](derstandard-subjects.md).
 
 Tablas: [ventaja propia](derstandard-war-axis.csv) y [precisión](derstandard-war-precision.csv).
 
