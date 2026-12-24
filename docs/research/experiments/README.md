@@ -13,6 +13,7 @@ La réplica completa con temas abiertos y validados de Chile v5 sigue pendiente.
 | [04 · Actores elegibles fijos](04.md) | ¿Se sostiene la transferencia con el mismo panel por origen? | Cuatro cruces son comparables. Hay señal en los dos últimos bloques, sin evidencia concluyente de un máximo temporal. | [CSV](04-summary.csv) · [Calidad](04-quality.md) · [Simulaciones](04-noise.md) |
 | [05 · Temas y comunidades con neutrales](05/README.md) | ¿Separar por temas mejora el pronóstico? | La red global supera en promedio a la variante temática seleccionada en ambas pruebas temporales. | [Temas](05/summary.csv) · [Comunidades](05/communities.csv) |
 | [06 · Temas como capas](06-layers/README.md) | ¿La división de unos temas predice los demás? | Ensayo rápido en cinco datasets. Los temas son intercambiables en Chile, con temas sin validar, y separados en la ONU. En DerStandard se alinean desde 2016. XGBoost y las redes no superan con claridad a la regresión logística. | [CSV](06-layers/) |
+| [07 · Validación de Chile v5](07-chile-validation/README.md) | ¿Son confiables los temas y signos? | Según lectores modelo, los temas del titular aciertan el 62 % y los signos se invierten en 4 de 240 casos. El error de temas no explica la integración observada. Falta la lectura con personas. | [Calidad](07-chile-validation/quality.csv) · [Simulación](07-chile-validation/integration-simulated.csv) |
 
 ## Cómo documentar un experimento
 

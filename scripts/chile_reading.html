@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lectura de Chile v5</title>
+<style>
+:root { --ink:#1d2329; --soft:#5d6770; --line:#d5dadf; --paper:#fff; --back:#f3f5f6; --on:#0b5cad; --mark:#fff3c4 }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#e8ebee; --soft:#a3adb6; --line:#3b444d; --paper:#1d2329; --back:#13171b; --on:#6db1f5; --mark:#4a4013 }
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--back); color:var(--ink); font:17px/1.55 system-ui,sans-serif }
+main { max-width:760px; margin:auto; padding:20px 16px 90px }
+header { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-bottom:14px }
+select, input, button { font:inherit; color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:6px 10px }
+button { cursor:pointer } button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid var(--on); outline-offset:1px }
+button[aria-pressed=true] { background:var(--on); border-color:var(--on); color:var(--paper); font-weight:600 }
+article { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:16px 18px }
+article p { margin:0 0 10px } article p:last-child { margin:0 }
+mark { background:var(--mark); color:inherit; padding:1px 2px }
+.soft { color:var(--soft); font-size:15px }
+fieldset { border:0; padding:0; margin:16px 0 0; min-width:0 } legend { font-weight:600; padding:0; margin-bottom:6px }
+.options { display:flex; flex-wrap:wrap; gap:6px }
+.options button { font-size:15px; padding:5px 10px }
+#note { width:100% } progress { flex:1; min-width:120px; accent-color:var(--on) }
+footer { position:fixed; inset:auto 0 0; background:var(--paper); border-top:1px solid var(--line) }
+footer div { max-width:760px; margin:auto; padding:10px 16px; display:flex; gap:10px; align-items:center }
+footer span { flex:1; text-align:center }
+</style>
+<main>
+  <header>
+    <label>Lector <select id="reader"><option>A</option><option>B</option></select></label>
+    <label>Muestra <select id="set"></select></label>
+    <progress id="bar" max="1" value="0" aria-label="Avance"></progress>
+    <button id="save">Descargar CSV</button>
+  </header>
+  <details class="soft"><summary>Cómo responder</summary>
+    <p>¿Qué asunto motiva la relación de la cita? El cargo de una persona no basta: un ministro de Salud que habla de una candidatura es <b>politica</b>.</p>
+    <p><b>politica</b>: campañas, partidos, cargos, acusaciones o peleas. <b>otro</b>: un asunto fuera de la lista, anótalo. <b>mixto</b>: varios inseparables. <b>insuficiente</b>: falta contexto.</p>
+    <p>Relación. <b>neutra</b>: compiten, aparecen juntos o se reúnen, sin acuerdo ni conflicto. <b>sin_relacion</b>: el texto no une a A con B.</p>
+    <p>Trabaja sin consultar al otro lector. El avance queda en este navegador. Flechas ← → para moverte.</p>
+  </details>
+  <article id="case" aria-live="polite"></article>
+  <div id="form"></div>
+</main>
+<footer><div><button id="back">← Anterior</button><span id="count"></span><button id="next">Siguiente →</button></div></footer>
+<script>
+const DATA = __DATA__;
+const $ = (id) => document.getElementById(id);
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e };
+const LEVELS = ["alta", "media", "baja"];
+let at = 0, answers = {};
+for (const [k, s] of Object.entries(DATA.sets)) $("set").add(new Option(s.title, k));
+const set = () => DATA.sets[$("set").value];
+const store = () => `chile-v5-${DATA.version}-${$("set").value}-${$("reader").value}`;
+const fields = () => [["tema", "Asunto", DATA.topics], ["segundo_tema", "Otro asunto posible (opcional)", DATA.topics],
+  ...(set().relation ? [["relacion", "Relación entre A y B", DATA.relations], ["actores", "¿A y B son quienes participan?", ["si", "no", "duda"]]] : []),
+  ["confianza", "Confianza", LEVELS]];
+const needed = () => fields().map((f) => f[0]).filter((f) => f !== "segundo_tema");
+const done = (c) => needed().every((f) => answers[c.caso]?.[f]);
+function open_() {
+  try { answers = JSON.parse(localStorage.getItem(store())) || {} } catch { answers = {} }
+  const first = set().cases.findIndex((c) => !done(c));
+  at = first < 0 ? 0 : first;
+  show();
+}
+function put(field, value) {
+  const c = set().cases[at], a = (answers[c.caso] ??= {});
+  a[field] = a[field] === value && field !== "nota" ? "" : value;
+  localStorage.setItem(store(), JSON.stringify(answers));
+}
+function show() {
+  const c = set().cases[at], a = answers[c.caso] || {}, box = $("case"), form = $("form");
+  box.replaceChildren();
+  if (c.a) box.append(make("p", `${c.year} · A: ${c.a} · B: ${c.b}`, "soft"), make("p", `Titular: ${c.title}`, "soft"));
+  const p = make("p"), [before, after] = c.entorno.includes(" … ") ? c.entorno.split(/ … (.*)/s) : ["", ""];
+  p.append(before + " ", make("mark", c.extracto), " " + after);
+  box.append(p);
+  if (!after && !before) box.append(make("p", "Sin contexto disponible.", "soft"));
+  form.replaceChildren();
+  for (const [field, title, values] of fields()) {
+    const f = make("fieldset"), o = make("div", "", "options");
+    f.append(make("legend", title), o);
+    for (const v of values) {
+      const b = make("button", v);
+      b.setAttribute("aria-pressed", a[field] === v);
+      b.onclick = () => { put(field, v); const k = [...form.querySelectorAll("button")].indexOf(b); show(); form.querySelectorAll("button")[k].focus() };
+      o.append(b);
+    }
+    form.append(f);
+  }
+  const f = make("fieldset"), n = make("input");
+  n.id = "note"; n.value = a.nota || ""; n.oninput = () => put("nota", n.value);
+  const l = make("label", "Nota (opcional)"); l.htmlFor = "note";
+  f.append(l, n); form.append(f);
+  const ready = set().cases.filter(done).length;
+  $("bar").value = ready / set().cases.length;
+  $("count").textContent = `Caso ${at + 1} de ${set().cases.length} · ${ready} completos`;
+  $("back").disabled = at === 0; $("next").disabled = at === set().cases.length - 1;
+}
+const move = (d) => { at = Math.min(Math.max(at + d, 0), set().cases.length - 1); show(); scrollTo(0, 0) };
+$("back").onclick = () => move(-1); $("next").onclick = () => move(1);
+$("set").onchange = $("reader").onchange = open_;
+addEventListener("keydown", (e) => { if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return; if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1) });
+$("save").onclick = () => {
+  const names = ["caso", "extracto", "entorno", ...fields().map((f) => f[0]), "nota"];
+  const cell = (v) => `"${String(v ?? "").replaceAll('"', '""').replace(/^(?=\s*[=+\-@])/, "'")}"`;
+  const rows = set().cases.map((c) => names.map((n) => cell(c[n] ?? answers[c.caso]?.[n])).join(","));
+  const link = make("a");
+  link.href = URL.createObjectURL(new Blob(["\ufeff" + [names.map(cell).join(","), ...rows].join("\r\n") + "\r\n"], { type: "text/csv" }));
+  link.download = `${set().file}_${$("reader").value}.csv`; link.click();
+};
+open_();
+</script>
+</html>

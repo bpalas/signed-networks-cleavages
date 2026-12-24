@@ -31,8 +31,8 @@ La última columna compara los temas reales con seis repartos al azar de los art
 | ONU | 0,86 | 0,70 | 5,7 a 5,8 |
 | MovieLens | 0,60 | 0,57 | 0,7 a 0,8 |
 
-En Chile los temas son intercambiables. Es lo esperable en un clivaje integrado y también si los
-temas están mal asignados. En la ONU cada asunto conserva su división, en parte quizá porque hay
+En Chile los temas son intercambiables. Las capas del titular aciertan solo el 62 %, pero
+[ese error no alcanza para explicarlo](../07-chile-validation/README.md). En la ONU cada asunto conserva su división, en parte quizá porque hay
 resoluciones que se repiten cada año.
 
 ## 2 · ¿Cuándo se alinean?

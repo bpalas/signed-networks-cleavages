@@ -1,0 +1,32 @@
+measure,hits,cases,share,low,high
+headline pensiones,24,30,0.8000,0.6269,0.9050
+headline seguridad,19,30,0.6333,0.4551,0.7813
+headline educacion,21,30,0.7000,0.5212,0.8334
+headline salud,17,30,0.5667,0.3920,0.7262
+headline constitucion,4,30,0.1333,0.0531,0.2968
+headline economia,17,30,0.5667,0.3920,0.7262
+headline trabajo,24,30,0.8000,0.6269,0.9050
+headline migracion,22,30,0.7333,0.5555,0.8582
+"headline, all",148,240,0.6167,0.5538,0.6759
+"headline, any answer of any reader",185,240,0.7708,0.7136,0.8195
+"headline, word near the quote",98,133,0.7368,0.6561,0.8043
+"headline, word only in the headline",50,107,0.4673,0.3755,0.5613
+taxonomy pensiones,25,30,0.8333,0.6644,0.9266
+taxonomy seguridad,16,30,0.5333,0.3614,0.6977
+taxonomy salud,23,30,0.7667,0.5907,0.8821
+taxonomy educacion,19,30,0.6333,0.4551,0.7813
+"taxonomy, random cases, assigned layer is right",18,27,0.6667,0.4782,0.8136
+"taxonomy, random cases, issue found",18,40,0.4500,0.3071,0.6017
+sign positiva confirmed,91,120,0.7583,0.6745,0.8261
+sign positiva reversed,1,120,0.0083,0.0015,0.0457
+sign positiva without sign,28,120,0.2333,0.1667,0.3166
+sign negativa confirmed,98,120,0.8167,0.7380,0.8757
+sign negativa reversed,3,120,0.0250,0.0085,0.0709
+sign negativa without sign,19,120,0.1583,0.1038,0.2341
+neutral without sign,25,30,0.8333,0.6644,0.9266
+"right actors, reader one",214,240,0.8917,0.8460,0.9250
+"headline, reader one",150,240,0.6250,0.5622,0.6838
+"sign confirmed, reader one",190,240,0.7917,0.7359,0.8383
+"right actors, reader two",221,240,0.9208,0.8797,0.9487
+"headline, reader two",153,240,0.6375,0.5750,0.6957
+"sign confirmed, reader two",199,240,0.8292,0.7765,0.8715
