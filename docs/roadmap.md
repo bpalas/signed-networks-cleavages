@@ -129,6 +129,12 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 - [ ] Completar las dos lecturas y conciliar los asuntos propuestos.
 - [ ] [Auditar el corpus completo](research/edge-topics.md#corrida-completa-en-cpu)
   y revisar los grupos antes de fijar las capas.
+- [x] [Comparar métodos temáticos y comunidades con neutrales en varios dominios](research/experiments/05/README.md).
+- [x] [Simular pérdidas de vínculos, inversiones de signo y exclusión de etiquetas ambiguas en la tesis](research/experiments/04-noise.md).
+- [x] [Fijar los actores elegibles por tema de origen](research/experiments/04.md).
+- [x] [Medir transferencia y dimensión efectiva en 13 temas](research/experiments/03.md).
+- [x] [Comparar los dos ejes históricos en las mismas parejas](research/c2-matched.md).
+- [x] [Piloto temporal con la red pública de la tesis](research/c2-pilot.md).
 - [ ] [Contrastar C2 en parejas nuevas y recurrentes](research/status.md)
   con los temas por titular y luego con las capas revisadas.
 
