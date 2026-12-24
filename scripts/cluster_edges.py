@@ -5,6 +5,7 @@ import os
 import re
 import unicodedata
 from importlib.metadata import version
+from itertools import product
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -13,11 +14,12 @@ import pandas as pd
 from signed_roles.builders.edge_topics import (
     MODEL,
     REVISION,
+    cluster,
     corpus,
     device_name,
-    discover,
     embed,
     export,
+    reduce,
     training_indices,
 )
 
@@ -104,7 +106,7 @@ def main():
         "--before", help="Fit using periods strictly before this lexicographic boundary"
     )
     parser.add_argument("--minimum", type=int, nargs="+", default=[30])
-    parser.add_argument("--selection", choices=["eom", "leaf"], default="eom")
+    parser.add_argument("--selection", choices=["eom", "leaf"], nargs="+", default=["eom"])
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     if args.limit < 0 or args.batch < 1 or min(args.minimum) < 2 or args.fit_size < 50:
@@ -129,15 +131,19 @@ def main():
     root = Path("results/edge_topics")
     print(f"{len(docs)} documents, {len(train)} articles to fit.", flush=True)
     matrix, key = embed(docs.text.tolist(), root / "cache", device, args.batch)
-    for minimum in args.minimum:
-        print(f"Fitting BERTopic, min_cluster_size={minimum}", flush=True)
-        result, terms = discover(docs, matrix, train, minimum, args.seed, args.selection)
+    # UMAP does not depend on the HDBSCAN settings. One projection serves every run.
+    reduced = reduce(matrix, train, args.seed)
+    for selection, minimum in product(args.selection, args.minimum):
+        print(f"Fitting BERTopic, {selection}, min_cluster_size={minimum}", flush=True)
+        result, words = cluster(docs, reduced, train, minimum, selection)
+        terms = {i: " · ".join(w) for i, w in words.items()}
         folder = Path(
-            mkdtemp(dir=root, prefix=f"{key[:12]}-{args.selection}-seed{args.seed}-min{minimum}-")
+            mkdtemp(dir=root, prefix=f"{key[:12]}-{selection}-seed{args.seed}-min{minimum}-")
         )
         metadata = {
             **vars(args),
             "minimum": minimum,
+            "selection": selection,
             "model": MODEL,
             "revision": REVISION,
             "device": device,

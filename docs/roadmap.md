@@ -127,8 +127,8 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
   5.000 fragmentos con nombres visibles y enmascarados.
 - [x] Preparar formularios ciegos para 100 extractos del piloto abierto.
 - [ ] Completar las dos lecturas y conciliar los asuntos propuestos.
-- [ ] [Auditar el corpus completo](research/edge-topics.md#corrida-completa-en-cpu)
-  y revisar los grupos antes de fijar las capas.
+- [x] [Auditar el corpus completo](research/corpus-audit.md).
+- [ ] Revisar los grupos completos antes de fijar las capas.
 - [ ] [Contrastar C2 en parejas nuevas y recurrentes](research/status.md)
   con los temas por titular y luego con las capas revisadas.
 
@@ -178,12 +178,19 @@ si la transferencia entre temas depende de la granularidad.
   un panel distinto de MovieLens. Ningún par supera el criterio principal.
   Dos cambios de bando explican la sensibilidad en el panel común de
   pandemia y elecciones.
-- [ ] Repetir la prueba conjunta con una unidad de discusión predefinida
-  en una muestra nueva. Medir cobertura e influencia individual.
-- [ ] Verificar en los datos originales si se pueden enlazar votante, autor
-  del comentario, fecha y etiqueta mediante identificadores estables.
-  Si se puede, construir ventanas trimestrales y excluir hilos completos
-  al validar. Comparar etiquetas amplias y finas con igual volumen de votos.
+- [x] [Repetir la prueba conjunta en DerStandard](research/derstandard-pilot.md),
+  enero–marzo de 2019, con el hilo como unidad. Una partición predice dos temas
+  reservados: +25,7 y +15,3 puntos en política nacional e internacional.
+- [x] Verificar los enlaces en los datos originales. Votante, autor, comentario
+  y tema enlazan. Los votos no tienen fecha propia, solo la de su comentario.
+- [x] [Replicar en abril–junio de 2019](research/derstandard-pilot.md#réplica-en-abriljunio-de-2019)
+  sin cambios. Ventajas de 24,6 y 13,3 puntos en los mismos temas.
+- [x] [Evaluar la partición congelada](research/derstandard-persistence.md) de
+  enero–marzo de 2019 hasta 2022. Predice en 12 trimestres, salvo `sport` y `web` en uno.
+- [x] [Separar desgaste gradual de quiebre](research/derstandard-persistence.md#ampliación-a-todos-los-trimestres-de-2020-y-2021)
+  con todos los trimestres. Indicio de quiebre desde octubre de 2021. El desvío
+  del invierno anterior se concentra en artículos sobre coronavirus.
+- [ ] Comparar etiquetas amplias y finas con igual volumen de votos.
 - [ ] Usar BW1, BW2 y DerStandard agregado para contrastar particiones con
   [Fraxanet et al. (2024)](https://osf.io/ey5ct/). Reutilizar el
   [lector de spectral-cleavage](https://github.com/bpalas/spectral-cleavage/blob/main/src/scleavage/datasets/fraxanet.py).
