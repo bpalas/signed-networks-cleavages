@@ -28,7 +28,7 @@ impl ActiveGraph {
         self.nodes.len() >= MIN_CL1_NODES
     }
 
-    fn build(period: i64, edges: &[Edge]) -> Self {
+    pub(crate) fn build(period: i64, edges: &[Edge]) -> Self {
         // Index only observed nodes, even for sparse subsets of a large roster.
         let mut local = HashMap::new();
         for e in edges {

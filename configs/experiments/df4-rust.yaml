@@ -1,0 +1,20 @@
+name: df4-rust
+output: results/df4-rust
+df4_backend: rust
+env:
+  DF4_REPS_PCD: 99
+  DF4_REPS_PERM: 99
+  DF4_MIN_GROUP: 5
+  DF4_SEQ_H: 10
+  DF4_THREADS: 2
+steps:
+  - python: scripts/df4_controls.py
+    args: ["{output}/inputs"]
+  - df4: true
+    out: controls.csv
+    inputs:
+      - "{output}/inputs/noise.edges.arrow"
+      - "{output}/inputs/realignment.edges.arrow"
+      - "{output}/inputs/stable.edges.arrow"
+  - python: scripts/df4.py
+    args: ["{output}", "{output}/controls.csv"]

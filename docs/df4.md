@@ -1,5 +1,7 @@
 # DF4: la definición de clivaje de la tesis, fuera de la política
 
+[Ejecutar las cuatro cláusulas con Python y Rust y comparar con Julia](rust/r5.md).
+
 La tesis (`tesis-msc-datascience`, Cap. 3, Definición DF4) llama clivaje a una
 bipartición de una red con signo que es:
 

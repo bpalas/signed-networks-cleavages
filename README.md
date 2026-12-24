@@ -19,10 +19,11 @@ separately, with a proposed independent test for each finding.
 | Open topic discovery, CPU and GPU | [Installation and runs](docs/research/edge-topics.md) · [Chile and custom Parquet input](scripts/cluster_edges.py) |
 | Data and overlap between topics | [Arrow schema](shared/schema.md) · [Coverage script](scripts/topic_overlap.py) |
 | Controlled experiments | [Paired simulations](scripts/simulate_multiplex.py) · [Expected outcomes](docs/roadmap.md#primer-control-reproducible) |
+| DF4 with Python and Rust | [Run and validate the four clauses](docs/rust/r5.md) · [Synthetic controls](configs/experiments/df4-rust.yaml) |
 | Temporal estimation | [Time and topic controls](docs/research/supra-controls.md) · [Supra-Laplacian prototype](docs/supra.md) · [Experiment](configs/experiments/supra.yaml) |
 
 Keep hypotheses and decision criteria in `docs/research/`, reusable estimators
-in `julia/SignedRoles/src/`, and data builders in `python/signed_roles/builders/`.
+in `rust/src/` and `julia/SignedRoles/src/`, and data builders in `python/signed_roles/builders/`.
 Use `scripts/` for entry points and `configs/experiments/` for repeatable runs.
 Link each result from the roadmap to its configuration or reproduction command.
 
@@ -69,7 +70,7 @@ timings) to the experiment's `output` folder. `--dry-run` prints the commands.
 
 | Piece | Where | Doc |
 |---|---|---|
-| **Cleavage, thesis DF4: antagonistic, aligned, persistent, anchored** | `julia/SignedRoles/src/df4.jl`, `julia/df4.jl`, `scripts/df4.py` | `docs/df4.md` |
+| **Cleavage, thesis DF4: antagonistic, aligned, persistent, anchored** | `rust/src/df4/`, `julia/SignedRoles/src/df4.jl`, `julia/df4.jl`, `scripts/df4.py` | `docs/df4.md` |
 | SCM-FT signed null and its power (free edges) | `julia/SignedRoles/src/null.jl`, `scan.jl` | `docs/null-power.md` |
 | Axis count against the null | `julia/axis_count.jl` | `docs/power-and-axes.md` |
 | Cl1 screening: axis, camps, symmetry, extent | `julia/SignedRoles/src/cleavage.jl`, `scripts/cleavage_search.py` | `docs/cleavage-search.md` |
@@ -87,7 +88,8 @@ node-level role outputs go through the `OPS` registry and the manifest runner
 
 | Path | Content |
 |---|---|
-| `python/signed_roles/` | Network format, sources, builders, correlation null, Julia runner |
+| `python/signed_roles/` | Network format, sources, builders, correlation null, Rust and Julia runners |
+| `rust/` | DF4 engine, signed graph kernels and CLI |
 | `julia/SignedRoles/` | Julia package: loading, null, spectral and cleavage statistics, ops registry |
 | `julia/*.jl` | Command-line entry points: `<out.csv> <network.edges.arrow>...` |
 | `scripts/` | Fetch, build, analyze, `run_experiment.py` |
