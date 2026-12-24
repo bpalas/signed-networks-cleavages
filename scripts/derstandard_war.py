@@ -81,8 +81,8 @@ def recode(votes, voters):
     )
 
 
-def camps(votes, n):
-    """un_transfer.axis on the comment-centred co-vote matrix, with an iterative solver."""
+def scores(votes, n):
+    """Continuous un_transfer.axis on the comment-centred co-vote matrix, with an iterative solver."""
     comment = pd.factorize(votes.comment)[0]
     sign = votes.sign.to_numpy(float)
     mean = np.bincount(comment, sign) / np.bincount(comment)
@@ -97,7 +97,11 @@ def camps(votes, n):
     a *= scale
     start = np.random.default_rng(71).standard_normal(n) * active
     vectors = eigsh(LinearOperator((n, n), a.__matmul__, dtype=float), k=1, which="LA", v0=start)[1]
-    return side(vectors[:, 0] * scale)
+    return vectors[:, 0] * scale
+
+
+def camps(votes, n):
+    return side(scores(votes, n))
 
 
 def matched(votes, size, rng):
@@ -211,8 +215,8 @@ def experiment(train, test, early=None):
         own = camps(first[first.set == "war"], n)
         held = evaluable(test[test.set == "war"], own * covid * (politics != 0).all(axis=0))
         w = weights(held.groupby("comment")[["thread"]].first())
-        scores = by_comment(held, np.vstack([own, covid, politics])) @ w
-        summary.update(early_war=scores[0], early_covid=scores[1], early_politics=scores[2:].mean())
+        value = by_comment(held, np.vstack([own, covid, politics])) @ w
+        summary.update(early_war=value[0], early_covid=value[1], early_politics=value[2:].mean())
     return pd.DataFrame(rows).T.rename_axis("set").reset_index(), pd.DataFrame([summary])
 
 
