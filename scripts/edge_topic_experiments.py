@@ -86,6 +86,10 @@ def check_stage(stage, settings):
             ),
             None,
         )
+        if stored is None and (path.parent / "documents.parquet").exists():
+            raise SystemExit(
+                f"Stage {stage} has caches with unrecorded settings. Choose another --stage."
+            )
     # Older stage files lack the device.
     if stored is not None and {**settings, **stored} != settings:
         raise SystemExit(
