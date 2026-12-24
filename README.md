@@ -2,6 +2,10 @@
 
 > **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
 
+## Experimentos
+
+[Registro de experimentos en Chile y otros dominios](docs/research/experiments/README.md) · Preguntas, resultados, límites y datos reproducibles.
+
 ## Research guide
 
 Start with the [current priorities and next test](docs/research/status.md).

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/619e19f7ee7a80213cae23153f86b53206959f92/data/2021/2021-03-23/issues.csv",
+    "sha256": "1fb5375c63db4a1b5c52070ca39f23507ef5404461ea8fabcedcb51935f6efa9",
+    "bytes": 171754,
+    "license": "UN Votes, Voeten via TidyTuesday"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/619e19f7ee7a80213cae23153f86b53206959f92/data/2021/2021-03-23/roll_calls.csv",
+    "sha256": "f01ce91df40ca947344ab690884b6fc06b0f9eb43282ff9b38f09b60df4b5363",
+    "bytes": 1526701,
+    "license": "UN Votes, Voeten via TidyTuesday"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/619e19f7ee7a80213cae23153f86b53206959f92/data/2021/2021-03-23/unvotes.csv",
+    "sha256": "616ff62cd9d5f0218439f8de2117e9b886478c1b1a4dab896445e92375fd4817",
+    "bytes": 18894418,
+    "license": "UN Votes, Voeten via TidyTuesday"
+  },
+  {
+    "url": "https://github.com/HowTheyVote/data/releases/download/2026-12-19/member_votes.csv.gz",
+    "sha256": "67863a977aa2e5c8644b98fdc4853e9407a25ce40b8078c431f5a246cb9a1c67",
+    "bytes": 107559584,
+    "license": "HowTheyVote.eu · https://howtheyvote.eu/about"
+  },
+  {
+    "url": "https://github.com/HowTheyVote/data/releases/download/2026-12-19/oeil_subject_votes.csv.gz",
+    "sha256": "381930c7d1cb9b85d28d308cd30d7c39613a6c4c5a1f297b769d587ce56916ca",
+    "bytes": 130360,
+    "license": "HowTheyVote.eu · https://howtheyvote.eu/about"
+  },
+  {
+    "url": "https://github.com/HowTheyVote/data/releases/download/2026-12-19/votes.csv.gz",
+    "sha256": "82cdb92a5eeef1fd6b3484631106d66a28d0cfac570e03d113e39dbb2deae0b5",
+    "bytes": 841911,
+    "license": "HowTheyVote.eu · https://howtheyvote.eu/about"
+  }
+]
