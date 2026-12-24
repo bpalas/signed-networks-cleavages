@@ -28,6 +28,8 @@ ORIGIN = "2019q1"
 LATER = ["2019q2", "2019q3", "2019q4", "2020q1", "2021q1", "2022q1"]
 # Added after the first six were evaluated. Later quarters of 2022 stay reserved.
 EXTRA = ["2020q2", "2020q3", "2020q4", "2021q2", "2021q3", "2021q4"]
+# Confirmation, opened under docs/research/derstandard-2022.md.
+RESERVED = ["2022q2", "2022q3", "2022q4"]
 OUT = ROOT / "results" / "derstandard-persistence"
 
 
@@ -139,7 +141,7 @@ def evaluate(args):
     quarter, start, stayers = args
     first, votes = load(ORIGIN), load(quarter)
     voters = np.intersect1d(first.voter.unique(), votes.voter.unique())
-    n, lag = len(voters), (LATER + EXTRA).index(quarter)
+    n, lag = len(voters), (LATER + EXTRA + RESERVED).index(quarter)
 
     def recode(x):
         x = x[x.voter.isin(voters)]
@@ -218,10 +220,12 @@ def decide(frame):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extra", action="store_true", help="evaluate the added quarters")
+    parser.add_argument("--reserved", action="store_true", help="confirmation in late 2022")
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args()
-    quarters = EXTRA if args.extra else LATER
-    known = [ORIGIN, *LATER, *(EXTRA if args.extra else [])]
+    quarters = RESERVED if args.reserved else EXTRA if args.extra else LATER
+    known = [ORIGIN, *LATER, *(EXTRA if args.extra or args.reserved else [])]
+    known += RESERVED if args.reserved else []
     with ProcessPoolExecutor(2) as pool:
         list(pool.map(prepare, known))
     stayers = set.intersection(*(set(load(q).voter.unique()) for q in known))
@@ -229,8 +233,15 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(args.workers) as pool:
         start = list(pool.map(origin, PAIRS))
         tasks = [(q, start, sorted(stayers)) for q in quarters]
-        frame = decide(pd.concat(pool.map(evaluate, tasks), ignore_index=True))
-    name = "derstandard-persistence" + ("-extra" if args.extra else "")
+        frame = pd.concat(pool.map(evaluate, tasks), ignore_index=True)
+    if args.reserved:
+        # Three confirmatory contrasts. The other pair of topics is descriptive.
+        main = frame.topic.isin(PAIRS[0])
+        frame = pd.concat([decide(frame[main].reset_index(drop=True)), frame[~main]])
+    else:
+        frame = decide(frame)
+    name = "derstandard-persistence"
+    name += "-reserved" if args.reserved else "-extra" if args.extra else ""
     path = ROOT / "docs" / "research" / f"{name}.csv"
     frame.to_csv(path, index=False, float_format="%.6f")
     print(frame.to_string())
