@@ -105,7 +105,7 @@ Añadido **después** de abrir los datos. Descriptivo. Una pareja es acuerdo o c
 según la mayoría de sus comentarios comunes del trimestre en ese tema. Sin empates. La
 partición de 2019 T1 predice acuerdo dentro del bando y conflicto entre bandos. «Azar» es
 la frecuencia del signo. Barajar los bandos dentro de estratos da lo mismo (diferencia
-menor de 0,6 puntos). Intervalos con 1.000 remuestreos de personas.
+menor de 0,7 puntos). Intervalos con 1.000 remuestreos de personas.
 
 Todas las parejas:
 
