@@ -56,7 +56,7 @@ def window(data, k):
     import duckdb
 
     con = duckdb.connect()
-    con.execute("SET memory_limit='2GB'; SET threads=2; SET preserve_insertion_order=false")
+    con.execute("SET memory_limit='3GB'; SET threads=2; SET preserve_insertion_order=false")
     con.execute(f"""
         CREATE TABLE subjects AS SELECT DISTINCT ON (Article_Id) Article_Id, Topic_1 AS section,
           coalesce(Topic_1 || ':' || coalesce(nullif(Topic_3, ''), nullif(Topic_2, '')), '') AS subject,
@@ -69,6 +69,9 @@ def window(data, k):
         HAVING count(*) FILTER (section = 'inland') >= 50
            AND count(*) FILTER (section = 'international') >= 50
         ORDER BY count(*) DESC, voter LIMIT {PANEL}""")
+    # Release the votes of everyone else before reading the test semester.
+    con.execute("CREATE TABLE kept AS SELECT * FROM train SEMI JOIN panel USING (voter)")
+    con.execute("DROP TABLE train; ALTER TABLE kept RENAME TO train")
     only = "AND Voter_Id IN (SELECT voter FROM panel)"
     con.execute(f"CREATE TABLE test AS {semester(data, k + 1, only)}")
     parts = [
