@@ -31,7 +31,7 @@ mismas parejas. La comparación inversa sirve solo como diagnóstico retrospecti
 
 La hipótesis de realineamiento predice estructura en ambos extremos, descenso
 de A y ventaja local en ambas direcciones. Para distinguir cambio de error de
-estimación falta calibrar G bajo un eje estable con cobertura y ruido variables.
+estimación la [calibración B3](b3-stable.md) estudia G con bandos fijos, cobertura y ruido variables. Falta ajustar el control a la estructura de artículos y actores de Chile.
 Los p0 y p1 del [panel](axis-empirical.csv) comparan cada acierto local con 199
 permutaciones simples de etiquetas. Son diagnósticos descriptivos sin ajuste
 por multiplicidad. Ninguno prueba un cambio temporal.

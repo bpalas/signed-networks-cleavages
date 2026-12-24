@@ -62,9 +62,24 @@ def balanced(pred, y):
     return (pred[y == 1].mean() + 1 - pred[y == -1].mean()) / 2
 
 
+def checked_panel(raw):
+    """Enforce the headline pilot split before any sign aggregation."""
+    if raw.article_id.isna().any() or raw[["year", "layer", "i", "j"]].isna().any().any():
+        raise ValueError("Incomplete Chile identifiers")
+    units = raw[["article_id", "year", "layer"]].drop_duplicates()
+    if units.article_id.duplicated().any():
+        raise ValueError("Article shared across windows or layers")
+    if set(units.year) != {2014, 2018, 2022}:
+        raise ValueError("Expected three adjacent Chile windows")
+    raw = raw.copy()
+    raw[["i", "j"]] = np.sort(raw[["i", "j"]].to_numpy(), axis=1)
+    return raw
+
+
 def forward(raw):
+    raw = checked_panel(raw)
     data = chile.aggregate(raw)
-    for a, b in pairwise(sorted(data.year.unique())):
+    for a, b in pairwise([2014, 2018, 2022]):
         train = data[(data.year == a) & (data.layer == "train")]
         panel = chile.fit(train)
         z = panel.z
@@ -117,7 +132,7 @@ def forward(raw):
 
 
 def empirical():
-    data = chile.aggregate(chile.load())
+    data = chile.aggregate(checked_panel(chile.load()))
     windows = {}
     for year, frame in data.groupby("year"):
         windows[year] = (
