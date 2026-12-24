@@ -155,6 +155,19 @@ def senate():
     return panels, groups
 
 
+def response_panels(dataset):
+    if dataset == "senate":
+        panels, _ = senate()
+    elif dataset == "un":
+        data = un_transfer.blocks(un_transfer.united_nations(1995, 2019, whole=True))
+        ids = sorted(set().union(*(x.index for x in data.values())))
+        panels = {k: x.reindex(ids).to_numpy(float) for k, x in data.items()}
+    else:
+        tables = genre_transfer.tables(genre_transfer.ratings(), genre_transfer.GENRES, 15)
+        panels = {(0, k): x for k, x in tables.items()}
+    return panels
+
+
 def inputs(dataset):
     if dataset in ("alpha", "otc"):
         f = f"soc-sign-bitcoin{dataset}.csv.gz"
@@ -178,15 +191,7 @@ def inputs(dataset):
                 ),
             )
     else:
-        if dataset == "senate":
-            panels, _ = senate()
-        elif dataset == "un":
-            data = un_transfer.blocks(un_transfer.united_nations(1995, 2019, whole=True))
-            ids = sorted(set().union(*(x.index for x in data.values())))
-            panels = {k: x.reindex(ids).to_numpy(float) for k, x in data.items()}
-        else:
-            tables = genre_transfer.tables(genre_transfer.ratings(), genre_transfer.GENRES, 15)
-            panels = {(0, k): x for k, x in tables.items()}
+        panels = response_panels(dataset)
         for center in [True, False]:
             yield dataset + ("-centered" if center else "-raw"), projected(panels, center)
 
