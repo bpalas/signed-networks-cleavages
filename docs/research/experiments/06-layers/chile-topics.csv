@@ -1,0 +1,3 @@
+model,real,random,gain,gain_min,gain_max
+logistic,0.7243,0.7251,-0.0008,-0.0032,0.0020
+xgboost,0.7218,0.7175,0.0044,0.0014,0.0061
