@@ -31,7 +31,7 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 
 ## Contraste de C2 · piloto completado
 
-[Resultados y simulaciones](axis-continuity.md). El siguiente contraste compara la variación entre ventanas con la de dos ajustes independientes dentro de cada ventana.
+[Resultados y simulaciones](axis-continuity.md). La [calibración](c2-calibration.md) compara la variación entre ventanas con dos ajustes dentro de cada ventana y con simulaciones de eje estable. El error de estimación no basta para explicar el descenso de acuerdo ni la pérdida al intercambiar ejes. En 2014 → 2018 la mejora del acierto futuro sí es compatible con un eje estable. Queda por descartar que cambie el peso de un segundo eje o la selección de parejas.
 
 ### Diseño original
 
