@@ -1,5 +1,24 @@
 # Estado de la investigación
 
+## Resultados exploratorios
+
+El [registro de experimentos 01–05](experiments/README.md) reúne protocolos,
+código, muestras y límites. En la red pública de la tesis, el eje supera las
+tasas individuales en [cinco de seis pruebas temporales](c2-pilot.md).
+Al [comparar exactamente las mismas parejas](c2-matched.md), actualizar el
+eje amplía la cobertura total pero no garantiza mayor acierto.
+
+La [transferencia temática](experiments/03.md) supera la media aleatorizada
+en los tres periodos. Al [fijar el panel elegible](experiments/04.md)
+quedan cuatro cruces y solo dos bloques superan el criterio exploratorio.
+Al [igualar el volumen de entrenamiento](experiments/04-noise.md), la ventaja
+de 2018–21 frente a 2014–17 baja de 7,9 a 3,3 puntos. No se ha establecido
+un cambio estructural.
+
+En la [ONU y el Parlamento Europeo](experiments/05/README.md), dividir los
+textos por temas no mejoró el pronóstico de votos futuros frente al eje
+global en las configuraciones seleccionadas en validación.
+
 **Prioridad actual · Chile v5.** Determinar si los temas extraídos del texto
 permiten evaluar un eje común entre capas (C1) y seguirlo en el tiempo (C2).
 El próximo entregable es una tabla de temas candidatos con su interpretación,
