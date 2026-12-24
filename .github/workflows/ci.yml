@@ -4,31 +4,59 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per pull request or branch: a new push cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   python:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # test_pipeline.py calls Julia; without it the end-to-end test is skipped.
+      - id: julia
+        name: Julia version from the Manifest
+        run: echo "version=$(sed -n 's/^julia_version = "\(.*\)"/\1/p' julia/SignedRoles/Manifest.toml)" >> "$GITHUB_OUTPUT"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ steps.julia.outputs.version }}
+      - uses: julia-actions/cache@v2
+      - run: julia --project=julia/SignedRoles -e 'using Pkg; Pkg.instantiate()'
       - run: pip install -e ".[dev,climate]"
       - run: ruff check python scripts tests
-      - run: python -m pytest -q
+      - run: python -m pytest -q -rs
 
   julia:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - id: julia
+        name: Julia version from the Manifest
+        run: echo "version=$(sed -n 's/^julia_version = "\(.*\)"/\1/p' julia/SignedRoles/Manifest.toml)" >> "$GITHUB_OUTPUT"
       - uses: julia-actions/setup-julia@v2
         with:
-          version: "1"
+          version: ${{ steps.julia.outputs.version }}
       - uses: julia-actions/cache@v2
       - run: julia --project=julia/SignedRoles -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+      # R0: regenerate the Rust reference with one and two threads and compare byte for byte.
+      - run: bash tests/rust_reference/verify.sh
 
   rust:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: rust
@@ -37,6 +65,39 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
+
+  # R5: run the DF4 controls with Rust and with the Julia rollback, and require
+  # identical verdicts and no decision changes (docs/rust/r5.md).
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - id: julia
+        name: Julia version from the Manifest
+        run: echo "version=$(sed -n 's/^julia_version = "\(.*\)"/\1/p' julia/SignedRoles/Manifest.toml)" >> "$GITHUB_OUTPUT"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ steps.julia.outputs.version }}
+      - uses: julia-actions/cache@v2
+      - run: julia --project=julia/SignedRoles -e 'using Pkg; Pkg.instantiate()'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - run: cargo build --release --locked --manifest-path rust/Cargo.toml
+      - run: pip install -e .
+      - run: python scripts/run_experiment.py configs/experiments/df4-rust.yaml --output results/r5-rust
+      - run: python scripts/run_experiment.py configs/experiments/df4-rust.yaml --df4-backend julia --output results/r5-julia
+      - run: python scripts/df4_crosscheck.py results/r5-rust results/r5-julia
