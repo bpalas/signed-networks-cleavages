@@ -45,7 +45,8 @@ def semester(data, k, only=""):
                 SELECT Comment_Id FROM read_parquet({files("comments")})
                 SEMI JOIN subjects USING (Article_Id))
               GROUP BY 1, 2) v
-        JOIN (SELECT DISTINCT ON (Comment_Id) * FROM read_parquet({files("comments")})) c
+        JOIN (SELECT DISTINCT ON (Comment_Id) Comment_Id, Origin_Parent_Id, Article_Id, Author_Id
+              FROM read_parquet({files("comments")}) SEMI JOIN subjects USING (Article_Id)) c
           USING (Comment_Id)
         JOIN subjects USING (Article_Id)"""
 
@@ -55,7 +56,7 @@ def window(data, k):
     import duckdb
 
     con = duckdb.connect()
-    con.execute("SET memory_limit='1.5GB'; SET threads=3; SET preserve_insertion_order=false")
+    con.execute("SET memory_limit='2GB'; SET threads=2; SET preserve_insertion_order=false")
     con.execute(f"""
         CREATE TABLE subjects AS SELECT DISTINCT ON (Article_Id) Article_Id, Topic_1 AS section,
           coalesce(Topic_1 || ':' || coalesce(nullif(Topic_3, ''), nullif(Topic_2, '')), '') AS subject,

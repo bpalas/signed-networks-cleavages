@@ -6,6 +6,7 @@ windows tested in 2022. Only aggregates are written to docs/.
 """
 
 import argparse
+import json
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
@@ -38,6 +39,17 @@ def rehearse(train, subject, n, rng):
     sides = {"own": camps(past, n, rng)}
     with np.errstate(invalid="ignore", divide="ignore"):
         return next(r for r in precision(late, sides, old, rng, 1) if r["scope"] == "new")
+
+
+def cached(job):
+    """Aggregates of one window, kept in results/ so an interrupted run can resume."""
+    path = ROOT / "results" / "derstandard-selection" / f"{label(job[1])}.json"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        part = path.with_suffix(".part")
+        part.write_text(json.dumps(evaluate(job), default=float))
+        part.rename(path)
+    return json.loads(path.read_text())
 
 
 def evaluate(job):
@@ -131,7 +143,7 @@ def main(data, workers):
     # The two windows with a full evaluation go first because they take longer.
     jobs = [WINDOWS + 1, WINDOWS, *range(WINDOWS)]
     with ProcessPoolExecutor(workers, max_tasks_per_child=1) as pool:
-        running = {pool.submit(evaluate, (data, k)): k for k in jobs}
+        running = {pool.submit(cached, (data, k)): k for k in jobs}
         for job in as_completed(running):
             a, b = job.result()
             inner += a
