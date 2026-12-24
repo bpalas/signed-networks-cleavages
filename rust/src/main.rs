@@ -190,18 +190,28 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
         File::open(entry?.path())?.sync_all()?;
     }
     sync_dir(tmp.path())?;
-    #[cfg(target_os = "linux")]
-    rustix::fs::renameat_with(
-        rustix::fs::CWD,
-        tmp.path(),
-        rustix::fs::CWD,
-        out,
-        rustix::fs::RenameFlags::NOREPLACE,
-    )?;
-    #[cfg(not(target_os = "linux"))]
-    fs::rename(tmp.path(), out)?;
+    publish(tmp.path(), out)?;
     sync_dir(parent)?;
     Ok(())
+}
+
+/// Rename the finished directory into place without replacing an existing one.
+#[cfg(target_os = "linux")]
+fn publish(tmp: &Path, out: &Path) -> io::Result<()> {
+    use rustix::fs::{CWD, RenameFlags, renameat_with};
+    use rustix::io::Errno;
+    match renameat_with(CWD, tmp, CWD, out, RenameFlags::NOREPLACE) {
+        // Some filesystems lack the flag. A plain rename after a check is the fallback.
+        Err(Errno::INVAL | Errno::NOSYS | Errno::OPNOTSUPP) if !out.try_exists()? => {
+            fs::rename(tmp, out)
+        }
+        result => Ok(result?),
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+fn publish(tmp: &Path, out: &Path) -> io::Result<()> {
+    fs::rename(tmp, out)
 }
 
 /// Flush a directory entry list to disk. Directories cannot be opened this way on Windows.
