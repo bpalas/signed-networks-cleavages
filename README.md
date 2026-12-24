@@ -4,7 +4,7 @@
 
 ## Experimentos
 
-[Registro de experimentos en Chile y otros dominios](docs/research/experiments/README.md) · Preguntas, resultados, límites y datos reproducibles.
+[Resultados de los experimentos 01–05](docs/research/experiments/README.md) · [Experimentos pendientes e issues](docs/research/experiments/README.md#experimentos-pendientes)
 
 ## Research guide
 

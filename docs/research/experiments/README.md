@@ -11,24 +11,37 @@ La réplica completa con temas abiertos y validados de Chile v5 sigue pendiente.
 | [04 · Actores elegibles fijos](04.md) | ¿Se sostiene la transferencia con el mismo panel por origen? | Cuatro cruces son comparables. Hay señal en los dos últimos bloques, sin evidencia concluyente de un máximo temporal. | [CSV](04-summary.csv) · [Calidad](04-quality.md) · [Simulaciones](04-noise.md) |
 | [05 · Temas y comunidades con neutrales](05/README.md) | ¿Separar por temas mejora el pronóstico? | La red global supera en promedio a la variante temática seleccionada en ambas pruebas temporales. | [Temas](05/summary.csv) · [Comunidades](05/communities.csv) |
 
-## Qué falta para sostener las conclusiones
+## Experimentos pendientes
 
-1. **Comparar con las coaliciones** ([B10](https://github.com/bpalas/signed-networks-cleavages/issues/39)).
-   Evaluar el eje y un pronóstico por coalición contemporánea en las mismas
-   parejas, incluido el subconjunto sin historial conjunto.
-2. **Validar los temas de Chile v5.** Revisar la [auditoría existente](https://github.com/bpalas/signed-networks-cleavages/pull/40),
-   decidir la [fuente temática](https://github.com/bpalas/signed-networks-cleavages/issues/38)
-   y completar las [dos lecturas independientes](https://github.com/bpalas/signed-networks-cleavages/issues/23).
-   Congelar las capas antes de [probar transferencia](https://github.com/bpalas/signed-networks-cleavages/issues/31)
-   y [persistencia](https://github.com/bpalas/signed-networks-cleavages/issues/32).
-3. **Separar realineamiento de error de estimación.** Contrastar el
-   [piloto temporal](https://github.com/bpalas/signed-networks-cleavages/pull/12)
-   y las calibraciones [por semanas](https://github.com/bpalas/signed-networks-cleavages/pull/41)
-   y [con bandos fijos](https://github.com/bpalas/signed-networks-cleavages/pull/43).
-   Medir falsos positivos antes de buscar fechas de cambio en el panel observado.
-4. **Replicar fuera de la muestra.** Comparar temas descubiertos, particiones
-   aleatorias de igual tamaño y un modelo que combine redes globales y temáticas.
-   Reservar nuevos periodos para la [validación externa](https://github.com/bpalas/signed-networks-cleavages/issues/33).
+La tabla agrupa las doce líneas de trabajo de la revisión. Cada enlace lleva
+a la issue que mantiene el estado, las dependencias y los criterios de cierre.
+El orden indica la prioridad de esta agenda. Algunas líneas comparten tareas.
+
+| Prioridad | Pregunta o entrega | Seguimiento en GitHub |
+|---|---|---|
+| Alta | ¿El eje mejora el pronóstico por coalición sobre las mismas parejas? | [#39 Coaliciones](https://github.com/bpalas/signed-networks-cleavages/issues/39) · [#29 Referencias y nulos](https://github.com/bpalas/signed-networks-cleavages/issues/29) |
+| Alta | ¿Qué errores de actores, relaciones y signos afectan a Chile v5? | [#46 Validación independiente](https://github.com/bpalas/signed-networks-cleavages/issues/46) · [#19 Auditoría](https://github.com/bpalas/signed-networks-cleavages/issues/19) · [#23 Lectura ciega](https://github.com/bpalas/signed-networks-cleavages/issues/23) |
+| Alta | ¿Qué método produce temas interpretables, estables y comparables? | [#38 Fuente temática](https://github.com/bpalas/signed-networks-cleavages/issues/38) · [#21 Embeddings](https://github.com/bpalas/signed-networks-cleavages/issues/21) · [#22 Agrupamiento](https://github.com/bpalas/signed-networks-cleavages/issues/22) · [#20 Métricas](https://github.com/bpalas/signed-networks-cleavages/issues/20) |
+| Alta | ¿Un eje entrenado sin dos temas anticipa ambos debates? | [#31 Transferencia C1](https://github.com/bpalas/signed-networks-cleavages/issues/31) · [#25 Fijar capas](https://github.com/bpalas/signed-networks-cleavages/issues/25) |
+| Alta | ¿El eje anterior anticipa relaciones nuevas en temas validados? | [#32 Persistencia C2](https://github.com/bpalas/signed-networks-cleavages/issues/32) · [#28 Calibración](https://github.com/bpalas/signed-networks-cleavages/issues/28) |
+| Alta | ¿Cuándo emerge o se fragmenta la división en Chile? | [#47 Detección temporal](https://github.com/bpalas/signed-networks-cleavages/issues/47) · [#30 Simulación](https://github.com/bpalas/signed-networks-cleavages/issues/30) |
+| Media | ¿Con qué niveles de ruido y cobertura se pueden distinguir los escenarios? | [#30 Potencia y falsos positivos](https://github.com/bpalas/signed-networks-cleavages/issues/30) · [#27 Reglas de evidencia](https://github.com/bpalas/signed-networks-cleavages/issues/27) |
+| Media | ¿Combinar el eje global con los ejes temáticos mejora la predicción? | [#48 Modelos híbridos](https://github.com/bpalas/signed-networks-cleavages/issues/48) |
+| Media | ¿Qué método detecta neutrales y cuánto sacrifica en cobertura? | [#49 Comunidades con neutrales](https://github.com/bpalas/signed-networks-cleavages/issues/49) |
+| Media | ¿El resultado se reproduce en un dominio y periodos independientes? | [#33 Generalización externa](https://github.com/bpalas/signed-networks-cleavages/issues/33) |
+| Posterior | Comparar Julia, Rust, C++ y Python con Numba a igualdad de resultados. | [signed-kernels-bench#1 Rendimiento de Cl1](https://github.com/bpalas/signed-kernels-bench/issues/1) |
+| Posterior | Vincular las afirmaciones del manuscrito con pruebas reproducibles. | [#34 Manuscrito y reproducibilidad](https://github.com/bpalas/signed-networks-cleavages/issues/34) |
+
+### Por dónde empezar
+
+- **[Frente A · Temas](https://github.com/bpalas/signed-networks-cleavages/issues/16).** Revisar la [auditoría](https://github.com/bpalas/signed-networks-cleavages/pull/40),
+  decidir la fuente de las capas antes de ampliar el barrido de modelos y
+  preparar el muestreo para la revisión independiente. Comprobar la
+  [cobertura y los actores comunes](https://github.com/bpalas/signed-networks-cleavages/issues/24) antes de fijar las capas.
+- **[Frente B · Clivajes](https://github.com/bpalas/signed-networks-cleavages/issues/17).** Construir en paralelo la tabla
+  histórica de coaliciones sin mirar los bandos estimados. Contrastar el
+  [piloto temporal](https://github.com/bpalas/signed-networks-cleavages/pull/12) y las calibraciones [por semanas](https://github.com/bpalas/signed-networks-cleavages/pull/41)
+  y [con bandos fijos](https://github.com/bpalas/signed-networks-cleavages/pull/43) antes de interpretar fechas de cambio.
 
 Las PR enlazadas son trabajos relacionados. Sus resultados no se incluyen en
 los CSV de este registro. Registrar antes de cada prueba la muestra, la
