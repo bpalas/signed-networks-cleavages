@@ -119,7 +119,8 @@ Cualquier otro resultado se informa como no confirmado.
 
 ## Ejecución
 
-Pendiente. La pregunta 1 y la confirmación pueden reutilizar
+La confirmación se abrió el 24 de diciembre de 2026 y [se cumplió](derstandard-2022.md).
+Las preguntas 1 y 2 siguen pendientes. La pregunta 1 puede reutilizar
 `scripts/derstandard_persistence.py` cambiando los trimestres evaluados. Falta programar
 los autores nuevos y el recorte de cobertura. Cualquier cambio posterior a este texto
 se anotará con su fecha y su motivo.
