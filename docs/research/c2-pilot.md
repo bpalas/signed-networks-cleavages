@@ -21,6 +21,8 @@ El experimento no estima la probabilidad de que dos actores interactúen.
 [Protocolo original](c2-protocol.md) · [Acierto balanceado](c2-public.csv) ·
 [Precisión, recuentos e intervalos por signo](c2-precision.csv)
 
+[Extensión 01b · Equilibrio entre precisión y sensibilidad en Chile y Birdwatch](experiments/01-precision.md)
+
 ## Precisión de los pronósticos
 
 **De cada 100 conflictos pronosticados, ¿cuántos se observaron? ¿Y de cada

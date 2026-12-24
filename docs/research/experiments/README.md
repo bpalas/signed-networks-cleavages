@@ -6,6 +6,7 @@ La réplica completa con temas abiertos y validados de Chile v5 sigue pendiente.
 | Experimento | Pregunta | Hallazgo | Datos |
 |---|---|---|---|
 | [01 · Capacidad predictiva temporal](../c2-pilot.md) | ¿Qué proporción de acuerdos y conflictos pronosticados se observa en parejas inéditas? | La precisión de ambos signos supera a la referencia en cinco de seis escenarios. Los acuerdos quedan por debajo del 50 % en los seis. | [Precisión](../c2-precision.csv) · [Acierto balanceado](../c2-public.csv) |
+| [01b · Precisión por signo](01-precision.md) | ¿Podemos equilibrar la precisión de acuerdos y conflictos? | En Birdwatch llega al 77,2 % y 77,6 % con cobertura del 3,6 %. En Chile la mejora en seguridad es incierta. | [CSV](01-precision.csv) |
 | [02 · Parejas comunes](../c2-matched.md) | ¿Mejora el eje más reciente? | Cubre más parejas, sin ventaja robusta en las mismas parejas. | [CSV](../c2-matched.csv) |
 | [03 · Transferencia temática](03.md) | ¿Los temas comparten una división? | El acierto supera la media aleatorizada en los tres bloques. Sigue abierta la posibilidad de varios ejes. | [Figura](03-transfer.png) · [CSV](03-summary.csv) |
 | [04 · Actores elegibles fijos](04.md) | ¿Se sostiene la transferencia con el mismo panel por origen? | Cuatro cruces son comparables. Hay señal en los dos últimos bloques, sin evidencia concluyente de un máximo temporal. | [CSV](04-summary.csv) · [Calidad](04-quality.md) · [Simulaciones](04-noise.md) |
