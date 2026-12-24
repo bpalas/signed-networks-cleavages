@@ -1,0 +1,3 @@
+relation,split,train,target,universe,panel,observed,recurrent,new_tied,new_signed,eligible,emitted,common_pairs,sampled,agree_share_common
+voter_author,validation,2019T1,2019T2,46514,32567,7664971,3606207,51268,4007496,3380947,3380947,3353017,200000,0.782022
+voter_author,test,2019T2,2019T3,46551,34588,7139877,3381223,50324,3708330,3099525,3099525,3081083,200000,0.780117
