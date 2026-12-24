@@ -27,7 +27,7 @@ def label(k):
     return f"{2013 + k // 2}S{k % 2 + 1}"
 
 
-def semester(data, k):
+def semester(data, k, only=""):
     """SQL for the political votes of one semester, by month of the source file."""
     year, first = 2013 + k // 2, 1 + 6 * (k % 2)
 
@@ -40,7 +40,11 @@ def semester(data, k):
         SELECT v.Voter_Id AS voter, v.Comment_Id AS comment, c.Origin_Parent_Id AS thread,
                Article_Id AS article, c.Author_Id AS author, v.sign, section, subject, published
         FROM (SELECT Comment_Id, Voter_Id, any_value(Pos - Neg)::DOUBLE AS sign
-              FROM read_parquet({files("votes")}) WHERE Voter_Id IS NOT NULL GROUP BY 1, 2) v
+              FROM read_parquet({files("votes")})
+              WHERE Voter_Id IS NOT NULL {only} AND Comment_Id IN (
+                SELECT Comment_Id FROM read_parquet({files("comments")})
+                SEMI JOIN subjects USING (Article_Id))
+              GROUP BY 1, 2) v
         JOIN (SELECT DISTINCT ON (Comment_Id) * FROM read_parquet({files("comments")})) c
           USING (Comment_Id)
         JOIN subjects USING (Article_Id)"""
@@ -51,7 +55,7 @@ def window(data, k):
     import duckdb
 
     con = duckdb.connect()
-    con.execute("SET memory_limit='1GB'; SET threads=2; SET preserve_insertion_order=false")
+    con.execute("SET memory_limit='1.5GB'; SET threads=3; SET preserve_insertion_order=false")
     con.execute(f"""
         CREATE TABLE subjects AS SELECT DISTINCT ON (Article_Id) Article_Id, Topic_1 AS section,
           coalesce(Topic_1 || ':' || coalesce(nullif(Topic_3, ''), nullif(Topic_2, '')), '') AS subject,
@@ -64,9 +68,8 @@ def window(data, k):
         HAVING count(*) FILTER (section = 'inland') >= 50
            AND count(*) FILTER (section = 'international') >= 50
         ORDER BY count(*) DESC, voter LIMIT {PANEL}""")
-    con.execute(
-        f"CREATE TABLE test AS SELECT * FROM ({semester(data, k + 1)}) SEMI JOIN panel USING (voter)"
-    )
+    only = "AND Voter_Id IN (SELECT voter FROM panel)"
+    con.execute(f"CREATE TABLE test AS {semester(data, k + 1, only)}")
     parts = [
         con.execute(
             f"SELECT {', '.join(FIELDS)} FROM {t} SEMI JOIN panel USING (voter) ORDER BY comment, voter"
