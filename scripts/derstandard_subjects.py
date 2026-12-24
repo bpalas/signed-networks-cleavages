@@ -20,7 +20,7 @@ from scripts.un_transfer import side
 
 WINDOWS = 17
 PANEL, VOTES, DRAWS, REPEATS = 2000, 50_000, 10, 5
-FIELDS = ["voter", "comment", "thread", "article", "author", "sign", "subject"]
+FIELDS = ["voter", "comment", "thread", "article", "author", "sign", "subject", "published"]
 
 
 def label(k):
@@ -38,7 +38,7 @@ def semester(data, k):
 
     return f"""
         SELECT v.Voter_Id AS voter, v.Comment_Id AS comment, c.Origin_Parent_Id AS thread,
-               Article_Id AS article, c.Author_Id AS author, v.sign, section, subject
+               Article_Id AS article, c.Author_Id AS author, v.sign, section, subject, published
         FROM (SELECT Comment_Id, Voter_Id, any_value(Pos - Neg)::DOUBLE AS sign
               FROM read_parquet({files("votes")}) WHERE Voter_Id IS NOT NULL GROUP BY 1, 2) v
         JOIN (SELECT DISTINCT ON (Comment_Id) * FROM read_parquet({files("comments")})) c
@@ -54,7 +54,8 @@ def window(data, k):
     con.execute("SET memory_limit='1GB'; SET threads=2; SET preserve_insertion_order=false")
     con.execute(f"""
         CREATE TABLE subjects AS SELECT DISTINCT ON (Article_Id) Article_Id, Topic_1 AS section,
-          coalesce(Topic_1 || ':' || coalesce(nullif(Topic_3, ''), nullif(Topic_2, '')), '') AS subject
+          coalesce(Topic_1 || ':' || coalesce(nullif(Topic_3, ''), nullif(Topic_2, '')), '') AS subject,
+          "Timestamp" AS published
         FROM read_parquet('{data}/articles/*/*.parquet')
         WHERE Topic_1 IN ('inland', 'international') ORDER BY Article_Id, Topic_2, Topic_3""")
     con.execute(f"CREATE TABLE train AS {semester(data, k)}")

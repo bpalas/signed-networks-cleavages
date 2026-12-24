@@ -47,7 +47,7 @@ def test_windows_read_the_right_semesters(tmp_path):
     pytest.importorskip("duckdb")
     article = pd.DataFrame(
         {
-            "Article_Id": [1, 2, 3],
+            "Article_Id": [1, 2, 3], "Timestamp": [10, 20, 30],
             "Topic_1": ["inland", "international", "sport"],
             "Topic_2": ["schule", "asien", "x"],
             "Topic_3": [None, "china", None],
