@@ -1,0 +1,5 @@
+name: r4-cl1-validation
+output: results/r4
+steps:
+  - python: scripts/compare_cl1.py
+    args: ["{output}", "--threads", "2", "--reps", "199", "--seeds", "5"]

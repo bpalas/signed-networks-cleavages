@@ -1,6 +1,9 @@
 use anyhow::{Context, Result, ensure};
 use arrow_array::{Int8Array, Int64Array, RecordBatch, StringArray};
-use arrow_ipc::writer::FileWriter;
+use arrow_ipc::{
+    MetadataVersion,
+    writer::{FileWriter, IpcWriteOptions},
+};
 use arrow_schema::{DataType, Field, Schema};
 use clap::{Parser, Subcommand};
 use serde_json::json;
@@ -115,7 +118,13 @@ fn run(inputs: &[PathBuf], out: &Path, s: Settings) -> Result<()> {
         Field::new("node", DataType::Int64, false),
         Field::new("side", DataType::Int8, false),
     ]));
-    let mut sides = FileWriter::try_new(File::create(tmp.path().join("sides.arrow"))?, &schema)?;
+    // Arrow.jl expects the first IPC message immediately after the 8-byte file header.
+    let options = IpcWriteOptions::try_new(8, false, MetadataVersion::V5)?;
+    let mut sides = FileWriter::try_new_with_options(
+        File::create(tmp.path().join("sides.arrow"))?,
+        &schema,
+        options,
+    )?;
     let mut ids = HashSet::new();
     let mut sources = Vec::new();
     let mut periods = Vec::new();

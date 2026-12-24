@@ -3,8 +3,8 @@
 La [propuesta de arquitectura y adopción](https://github.com/bpalas/signed-networks-cleavages/pull/4)
 describe R0–R5. Esta lista permite implementar un cambio por sesión. La
 [referencia R0](../../tests/rust_reference/README.md) ya está disponible.
-R0–R3 están implementados. Consultar el [piloto R3](r3.md) antes de
-diseñar R4. Julia sigue siendo el motor predeterminado y Python orquesta
+R0–R3 están implementados. Consultar el [piloto R3](r3.md) y la [calibración R4](r4.md) antes de
+reemplazar el motor. Julia sigue siendo el motor predeterminado y Python orquesta
 los experimentos. No se requieren datos privados para estas pruebas.
 
 ## R1 · Lectura

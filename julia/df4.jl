@@ -12,27 +12,7 @@ const MIN_GROUP = parse(Int, get(ENV, "DF4_MIN_GROUP", "5"))
 const SEQ_H = parse(Int, get(ENV, "DF4_SEQ_H", "0"))
 const MIN_NODES = 10
 
-fmt(x) = isnan(x) ? "NaN" : @sprintf("%.5f", x)
-
-function emit(io, id, clause, unit, stat, obs, sims, null, n)
-    s = filter(!isnan, collect(Float64, sims))
-    println(io, join([id, clause, string(unit), stat, fmt(obs),
-                      isempty(s) ? "NaN" : fmt(mean(s)), length(s) < 2 ? "NaN" : fmt(std(s)),
-                      fmt(empirical_p(obs, s)), null, string(length(s)), string(n)], ","))
-end
-
-function anchoring_rows(io, id, t, g, x, groups)
-    gt = SignedRoles.groups_at(groups, t)
-    idx = [i for i in eachindex(g.nodes) if x[i] != 0 && haskey(gt, g.nodes[i])]
-    names = [gt[g.nodes[i]] for i in idx]
-    sizes = Dict(k => count(==(k), names) for k in unique(names))
-    keep = [k for (k, c) in sizes if c >= MIN_GROUP]
-    length(keep) >= 2 || return
-    code = Dict(k => c for (c, k) in enumerate(sort(keep)))
-    sel = [j for j in eachindex(idx) if haskey(code, names[j])]
-    obs, sims = anchoring(x[idx[sel]], [code[names[j]] for j in sel], REPS_PERM; h = SEQ_H)
-    emit(io, id, "cl4", t, "concordance", obs, sims, "label_permutation", length(sel))
-end
+include("df4_rows.jl")
 
 function alignment_rows(io, id, topics)
     nodes = sort!(unique(vcat(topics.u, topics.v)))
@@ -73,7 +53,7 @@ open(ARGS[1], "w") do io
                 emit(io, id, "cl1", t, string(f), getfield(obs, f), [getfield(s, f) for s in sims], "sign_permutation_pcd", n)
             end
             emit(io, id, "cl1", t, "assigned_share", obs.assigned / n, [s.assigned / n for s in sims], "sign_permutation_pcd", n)
-            groups === nothing || anchoring_rows(io, id, t, g, x, groups)
+            groups === nothing || anchoring_rows(io, id, t, g, x, groups, SEQ_H)
             flush(io)
         end
         if length(graphs) >= 2
