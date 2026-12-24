@@ -58,3 +58,5 @@ def test_partition_checks():
         c2.separate(data.assign(i=9))
     bodies = pd.DataFrame({"body": ["x", "x", "y"]}, index=["a", "b", "c"])
     assert c2.crossing(data, bodies) == {"a", "b"}
+    empty = pd.DataFrame({"body": [None, None, "y"]}, index=["a", "b", "c"])
+    assert c2.crossing(data, empty) == set()

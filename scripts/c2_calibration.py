@@ -28,14 +28,16 @@ SHARES = (0, 0.05, 0.1, 0.15, 0.2)
 
 
 def article_bodies(ids):
-    """Digest of each normalized body and publication date."""
+    """Digest of each normalized body, none if empty, and publication date."""
     rows = []
     source = pq.ParquetFile(chile.ROOT / "articles_text_v5.parquet")
     for batch in source.iter_batches(4096, columns=["article_id", "publish_date", "body"]):
         for article, date, body in zip(*[c.to_pylist() for c in batch.columns], strict=True):
             if article in ids:
                 text = " ".join((body or "").lower().split())
-                digest = hashlib.blake2b(text.encode(), digest_size=12).hexdigest()
+                digest = (
+                    hashlib.blake2b(text.encode(), digest_size=12).hexdigest() if text else None
+                )
                 rows.append((article, date, digest))
     return pd.DataFrame(rows, columns=["article_id", "date", "body"]).set_index("article_id")
 
