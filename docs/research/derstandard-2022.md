@@ -95,9 +95,9 @@ partición política pierde ahí su ventaja (Δ guerra − Δ resto = 7,6 puntos
 
 Descriptivo: en comentarios comunes, una partición aprendida en artículos de guerra de
 enero–marzo de 2022 acierta el 71,6 %, frente al 58,1 % de Pandemia y el 57,5 % de
-Política. Es compatible con una división propia de la guerra, en buena parte transversal a
-las dos anteriores. Es una lectura posterior y requiere su propio contraste: aprender
-en el mismo asunto favorece a esa partición, y recoge también votos previos a la invasión.
+Política. Aprender en el mismo asunto favorece a esa partición, y recoge también votos previos
+a la invasión. El [contraste posterior](derstandard-war.md) con otros asuntos muestra que la
+guerra divide con fuerza, pero no es un caso único ni una división transversal.
 
 ## Precisión por signo frente al azar
 
