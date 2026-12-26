@@ -88,7 +88,7 @@ enumeramos todas las configuraciones. En seguridad con origen en 2014 hay solo
 dos y siete configuraciones, respectivamente, con p exactas sin ajuste de 0,50 y
 0,429. En estos casos la prueba exacta ni siquiera puede alcanzar 0,05.
 
-El siguiente contraste es comparar modelos con y sin el eje sobre las mismas parejas
+El [contraste adicional](../predictive-memory.md) compara modelos con y sin el eje sobre las mismas parejas
 y con idéntica información histórica sobre vecinos, actividad y afiliación fechada.
 Los agregados públicos carecen de texto e identificadores de artículo. Quedan por
 evaluar la duplicación de noticias y la posible presencia de los temas reservados
