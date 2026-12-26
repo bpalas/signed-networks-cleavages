@@ -4,6 +4,21 @@
 los doce trimestres siguientes.** La evidencia de cambio a fines de 2021 admite
 tanto una aceleración gradual como un salto. Ambos análisis son exploratorios.
 
+## ¿Cuándo se fortalece la división y entre quiénes?
+
+[Fraxanet y colaboradores (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11655294/)
+ya describieron el alza general y el descenso posterior a 2019 con estos votos.
+El informe paralelo del experimento 09 aporta una pista exploratoria para
+**septiembre de 2015**. Entre personas sin vecinos comunes, el acierto subió
+10 puntos al seguir a las mismas mil personas. Con un eje común para todo
+el panel, el aumento fue de 17 puntos cuando ambos integrantes de la pareja
+ya tenían un bando claro, de 12 cuando solo uno lo tenía y de 7 cuando
+ninguno lo tenía.
+
+Ese informe no se reprodujo aquí. **A fines de 2021** medimos cuánto cambiaron
+los bandos entre trimestres. Es una medida distinta del aumento del acierto
+en 2015. Además, dos personas sin votos en común pueden compartir vecinos.
+
 ## ¿Se sostiene la predicción en parejas nuevas?
 
 Reunimos la [primera tanda](derstandard-persistence.csv) y la [ampliación](derstandard-persistence-extra.csv)
@@ -54,8 +69,10 @@ Las simulaciones ilustran esa ambigüedad sin estimar su causa en el foro.
 
 ## Reproducción
 
-Desde la raíz del repositorio, con el entorno Python del proyecto. Solo se
-leen los dos CSV de persistencia. Abril–diciembre de 2022 queda reservado.
+Desde la raíz del repositorio, con el entorno Python del proyecto. El programa
+solo lee los dos CSV de persistencia hasta marzo de 2022. Según el informe
+paralelo, la [reserva posterior](derstandard-history.md) ya se abrió en otra
+rama. Para confirmar la pista de 2015 hacen falta datos independientes.
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.derstandard_memory
