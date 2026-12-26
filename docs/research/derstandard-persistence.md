@@ -1,5 +1,9 @@
 # DerStandard · ¿Persisten los bandos de 2019?
 
+> **Actualización.** El informe paralelo del experimento 09 indica que ya se
+> abrieron los [períodos reservados](derstandard-history.md). Los resultados que
+> siguen llegan hasta marzo de 2022. Aquí no se reprodujo el análisis paralelo.
+
 ## Protocolo fijado antes de calcular aciertos
 
 Escrito el 23 de diciembre de 2026, después del [piloto y su réplica](derstandard-pilot.md)
@@ -172,7 +176,8 @@ orígenes distintos, para separar un desgaste gradual de un quiebre.
 
 Escrito después de ver los resultados anteriores. Añade abril–diciembre de 2020 y de
 2021, seis trimestres sin examinar. Con ellos la serie es continua, de enero de
-2019 a marzo de 2022 (13 trimestres). Abril–diciembre de 2022 y 2013–2018 siguen reservados.
+2019 a marzo de 2022 (13 trimestres). Al redactar el protocolo, abril–diciembre
+de 2022 y 2013–2018 seguían reservados.
 
 **Partición congelada.** Mismo procedimiento y criterio, con Holm sobre los 12
 contrastes nuevos. No se recalculan los p anteriores.
@@ -277,12 +282,14 @@ finales de 2021 aparece un cambio más amplio.
 - El segundo cambio está al borde de la serie, donde hay menos comparaciones.
 - El remuestreo de personas mantiene fijas las particiones y los artículos. Las bandas
   son por tanto algo optimistas.
-- El control con un desgaste constante y simulado da pocas falsas alarmas. No se
-  probó un desgaste que se acelera, que podría parecerse a un quiebre tardío.
+- El control con un desgaste constante y simulado da pocas falsas alarmas.
+  Una [prueba posterior](derstandard-memory.md) mostró que una aceleración
+  gradual también puede activar el detector a fines de 2021.
 
-**Siguiente contraste.** La [muestra reservada](derstandard-history.md) de abril–diciembre de
-2022 dirá si la partición de 2019 aún predice. Para saber si el cambio de finales de 2021 dura hay que
-añadir esos trimestres a esta comparación, una vez abierta la reserva.
+**Alcance.** El [plan de abril–diciembre de 2022](derstandard-history.md)
+evaluaba si los bandos de 2019 seguían prediciendo coincidencias. Saber cuánto
+duró el cambio de fines de 2021 requiere comparar también los bandos de los
+trimestres posteriores. Esta serie deja abierta esa pregunta.
 
 ## Reproducción
 

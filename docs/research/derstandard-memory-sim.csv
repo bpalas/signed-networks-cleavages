@@ -1,0 +1,4 @@
+scenario,repetitions,mean_h,n_any_date,n_at_peak,n_at_last,n_peak_last,effect_last_mean_pp,effect_last_sd_pp,bootstraps
+constant,80,0.033182,0,0,0,17,0.064844,0.466990,300
+cubic,80,0.033182,80,80,80,65,4.729139,0.596440,300
+pulse,80,0.033182,80,80,80,80,4.683952,0.758073,300

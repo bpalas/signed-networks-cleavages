@@ -1,6 +1,13 @@
 # Estado de la investigación
 
-**Prioridad actual · Chile v5.** Determinar si los temas extraídos del texto
+**Pregunta propuesta para el manuscrito.** [¿Cuándo una división política
+constituye un clivaje?](cleavage.md) El objetivo es distinguir intensidad,
+identidad de los bandos, alcance temático y continuidad. El [contraste de
+aporte incremental](predictive-memory.md) es una prueba adicional. El informe
+paralelo del experimento 09 señala que su hipótesis de alcance no superó las
+reglas originales. Conservar ese resultado al cambiar el foco.
+
+**Prioridad empírica · Chile v5.** Determinar si los temas extraídos del texto
 permiten evaluar un eje común entre capas (C1) y seguirlo en el tiempo (C2).
 El próximo entregable es una tabla de temas candidatos con su interpretación,
 cobertura temporal y actores compartidos. La decisión de conservar un tema
@@ -13,7 +20,7 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 | C1 · ¿Un mismo eje anticipa dos temas? | En [Chile v5](chile-v5.md) una partición por cuatrienio anticipa previsión y seguridad pública en tres bloques. | Los temas se definieron por titular. Falta auditar la extracción de actores y signos. El resultado todavía no se ha replicado con temas abiertos. |
 | C2 · ¿Se mantienen los bandos? | En el [panel chileno](chile-v5.md#continuidad-temporal) el 83,49 % y el 82,97 % de los actores comunes conserva su bando tras orientar las etiquetas. | Son dos comparaciones descriptivas. Las parejas repetidas podrían explicar parte de la continuidad predictiva. |
 | C1 · DerStandard | En [dos trimestres de 2019](derstandard-pilot.md), una partición estimada en cada uno anticipa dos temas reservados. Mejora la predicción de votos individuales basada en frecuencias, salvo en deportes. | Paneles de unas 2.000 personas muy activas, con 1.277 en común. |
-| C2 · DerStandard | Los [bandos de enero–marzo de 2019](derstandard-persistence.md) predicen temas políticos reservados hasta 2022, también en parejas nuevas. Hay indicio de quiebre desde octubre de 2021, también sin artículos sobre coronavirus. | Solo personas que siguen activas. El quiebre está al final de la serie y no se sabe si dura. |
+| C2 · DerStandard | Los [bandos de enero–marzo de 2019](derstandard-persistence.md) predicen temas políticos reservados hasta 2022, también en parejas nuevas. Hay indicio de quiebre desde octubre de 2021, también sin artículos sobre coronavirus. | Solo personas que siguen activas. [Una aceleración también activa el detector](derstandard-memory.md). La reserva de 2022 ya se examinó según el informe paralelo. |
 | Alcance fuera de Chile | En [Birdwatch](joint.md) ninguno de los diez pares supera Holm en el análisis principal. La conclusión es sensible al muestreo de notas. | La [comparación con cine y votaciones](cross-domain.md) deja abierta la generalidad del fenómeno. |
 
 ## Trabajo que puede avanzar en paralelo
@@ -34,7 +41,17 @@ debe quedar registrada antes de examinar cuánto predice el eje.
    actor y cobertura semestral. Revisar ejemplos de los grupos completos
    antes de darles nombre. Los identificadores del piloto pueden cambiar.
 
-## Siguiente contraste de C2 · propuesta exploratoria
+## C2 · Pruebas de alcance
+
+La [auditoría de la red pública](memory-audit/README.md) encuentra que 1.900
+de 2.018 observaciones nuevas ya comparten algún vecino de entrenamiento.
+Con todo el historial, el [análisis estricto](predictive-memory.md) retiene
+67 observaciones en el núcleo y 699 con asignación extendida. Ninguna tiene
+además dos afiliaciones fechadas en el control de la Cámara. La prueba completa
+es indeterminada. En v5 hay un [piloto previo en otra rama](https://github.com/bpalas/signed-networks-cleavages/pull/12)
+con parejas ausentes solo del entrenamiento anterior.
+
+### Propuesta original para v5
 
 ¿El eje anterior anticipa el signo de una relación entre actores conocidos
 que nunca aparecieron juntos en el entrenamiento anterior?
