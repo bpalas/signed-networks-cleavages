@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="616" viewBox="0 0 1080 616">
+<title>Igual polarización por red, tres estructuras distintas</title>
+<desc>Cuatro actores forman dos bandos. Cambiamos los bandos entre temas o entre períodos manteniendo la intensidad.</desc>
+<rect width="1080" height="616" fill="#fafbf9"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132c45">
+<text x="29" y="44" font-size="28" text-anchor="start" font-weight="700" fill="#132c45">La misma polarización puede ocultar tres estructuras</text>
+<text x="30" y="77" font-size="17" text-anchor="start" font-weight="400" fill="#132c45">En cada red hay dos acuerdos y cuatro conflictos. Los actores son siempre los mismos.</text>
+<text x="371" y="123" font-size="18" text-anchor="middle" font-weight="700" fill="#132c45">Primer período</text>
+<text x="659" y="123" font-size="18" text-anchor="middle" font-weight="700" fill="#132c45">Segundo período</text>
+<text x="932" y="123" font-size="18" text-anchor="middle" font-weight="700" fill="#132c45">Acierto balanceado</text>
+<text x="306" y="151" font-size="15" text-anchor="middle" font-weight="400" fill="#132c45">Tema 1</text>
+<text x="436" y="151" font-size="15" text-anchor="middle" font-weight="400" fill="#132c45">Tema 2</text>
+<text x="594" y="151" font-size="15" text-anchor="middle" font-weight="400" fill="#132c45">Tema 1</text>
+<text x="724" y="151" font-size="15" text-anchor="middle" font-weight="400" fill="#132c45">Tema 2</text>
+<text x="863" y="151" font-size="15" text-anchor="middle" font-weight="400" fill="#132c45">Entre temas</text>
+<text x="1000" y="151" font-size="15" text-anchor="middle" font-weight="400" fill="#132c45">Entre fechas</text>
+<path d="M 30 163 H 1050" stroke="#cad7dc"/>
+<text x="28" y="229" font-size="17" text-anchor="start" font-weight="700" fill="#132c45">Clivaje persistente</text>
+<path d="M 271 193 L 341 193" stroke="#006e62" stroke-width="4"/>
+<path d="M 271 193 L 271 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 271 193 L 341 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 341 193 L 271 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 341 193 L 341 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 271 255 L 341 255" stroke="#006e62" stroke-width="4"/>
+<circle cx="271" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="271" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="341" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="341" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="271" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="271" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="341" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="341" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 401 193 L 471 193" stroke="#006e62" stroke-width="4"/>
+<path d="M 401 193 L 401 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 401 193 L 471 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 471 193 L 401 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 471 193 L 471 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 401 255 L 471 255" stroke="#006e62" stroke-width="4"/>
+<circle cx="401" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="401" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="471" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="471" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="401" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="401" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="471" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="471" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 559 193 L 629 193" stroke="#006e62" stroke-width="4"/>
+<path d="M 559 193 L 559 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 559 193 L 629 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 629 193 L 559 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 629 193 L 629 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 559 255 L 629 255" stroke="#006e62" stroke-width="4"/>
+<circle cx="559" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="559" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="629" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="629" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="559" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="559" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="629" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="629" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 689 193 L 759 193" stroke="#006e62" stroke-width="4"/>
+<path d="M 689 193 L 689 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 689 193 L 759 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 759 193 L 689 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 759 193 L 759 255" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 689 255 L 759 255" stroke="#006e62" stroke-width="4"/>
+<circle cx="689" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="689" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="759" cy="193" r="14" fill="white" stroke="#8193a3"/>
+<text x="759" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="689" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="689" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="759" cy="255" r="14" fill="white" stroke="#8193a3"/>
+<text x="759" y="260" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<text x="863" y="231" font-size="23" text-anchor="middle" font-weight="700" fill="#006e62">100 %</text>
+<text x="1000" y="231" font-size="23" text-anchor="middle" font-weight="700" fill="#006e62">100 %</text>
+<path d="M 30 294 H 1050" stroke="#cad7dc"/>
+<text x="28" y="360" font-size="17" text-anchor="start" font-weight="700" fill="#132c45">Conflictos cruzados</text>
+<path d="M 271 324 L 341 324" stroke="#006e62" stroke-width="4"/>
+<path d="M 271 324 L 271 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 271 324 L 341 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 341 324 L 271 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 341 324 L 341 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 271 386 L 341 386" stroke="#006e62" stroke-width="4"/>
+<circle cx="271" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="271" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="341" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="341" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="271" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="271" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="341" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="341" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 401 324 L 471 324" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 401 324 L 401 386" stroke="#006e62" stroke-width="4"/>
+<path d="M 401 324 L 471 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 471 324 L 401 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 471 324 L 471 386" stroke="#006e62" stroke-width="4"/>
+<path d="M 401 386 L 471 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="401" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="401" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="471" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="471" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="401" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="401" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="471" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="471" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 559 324 L 629 324" stroke="#006e62" stroke-width="4"/>
+<path d="M 559 324 L 559 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 559 324 L 629 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 629 324 L 559 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 629 324 L 629 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 559 386 L 629 386" stroke="#006e62" stroke-width="4"/>
+<circle cx="559" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="559" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="629" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="629" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="559" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="559" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="629" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="629" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 689 324 L 759 324" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 689 324 L 689 386" stroke="#006e62" stroke-width="4"/>
+<path d="M 689 324 L 759 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 759 324 L 689 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 759 324 L 759 386" stroke="#006e62" stroke-width="4"/>
+<path d="M 689 386 L 759 386" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="689" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="689" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="759" cy="324" r="14" fill="white" stroke="#8193a3"/>
+<text x="759" y="329" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="689" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="689" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="759" cy="386" r="14" fill="white" stroke="#8193a3"/>
+<text x="759" y="391" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<text x="863" y="362" font-size="23" text-anchor="middle" font-weight="700" fill="#b24b39">25 %</text>
+<text x="1000" y="362" font-size="23" text-anchor="middle" font-weight="700" fill="#006e62">100 %</text>
+<path d="M 30 425 H 1050" stroke="#cad7dc"/>
+<text x="28" y="491" font-size="17" text-anchor="start" font-weight="700" fill="#132c45">Realineamiento</text>
+<path d="M 271 455 L 341 455" stroke="#006e62" stroke-width="4"/>
+<path d="M 271 455 L 271 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 271 455 L 341 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 341 455 L 271 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 341 455 L 341 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 271 517 L 341 517" stroke="#006e62" stroke-width="4"/>
+<circle cx="271" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="271" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="341" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="341" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="271" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="271" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="341" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="341" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 401 455 L 471 455" stroke="#006e62" stroke-width="4"/>
+<path d="M 401 455 L 401 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 401 455 L 471 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 471 455 L 401 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 471 455 L 471 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 401 517 L 471 517" stroke="#006e62" stroke-width="4"/>
+<circle cx="401" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="401" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="471" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="471" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="401" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="401" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="471" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="471" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 559 455 L 629 455" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 559 455 L 559 517" stroke="#006e62" stroke-width="4"/>
+<path d="M 559 455 L 629 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 629 455 L 559 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 629 455 L 629 517" stroke="#006e62" stroke-width="4"/>
+<path d="M 559 517 L 629 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="559" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="559" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="629" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="629" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="559" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="559" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="629" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="629" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<path d="M 689 455 L 759 455" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 689 455 L 689 517" stroke="#006e62" stroke-width="4"/>
+<path d="M 689 455 L 759 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 759 455 L 689 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 759 455 L 759 517" stroke="#006e62" stroke-width="4"/>
+<path d="M 689 517 L 759 517" stroke="#b24b39" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="689" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="689" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">A</text>
+<circle cx="759" cy="455" r="14" fill="white" stroke="#8193a3"/>
+<text x="759" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">B</text>
+<circle cx="689" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="689" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">C</text>
+<circle cx="759" cy="517" r="14" fill="white" stroke="#8193a3"/>
+<text x="759" y="522" font-size="14" text-anchor="middle" font-weight="700" fill="#132c45">D</text>
+<text x="863" y="493" font-size="23" text-anchor="middle" font-weight="700" fill="#006e62">100 %</text>
+<text x="1000" y="493" font-size="23" text-anchor="middle" font-weight="700" fill="#b24b39">25 %</text>
+<text x="29" y="586" font-size="15" text-anchor="start" font-weight="400" fill="#132c45">Línea continua = acuerdo     ·     Línea discontinua = conflicto     ·     Ejemplo matemático con datos sintéticos</text>
+</g></svg>

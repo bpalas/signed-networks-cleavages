@@ -1,6 +1,14 @@
 # signed-networks-cleavages
 
-> **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
+> **[¿Cuándo una división política constituye un clivaje?](docs/research/cleavage.md)**
+>
+> ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
+
+The proposed paper separates the existence of an antagonistic, cross-issue,
+persistent division from its incremental forecasting value. See the
+[four-actor example](docs/research/cleavage.md),
+[mathematical derivations](docs/research/cleavage-memory.md) and
+[strict test of global versus local information](docs/research/predictive-memory.md).
 
 ## Research guide
 
