@@ -1,0 +1,10 @@
+system,kind,topic,from,to,people,articles_from,articles_to,strength_from,strength_to,factor,factor_low,factor_high,kept,kept_low,kept_high,sure,force,sides,cell
+movielens,change,all,0,1,1000,645,606,0.1089,0.1199,1.1008,0.8736,1.3870,1.0087,0.9379,1.0796,False,unknown,stable,undetermined
+movielens,change,all,1,2,1000,606,614,0.1240,0.1161,0.9359,0.8237,1.0634,1.0048,0.9396,1.0699,False,stable,stable,persistence
+movielens,change,all,2,3,1000,614,585,0.1143,0.0990,0.8667,0.6542,1.1483,1.0052,0.9343,1.0762,False,unknown,stable,undetermined
+movielens,change,all,3,4,1000,585,617,0.0958,0.1185,1.2366,1.0014,1.5272,1.0519,0.9718,1.1320,True,unknown,stable,undetermined
+movielens,control,all,0,0,906,325,320,0.1182,0.0955,0.8078,0.5966,1.0937,1.0097,0.8932,1.1262,False,unknown,stable,undetermined
+movielens,control,all,1,1,689,304,302,0.1270,0.1170,0.9210,0.6876,1.2337,1.0673,0.9232,1.2114,False,unknown,stable,undetermined
+movielens,control,all,2,2,671,308,306,0.1238,0.1350,1.0907,0.8482,1.4025,1.0034,0.8682,1.1387,False,unknown,stable,undetermined
+movielens,control,all,3,3,727,295,290,0.0803,0.1264,1.5750,0.9485,2.6152,0.9646,0.8362,1.0930,False,unknown,stable,undetermined
+movielens,control,all,4,4,767,309,308,0.1194,0.1305,1.0930,0.8175,1.4612,1.0107,0.9432,1.0783,False,unknown,stable,undetermined
