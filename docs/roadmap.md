@@ -1,12 +1,13 @@
 # Clivajes en redes multiplex temporales con signo
 
-> **[¿Cuándo una división política constituye un clivaje?](research/cleavage.md)**
+> **[¿Cuando cambia la polarización, cambia también la estructura del conflicto?](spec.md#1-pregunta-principal)**
 >
-> ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
+> El paper sigue tres dimensiones por separado: intensidad, identidad de los bandos y transversalidad.
 
-**[Estado actual y siguiente experimento](research/status.md)** · Chile v5.
-La revisión temática y el control de persistencia en parejas nuevas pueden
-avanzar en paralelo con el procesamiento del corpus.
+**[Estado actual y siguiente experimento](research/status.md)** · Confirmar la
+respuesta en la Cámara de Representantes de EE. UU., sin abrir. Si Chile v5 se
+mantiene en el paper, la revisión temática y el control de persistencia en
+parejas nuevas pueden avanzar en paralelo.
 
 **Avances sobre la definición.** La [auditoría de Chile](research/memory-audit/README.md)
 reproduce la transferencia a parejas nuevas. La [prueba de alcance](research/predictive-memory.md)
@@ -28,7 +29,8 @@ el fenómeno, y las **exploratorias** (E1–E8), que requieren una nueva muestra
 En 8.800 simulaciones separamos el límite de transferencia de la precisión
 del estimador. En las votaciones de la ONU falla el decaimiento con intensidad
 constante. Contrastar en otra red si la identidad de los bandos persiste
-mientras cambia la intensidad de la división.
+mientras cambia la intensidad de la división. Esa es ahora la pregunta del
+paper.
 
 **C1 y C2 · [Auditoría de persistencia](research/persistence.md).** En un panel
 fijo de 131 países, los cinco temas restantes anticipan derechos humanos en

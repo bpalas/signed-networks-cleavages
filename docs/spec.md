@@ -1,7 +1,7 @@
 # Spec · Organización del proyecto y del paper
 
-> Borrador 2026-12-20. Título tentativo (propuesta de Martín):
-> **Tracking the Structure and Evolution of Political Cleavages in Signed Networks.**
+> Actualizada el 2026-12-26. Título de trabajo:
+> **When Polarization Changes, Do the Divides Change Too?**
 > Envío: PLOS Complex Systems, número especial COMPLEX NETWORKS 2026, 19-mar-2027.
 
 Este documento fija qué pregunta responde el paper, qué evidencia la sostiene
@@ -11,86 +11,158 @@ abiertas están al final y requieren acuerdo del equipo antes de mover archivos.
 
 ## 1. Pregunta principal
 
-**Reformulación propuesta tras los pilotos.** [¿Cuándo una división política
-constituye un clivaje?](research/cleavage.md) Un mismo nivel de polarización
-por capa admite conflictos cruzados, bandos persistentes o realineamiento.
-El propósito es identificarlos con una misma trayectoria de particiones.
-El título de trabajo propuesto es *From Polarization to Cleavage: Identifying
-Persistent Divisions Across Issues in Signed Networks*. Se conserva el título
-original arriba para discusión del equipo.
+**¿Cuando cambia la polarización, cambia también la estructura del conflicto?**
 
-[The Predictive Memory of Social Conflict](research/predictive-memory.md)
-queda como prueba de alcance. Su hipótesis exigente requiere utilidad
-incremental en parejas sin historial ni vecinos comunes con afiliaciones
-fechadas. No es requisito de existencia del clivaje. La reformulación es
-posterior a la evidencia disponible y no modifica el veredicto de esas pruebas.
+Es el centro del paper desde el 26 de diciembre de 2026. Falta acordarlo con
+el equipo.
 
-### Pregunta empírica
+Un índice de polarización dice cuánto se enfrentan los bandos. No dice si son
+los mismos bandos ni cuántos asuntos ordenan. El [ejemplo de cuatro
+actores](research/cleavage.md) muestra tres historias distintas con el mismo
+índice. Por eso el paper sigue tres dimensiones por separado.
 
-**¿Cuándo los conflictos sobre distintos temas dividen a los mismos actores
-en los mismos dos bandos, qué temas sostienen esa división y cómo cambia en
-el tiempo?**
+| Dimensión | Qué es | Cómo se mide |
+|---|---|---|
+| **Intensidad** | Cuánto se enfrentan los bandos | Puntos más de acuerdo dentro de un bando que entre bandos |
+| **Identidad** | Quiénes forman cada bando | Qué parte de la división de una fecha explican los bandos de la otra |
+| **Transversalidad** | Cuántos asuntos organiza la misma división | Lo mismo, entre dos temas de la misma fecha |
 
-En inglés, para el paper:
+Las dos primeras forman la matriz.
 
-> *When do conflicts over different issues split the same actors into the same
-> two camps, which issues carry that split, and how does it change over time?*
+| | Bandos estables | Bandos cambiantes |
+|---|---|---|
+| **Intensidad estable** | Persistencia | Realineamiento |
+| **Intensidad cambiante** | Activación o debilitamiento | Transformación conjunta |
 
-El título original organiza las siguientes dimensiones.
+**Qué cuenta como estable.** La intensidad queda entre 0,80 y 1,25 veces la
+anterior. Los bandos conservan al menos el 80 % de la división. En ambos casos
+todo el intervalo del 90 % tiene que quedar dentro del margen. Si lo cruza, el
+caso queda **sin decidir** y se informa así. El intervalo de la intensidad
+incluye el error y el vaivén normal de los asuntos.
 
-| Título | Pregunta | Qué se mide | Pregunta del roadmap |
-|---|---|---|---|
-| *Structure* | ¿Existe un eje común y qué temas lo sostienen? | Antagonismo contra el nulo, transferencia entre temas reservados y papel de cada tema | C1 |
-| *Evolution* | ¿Emerge, persiste, se reorganiza o se disuelve? | Transferencia del pasado al presente y continuidad de bandos en un panel común | C2 |
-| *Tracking* | ¿Cuándo podemos afirmarlo con los datos disponibles? | Potencia y casos indeterminados | M1–M4 |
+**Qué dice cada respuesta.** Si los bandos siguen cuando la intensidad cambia,
+un alza de polarización es el mismo conflicto con más fuerza. Si cambian a la
+vez, el índice compara conflictos distintos. Las dos respuestas sirven.
+
+### Qué se ve hasta ahora
+
+Todo es exploratorio, con datos que ya estaban abiertos. Viene del experimento
+10, que va en la rama `research/01c-derstandard`.
+
+La intensidad también se mueve porque se votan otros asuntos. Ese vaivén se mide
+entre la primera y la segunda mitad de un mismo período, y se suma al error. Un
+**cambio seguro de intensidad** es uno que supera las dos cosas. Las casillas de
+la matriz piden más: que el cambio quede fuera de todo el margen.
+
+- **Senado de EE. UU., 1789–1989.** Hay 25 cambios seguros de intensidad en 99
+  pasos entre congresos. En ellos queda en promedio el 90 % de la división (87 a
+  93). Los bandos siguen con seguridad en 17 y no se puede decidir en 8.
+- **Foro de DerStandard, 2013–2022.** La respuesta sigue abierta. Solo hay 8 en 40
+  pasos entre años, y queda el 84 % (80 a 92). Los bandos siguen en 2, no se
+  puede decidir en 5 y cambian en 1. La pérdida se concentra en dos años, 2015-16
+  y 2021-22.
+- **Los bandos se pierden donde la división es débil.** En el tercio de pasos que
+  empieza con menos intensidad queda el 79 % en el Senado y el 82 % en el foro.
+  En el tercio que empieza con más, el 95 % y el 91 %. En el Senado casi no se ve
+  desde 1933.
+- **También se pierden con los años.** Con los mismos senadores queda el 93 % a
+  los 2 años y el 82 % a los 8. Pasa aunque la intensidad sea parecida. En el
+  foro queda la mitad a los seis años, en promedio de cinco temas. Pueden
+  cambiar los bandos, o los asuntos que se votan.
+- **Hay al menos un caso seguro en cada casilla**, pero la mayoría de los cambios
+  sueltos queda sin decidir. La respuesta sale del conjunto.
+- **La ONU, la prensa chilena, el Parlamento Europeo y Birdwatch no deciden.**
+  Les falta precisión o les faltan cambios.
 
 ### Subpreguntas
 
-- **RQ0 · Existencia.** En cada período, ¿hay una bipartición antagónica
-  más allá de lo que explican grados y proporción de signos? (Cl1 contra
-  SCM-FT). Un período sin clivaje sale del resto del análisis y se informa.
-- **RQ1 · Estructura por temas.** Con un tema reservado, ¿el eje de los
-  demás anticipa sus signos? Construir la matriz T[i, j]: ventaja sobre el
-  nulo del eje aprendido solo con el tema *i* al predecir el tema *j*, con
-  igual presupuesto de pares. De ella salen tres papeles:
-  - **Organizador**: su eje predice a muchos otros temas (fila alta).
-  - **Alineado**: lo predice el eje común (columna alta).
-  - **Transversal**: tiene antagonismo propio pero no transfiere en ninguna dirección.
-- **RQ2 · Más allá de la coalición.** ¿El eje común es solo
-  gobierno contra oposición? Comparar con la partición por coalición (Cl4)
-  y repetir RQ1 dentro de cada coalición. La transferencia dentro de un bloque
-  sugiere estructura adicional. Para llamarla clivaje hay que establecer
-  también antagonismo y persistencia.
-- **RQ3 · Evolución.** ¿Cambian los bandos, cambian los temas que los
-  dividen o cambian ambos? Separar continuidad de posiciones en el panel
-  común y cambio en la matriz T entre períodos (emergencia, persistencia,
-  realineamiento, disolución; ver [questions.md](research/questions.md)).
+- **RQ0 · Existencia.** ¿Hay dos bandos más allá de lo que explican los grados y
+  la proporción de signos? (Cl1 contra SCM-FT.) Un período sin división sale del
+  resto del análisis y se informa.
+- **RQ1 · Central.** Cuando cambia la intensidad, ¿cambian los bandos?
+- **RQ2 · Dónde se pierden.** ¿Se pierden más los bandos donde la división es
+  débil, y se acumula esa pérdida con los años?
+- **RQ3 · Transversalidad.** ¿La misma división organiza más o menos asuntos
+  cuando cambian las otras dos dimensiones? Aquí entran la matriz T[i, j], que
+  es la ventaja sobre el nulo del eje aprendido solo con el tema *i* al predecir
+  el tema *j*, y el contraste con la coalición (Cl4).
+
+RQ1 y RQ2 corresponden a C2 en las [preguntas y
+criterios](research/questions.md). RQ3 corresponde a C1.
 
 ### Afirmaciones candidatas del paper
 
 Cada afirmación tiene una figura, una configuración reproducible y una nota.
 El estado se lleva en `docs/paper/claims.md` (sección 4).
 
-| ID | Afirmación | Caso principal | Réplica o control | Estado actual |
-|---|---|---|---|---|
-| K1 | Un test de transferencia con tema reservado y nulo estratificado distingue eje común, conflictos cruzados e información insuficiente | Simulación pareada | ONU, Corte Suprema, MovieLens como control negativo | Exploratoria, con resultados en las tres fuentes |
-| K2 | En Chile hay un eje común entre temas, y los temas no lo sostienen por igual | Chile v5, 2014–2025 | ONU por asunto | Señal en previsión y seguridad. Faltan capas validadas y matriz completa |
-| K3 | El papel de un tema cambia con el tiempo, aunque los bandos persistan | Chile alrededor de 2019 | ONU por quinquenio | Pendiente |
-| K4 | La organización por temas no se reduce a la coalición | Chile con coalición como Cl4 | Corte Suprema con nominador | Pendiente |
+| ID | Afirmación | Caso principal | Réplica o control | Qué la haría caer | Estado actual |
+|---|---|---|---|---|---|
+| K1 | Intensidad e identidad se miden por separado, sin que el ruido ni el vaivén de los asuntos fabriquen cambios | Simulación | Mitades de un mismo período, en el Senado y el foro | Más de un 10 % de falsos cambios donde nada cambia | Exploratoria: 3 falsos en 133 por ruido, y un 9 % y un 7 % por los asuntos |
+| K2 | Cuando cambia la intensidad, los bandos se conservan en lo principal | Senado y foro | Cámara de Representantes, sin abrir | Que en esos cambios quede menos del 80 % de la división | Exploratoria. Clara en el Senado y abierta en el foro. Protocolo escrito, sin sellar |
+| K3 | Los bandos se pierden donde la división es débil, y con los años | Senado y foro | Cámara de Representantes | Que las divisiones débiles conserven tanto como las fuertes, o que a los 8 años quede lo mismo que a los 2 | Exploratoria. Lo primero casi no se ve en el Senado desde 1933, y dentro de cada tema del foro no es seguro |
+| K4 | La transversalidad no se deduce de las otras dos | Foro: las divisiones sobre política interna e internacional pasan de compartir el 30 % al 80 % cuando sube la intensidad de la primera. Siguen unidas mientras baja, hasta 2021-22, cuando comparten el 56 % | Chile con temas validados, ONU por asunto | Que suba y baje siempre con la intensidad | Un solo caso |
+
+Las afirmaciones anteriores sobre temas y coalición pasan a ser pruebas de K4.
+
+### Clivaje y división persistente
+
+El paper usa **clivaje** solo cuando una misma división cumple la
+[definición](research/cleavage.md): antagónica, común a varios asuntos y
+sostenida en el tiempo. Si además coincide con grupos externos, es un clivaje
+anclado. Donde falte esa evidencia se escribe **división persistente**
+(*persistent divide*). Los usuarios de un foro son el ejemplo claro.
+
+### Qué se agrega a lo que ya se sabe
+
+- **Que intensidad y composición pueden cambiar por separado no es nuevo.**
+  Matias y Miele avisan que un modelo no puede dejar variar a la vez los grupos
+  y sus conexiones sin un supuesto más
+  ([2017, §2.2](https://arxiv.org/abs/1506.07464)). Aquí se comparan relaciones
+  entre las mismas personas, así que no hace falta emparejar grupos.
+- **El foro ya tiene un estudio de antagonismo y alineación entre temas**, con
+  bandos fijos durante todo el período
+  ([Fraxanet et al., 2024](https://doi.org/10.1093/pnasnexus/pgae276)). Falta
+  medir si los bandos cambian.
+- **El Congreso no trae un hallazgo histórico nuevo.** Poole y Rosenthal ya
+  concluyen que su gran cambio de estructura ocurre a comienzos de la década de
+  1850 ([resumen](https://www.taylorfrancis.com/chapters/mono/10.4324/9780203789223-5/party-realignment-congress-keith-poole-howard-rosenthal)).
+  Sirve para probar el medidor donde la respuesta se conoce.
+- **Lo nuevo sería** medir las dos cosas con la misma regla y su error, con un
+  control en que nada cambia, en redes con partidos y sin ellos. Antes de
+  afirmarlo hay que leer completos los trabajos que hasta ahora solo se vieron
+  en resumen.
+
+### Esqueleto del manuscrito
+
+| Parte | Contenido | Figura |
+|---|---|---|
+| 1 · Introducción | Mismo índice, historias distintas. La matriz. | Tres historias y cuatro casillas |
+| 2 · Medida | Intensidad e identidad con el error de las personas y los días | Simulación y mitades de un mismo período |
+| 3 · Cuando cambia la intensidad | K2 en el Senado, el foro y la Cámara | Cada paso en la matriz |
+| 4 · Dónde se pierden los bandos | K3 | Cuánto queda según la intensidad y según los años |
+| 5 · Transversalidad | K4 | El foro, año por año |
+| 6 · Discusión | Qué puede y qué no puede decir un índice de polarización | |
 
 ## 2. Alcance
 
-**Dentro del paper.** Redes temporales con signo y varias capas temáticas
-entre actores políticos. Chile v5 es el caso principal. La ONU y la Corte
-Suprema replican con votos observados. Birdwatch y MovieLens sirven como
-contraste fuera de la política y como caso donde el método debe decir que no
-hay eje compartido.
+| Red | Papel en el paper |
+|---|---|
+| Senado de EE. UU., 1789–1989 | Ensayo y prueba del medidor, porque su historia se conoce |
+| DerStandard, 2013–2022 | Caso sin partidos: votos entre lectores, por tema |
+| Cámara de Representantes, 1789–2024 | Reserva para confirmar K2 y K3. No se ha descargado |
+| Chile v5 | Caso de transversalidad cuando sus temas estén validados. Hoy no decide la matriz |
+| ONU, Parlamento Europeo, Corte Suprema | Contexto y transferencia entre asuntos |
+| Birdwatch y MovieLens | Contraste fuera de la política |
 
 **Fuera del paper, archivado para la generalización.** Finanzas, regulación
 génica, cerebro, clima, juegos, prevalencia en Netzschleuder y roles de nodos.
 Ese trabajo se conserva y se reutiliza cuando el método se exprese para
 capas y nodos arbitrarios. [priorities.md](priorities.md) queda reemplazado
 por esta sección.
+
+**También fuera del centro.** [The Predictive Memory of Social
+Conflict](research/predictive-memory.md) queda como prueba de alcance. Conserva
+sus reglas y su resultado.
 
 **Regla para el futuro.** El método se escribe en vocabulario general (nodos,
 capas, períodos) y la política entra como instancia. Así la generalización
@@ -121,27 +193,28 @@ Las capas de Chile siguen este camino, y cada paso deja un archivo versionado:
 Una vez congelada una versión, no se cambia después de mirar transferencias.
 Si hay que corregirla, se crea otra versión y se informan ambas.
 
-### Ficha de clivaje
+### Ficha de una división
 
-Un solo análisis, con la misma salida para cada red y período, responde RQ0–RQ3:
+Un solo análisis, con la misma salida para cada red, responde RQ0–RQ3:
 
 | Bloque | Contenido |
 |---|---|
 | Existencia | Cl1 contra SCM-FT, tamaño de bandos, cobertura |
-| Matriz T | Ventaja sobre el nulo por par de temas, con pares evaluables e intervalo |
-| Papeles | Organizador, alineado, transversal o indeterminado por tema |
-| Coalición | Acuerdo con Cl4 y matriz T dentro de cada coalición |
-| Continuidad | Concordancia de bandos con el período anterior en el panel común |
+| Intensidad | Valor por período y cambio entre dos fechas, con intervalo |
+| Identidad | Parte de la división que queda en la otra fecha, con las mismas personas |
+| Casilla | Una de las cuatro, o sin decidir |
+| Transversalidad | Parte que comparten dos temas y matriz T, con pares evaluables e intervalo |
+| Control | Las mismas medidas entre dos mitades de un período: una por el ruido, otra por los asuntos |
 
-La ficha vive en un módulo (`python/signed_roles/card.py` o su equivalente en
-Julia) y produce una tabla larga en `results/<study>/<run>/card.csv`. Las
-figuras del paper leen solo de esas tablas.
+Intensidad, identidad, casilla y control ya están programados y probados en
+`scripts/divides.py`, en la rama `research/01c-derstandard`. Las figuras del
+paper leen solo de sus tablas.
 
 ## 4. Organización del repositorio
 
 ### Problemas actuales
 
-- `scripts/` tiene 58 entradas planas que mezclan descarga, construcción,
+- `scripts/` tiene más de 70 entradas planas que mezclan descarga, construcción,
   análisis de un estudio y figuras.
 - `docs/` combina notas del paper de prevalencia, del paper multiplex y de
   dominios fuera de alcance. `docs/research/` mezcla notas y tablas CSV.
@@ -207,31 +280,43 @@ práctica actual de commitear la especificación antes de puntuar.
 - Una prueba de CI verifica que los enlaces relativos de `docs/` resuelven,
   para que mover archivos no rompa referencias.
 
-## 5. Plan de migración
+## 5. Calendario
 
-Primero se ordena la documentación; después se mueve el código, porque
-mover scripts cambia los comandos documentados.
+Primero va la respuesta a la pregunta central. Ordenar el repositorio no la
+bloquea. La documentación se ordena antes que el código, porque mover scripts
+cambia los comandos documentados.
 
 | Fase | Fecha objetivo | Entregable | Hecho cuando |
 |---|---|---|---|
-| F0 | 2026-12-23 | Esta spec acordada con el equipo | Decisiones abiertas resueltas |
-| F1 | 2026-12-30 | `docs/paper/`, `claims.md` con K1–K4, `archive/`, chequeo de enlaces en CI | README y roadmap apuntan a la spec y al registro |
-| F2 | 2027-01-15 | Capas de Chile validadas y congeladas | kappa informado y `layer_version` publicada internamente |
-| F3 | 2027-01-31 | Ficha de clivaje implementada con pruebas en simulación | Recupera los papeles plantados en el sintético |
-| F4 | 2027-02-20 | Fichas para Chile, ONU y Corte | K2–K4 con estado evaluado o descartado |
-| F5 | 2027-03-12 | Scripts reorganizados, figuras y borrador | Todas las figuras se regeneran desde YAML |
+| F0 | 2027-01-08 | Pregunta, margen y protocolo acordados con el equipo | Decisiones 1 a 4 resueltas y protocolo sellado en un commit |
+| F1 | 2027-01-15 | Cámara de Representantes abierta una sola vez | Resultado escrito, sea cual sea |
+| F2 | 2027-01-31 | Simulaciones, figuras definitivas y lectura completa de los antecedentes | Todas las figuras se regeneran con un comando |
+| F3 | 2027-02-15 | Métodos y resultados escritos. `claims.md` con K1–K4 | Cada afirmación apunta a su evidencia |
+| F4 | 2027-03-05 | Borrador completo para el equipo | |
+| F5 | 2027-03-19 | Envío | |
+
+Las capas de Chile se validan en paralelo solo si el equipo decide intentarlo
+(decisión 2). `docs/paper/`, `archive/` y el chequeo de enlaces en CI pueden
+avanzar cuando no quiten tiempo a F1–F3. Reorganizar los scripts queda para
+después del envío.
 
 ## 6. Decisiones abiertas
 
-1. **Caso principal.** Chile v5 da la novedad temática, y la ONU da votos
-   observados sin extracción automática. La propuesta es Chile como caso
-   principal y ONU como réplica.
-2. **Ventana temporal en Chile.** Cuatrienios (más potencia) o años (más
-   resolución alrededor de 2019).
-3. **Cuántos temas.** Entre cuatro y diez capas tras la validación. Más capas
-   dan una matriz más rica pero menos pares por celda.
-4. **Archivar o no** los dominios no políticos de este paper. La propuesta
-   es archivarlos y retomarlos en la generalización.
-5. **Título.** Si RQ2 sale bien, el título podría nombrar los temas:
-   *Which Issues Carry a Political Cleavage? Tracking Structure and
-   Evolution in Signed Multilayer Networks.*
+1. **La pregunta y la matriz.** Son el centro desde el 26 de diciembre de 2026.
+   Falta el acuerdo del equipo.
+2. **Papel de Chile.** Era el caso principal. Con esta pregunta no lo puede ser
+   todavía: de 25 cambios medidos en la prensa, ninguno se puede clasificar con
+   seguridad. La propuesta es intentar la validación de sus temas hasta el 31 de
+   enero. Si se logra, queda como caso de transversalidad. Si no, sale de este
+   paper. La propuesta del 22 de diciembre, en la rama `docs/paper-focus`, ponía
+   a Chile en el centro y dejaba fuera a DerStandard. Esta la reemplaza si el
+   equipo está de acuerdo.
+3. **Título.** *When Polarization Changes, Do the Divides Change Too?* La
+   propuesta de Martín era *Tracking the Structure and Evolution of Political
+   Cleavages in Signed Networks*.
+4. **El margen de «estable».** De 0,80 a 1,25 es una elección. Se puede discutir
+   hasta sellar el protocolo, no después.
+5. **Otra confirmación.** La Cámara comparte país e historia con el Senado. Un
+   segundo contexto, sin abrir y con decisiones repetidas, haría más fuerte K2.
+6. **Archivar o no** los dominios no políticos de este paper. La propuesta es
+   archivarlos y retomarlos en la generalización.

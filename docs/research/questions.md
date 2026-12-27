@@ -1,8 +1,13 @@
 # Preguntas de investigación y criterios de evidencia
 
-> **[¿Cuándo una división política constituye un clivaje?](cleavage.md)**
+> **[¿Cuando cambia la polarización, cambia también la estructura del conflicto?](../spec.md#1-pregunta-principal)**
 >
-> ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
+> El paper sigue tres dimensiones por separado: intensidad, identidad de los bandos (C2) y transversalidad (C1).
+
+Las dos preguntas de fondo no cambian. ¿Bajo qué condiciones los conflictos de
+distintas capas de una red se organizan alrededor de un mismo eje de división,
+y cómo emerge, persiste o desaparece ese eje en el tiempo? La
+[definición de clivaje](cleavage.md) dice qué exige cada palabra.
 
 Una capa representa un tipo de relación o un tema. Un período es una ventana
 de observación. Seguimos a los mismos actores cuando hay cobertura suficiente.
@@ -42,6 +47,13 @@ de los actores permanezcan estables.
 | Realineamiento | Hay transferencia entre temas actuales pero falla la predicción desde el pasado y cambian posiciones en el panel común | Recambio de actores |
 | Disolución | Se pierde transferencia entre temas que conservan antagonismo y señal individual | Pérdida de cobertura o deterioro de la medición |
 
+**En la matriz del paper estas palabras son más estrechas.** Persistencia:
+siguen los bandos y la intensidad. Realineamiento: cambian los bandos y la
+intensidad sigue igual. Si solo cambia la intensidad, es activación o
+debilitamiento. Si cambian las dos, es transformación conjunta. La matriz no
+exige transferencia entre temas. Emergencia y disolución son cambios de
+transversalidad.
+
 Comparar períodos de cobertura semejante y estimar la incertidumbre por bloques.
 Dos ventanas permiten describir un contraste. Para hablar de trayectoria hace
 falta observar qué ocurre antes y después de la transición. La generalidad se
@@ -69,7 +81,7 @@ favorece matemáticamente no sirve por sí sola como validación independiente.
 
 | ID | Observación que originó la pregunta | Pregunta nueva | Prueba independiente propuesta |
 |---|---|---|---|
-| E1 → C1, C2 | [ONU](vote-replication.md). Al quitar el conflicto palestino se invierte la tendencia | ¿Un tema antes transversal se acercó al resto? | Reservar resoluciones de otros años y predecirlas desde los otros cinco temas |
+| E1 → C1, C2 | [ONU](vote-replication.md). Al quitar el conflicto palestino se invierte la tendencia | ¿Un tema antes cruzado se acercó al resto? | Reservar resoluciones de otros años y predecirlas desde los otros cinco temas |
 | E2 → C2 | [Corte Suprema](vote-influence.csv). Las seis omisiones conservan la dirección del cambio | ¿La convergencia se distribuye entre temas? | Repetir en otra composición estable y calibrar M4 con el tamaño real de cada capa |
 | E3 → M1 | [Simulación](recovery.md). Más señal media por arista puede coexistir con peor recuperación | ¿Cuánto influyen ejes competidores y dependencias entre pares? | Variar tamaño y grado alrededor del cruce de señal con semillas nuevas |
 | E4 → M2 | [Control sin señal](supra-controls.md). El ajuste conjunto genera ejes casi idénticos | ¿Cómo seleccionar pesos que eviten consenso artificial y retengan señal débil? | Comparar pesos elegidos por transferencia y por ajuste interno sobre paneles independientes |

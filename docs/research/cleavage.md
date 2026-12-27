@@ -1,10 +1,8 @@
 # ¿Cuándo una división política constituye un clivaje?
 
-**Pregunta central propuesta.** ¿Cómo distinguimos una división que organiza los conflictos de varios temas y persiste en el tiempo de una serie de conflictos igual de intensos que enfrentan a actores distintos?
+**Papel en el paper.** Esta nota contiene la definición. La pregunta central está en la [spec](../spec.md#1-pregunta-principal): ¿Cuando cambia la polarización, cambia también la estructura del conflicto? La definición dice cuándo una división se puede llamar clivaje. Donde falte evidencia se escribe *división persistente*.
 
-*From Polarization to Cleavage: Identifying Persistent Divisions Across Issues in Signed Networks*
-
-La propuesta se formuló después de los pilotos y del informe paralelo del experimento 09. Las pruebas de alcance mantienen sus criterios y sus resultados. La pregunta principal vuelve a la definición de la tesis y a C1 y C2. La contribución a evaluar es identificar **qué división** existe, a quiénes abarca, qué temas ordena y durante cuánto tiempo se sostiene. Esto permite comparar dos redes aun si sus índices de polarización coinciden.
+La definición viene de la tesis y de C1 y C2. Exige identificar **qué división** existe, a quiénes abarca, qué temas ordena y durante cuánto tiempo se sostiene. Esto permite comparar dos redes aun si sus índices de polarización coinciden. Se formuló después de los pilotos y del experimento 09. Las pruebas de alcance mantienen sus criterios y sus resultados.
 
 ## Por qué hace falta observar la identidad de los actores
 
@@ -56,3 +54,5 @@ Se compara con reasignaciones que conservan los tamaños de bando y con la repro
 ## Próxima prueba decisiva
 
 En datos independientes, usar la misma estimación y las mismas reglas de cobertura para distinguir tres situaciones con antagonismo comparable. Primero, una división que se intensifica sin cambiar quién integra los bandos. Segundo, temas antes cruzados que comienzan a enfrentar a los mismos actores. Tercero, una división común que cambia de composición. Separar actividad y recambio con paneles comparables. Verificar los tres casos con señales conocidas y con controles de volumen antes de atribuir un cambio a un acontecimiento histórico. Una caída del acierto de un eje fijo, por sí sola, no permite distinguirlos.
+
+**Estado al 26 de diciembre de 2026.** La matriz de la [spec](../spec.md#1-pregunta-principal) separa la primera situación, que es una activación, de la tercera, que es un realineamiento. El experimento 10 la ensaya con datos ya abiertos y va en la rama `research/01c-derstandard`. Falta confirmarla en la Cámara de Representantes de EE. UU., sin abrir. La segunda situación es la transversalidad. Hasta ahora solo se ha visto en un foro.

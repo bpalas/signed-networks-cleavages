@@ -1,13 +1,19 @@
 # Estado de la investigación
 
-**Pregunta propuesta para el manuscrito.** [¿Cuándo una división política
-constituye un clivaje?](cleavage.md) El objetivo es distinguir intensidad,
-identidad de los bandos, alcance temático y continuidad. El [contraste de
-aporte incremental](predictive-memory.md) es una prueba adicional. El informe
-paralelo del experimento 09 señala que su hipótesis de alcance no superó las
-reglas originales. Conservar ese resultado al cambiar el foco.
+**Pregunta del paper.** [¿Cuando cambia la polarización, cambia también la
+estructura del conflicto?](../spec.md#1-pregunta-principal) Falta acordarla con
+el equipo. Se siguen por separado la intensidad, la identidad de los bandos y
+la transversalidad. El [contraste de aporte
+incremental](predictive-memory.md) es una prueba adicional. El informe paralelo del experimento 09 señala que su hipótesis de
+alcance no superó las reglas originales. Conservar ese resultado al cambiar el
+foco.
 
-**Prioridad empírica · Chile v5.** Determinar si los temas extraídos del texto
+**Prioridad · confirmar.** Acordar y sellar el protocolo del experimento 10.
+Después, abrir una sola vez los votos de la Cámara de Representantes de EE. UU.
+El ensayo y el protocolo van en la rama `research/01c-derstandard`.
+
+**Chile v5, si se mantiene en el paper.** Es la [decisión
+2](../spec.md#6-decisiones-abiertas). Determinar si los temas extraídos del texto
 permiten evaluar un eje común entre capas (C1) y seguirlo en el tiempo (C2).
 El próximo entregable es una tabla de temas candidatos con su interpretación,
 cobertura temporal y actores compartidos. La decisión de conservar un tema
@@ -17,6 +23,7 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 
 | Pregunta | Evidencia disponible | Límite |
 |---|---|---|
+| Central · ¿Cambian los bandos cuando cambia la intensidad? | Exploratorio. En el Senado de EE. UU., poco: en los 25 cambios seguros de intensidad queda el 90 % de la división. En el foro DerStandard la respuesta sigue abierta: hay 8 y queda el 84 %. Se pierden donde la división es débil, y con los años. | Datos ya abiertos. Falta la Cámara de Representantes. La pérdida también puede venir de que cambian los asuntos. Chile y la ONU no tienen precisión para responder. |
 | C1 · ¿Un mismo eje anticipa dos temas? | En [Chile v5](chile-v5.md) una partición por cuatrienio anticipa previsión y seguridad pública en tres bloques. | Los temas se definieron por titular. Falta auditar la extracción de actores y signos. El resultado todavía no se ha replicado con temas abiertos. |
 | C2 · ¿Se mantienen los bandos? | En el [panel chileno](chile-v5.md#continuidad-temporal) el 83,49 % y el 82,97 % de los actores comunes conserva su bando tras orientar las etiquetas. | Son dos comparaciones descriptivas. Las parejas repetidas podrían explicar parte de la continuidad predictiva. |
 | C1 · DerStandard | En [dos trimestres de 2019](derstandard-pilot.md), una partición estimada en cada uno anticipa dos temas reservados. Mejora la predicción de votos individuales basada en frecuencias, salvo en deportes. | Paneles de unas 2.000 personas muy activas, con 1.277 en común. |

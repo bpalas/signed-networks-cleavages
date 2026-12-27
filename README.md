@@ -1,13 +1,15 @@
 # signed-networks-cleavages
 
-> **[¿Cuándo una división política constituye un clivaje?](docs/research/cleavage.md)**
+> **[When Polarization Changes, Do the Divides Change Too?](docs/spec.md#1-pregunta-principal)**
 >
-> ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
+> A polarization index says how strongly two sides oppose each other. It does not say whether they are still the same sides, or how many issues they organize.
 
-The proposed paper separates the existence of an antagonistic, cross-issue,
-persistent division from its incremental forecasting value. See the
-[four-actor example](docs/research/cleavage.md),
-[mathematical derivations](docs/research/cleavage-memory.md) and
+The working question follows three dimensions separately: the intensity of a
+division, who is on each side, and how many issues the same division organizes.
+The first results are exploratory. The protocol to confirm them is written but
+has not been run. See the [question, claims and calendar](docs/spec.md), the
+[definition of a cleavage with a four-actor example](docs/research/cleavage.md),
+the [mathematical derivations](docs/research/cleavage-memory.md) and the
 [strict test of global versus local information](docs/research/predictive-memory.md).
 
 ## Research guide
