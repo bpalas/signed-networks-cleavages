@@ -1,7 +1,11 @@
 # Spec · Organización del proyecto y del paper
 
-> Borrador 2026-12-22, pendiente de acuerdo con el equipo. Título tentativo (propuesta de Martín):
-> **Tracking the Structure and Evolution of Political Cleavages in Signed Networks.**
+> Borrador 2026-12-22, pendiente de acuerdo con el equipo. **La pregunta principal cambió el
+> 2026-12-25** y ese cambio también es una propuesta. **La primera prueba, del mismo día, no sostiene su
+> tesis** y deja la pregunta abierta en la decisión 0. Título tentativo:
+> **The Predictive Memory of Political Conflict: Global Cleavages Beyond Local Structural Balance.**
+> El anterior, propuesto por Martín, era *Tracking the Structure and Evolution of Political
+> Cleavages in Signed Networks*.
 > Envío: PLOS Complex Systems, número especial COMPLEX NETWORKS 2026, 19-mar-2027.
 
 Este documento fija qué pregunta responde el paper, qué evidencia la sostiene
@@ -11,22 +15,72 @@ abiertas están al final y requieren acuerdo del equipo antes de mover archivos.
 
 ## 1. Pregunta principal
 
-**¿Cuándo los conflictos sobre distintos temas dividen a los mismos actores
-en los mismos dos bandos, qué temas sostienen esa división y cómo cambia en
-el tiempo?**
+**¿Hasta dónde llega la memoria de un clivaje? ¿Puede una división global anticipar relaciones
+futuras cuando se acaba la información local: entre actores sin historia ni vecinos comunes y en
+temas nuevos?**
 
 En inglés, para el paper:
 
-> *When do conflicts over different issues split the same actors into the same
-> two camps, which issues carry that split, and how does it change over time?*
+> *How far does the memory of a cleavage reach? Can a global division anticipate future relations
+> once local information runs out: between actors with no shared history or neighbours, over new
+> issues?*
 
-Cada término del título cumple una función en el diseño del estudio.
+**Tesis, puesta a prueba y no sostenida.** El conflicto tendría dos memorias. La local necesita conocidos
+en común, como en el balance estructural. La global, el clivaje, alcanza también a los desconocidos. La
+primera ganaría de cerca y la segunda de lejos.
 
-| Título | Pregunta | Qué se mide | Pregunta del roadmap |
-|---|---|---|---|
-| *Structure* | ¿Existe un eje común y qué temas lo sostienen? | Antagonismo contra el nulo, transferencia entre temas reservados y papel de cada tema | C1 |
-| *Evolution* | ¿Emerge, persiste, se reorganiza o se disuelve? | Transferencia del pasado al presente y continuidad de bandos en un panel común | C2 |
-| *Tracking* | ¿Cuándo podemos afirmarlo con los datos disponibles? | Potencia y casos indeterminados | M1–M4 |
+| Hipótesis | Qué se mide | Qué la debilita |
+|---|---|---|
+| **H1 · Alcance** | En parejas sin historia ni vecinos comunes y con el tema de prueba fuera del ajuste, ventaja del eje sobre la tendencia de cada actor **y sobre los caminos de tres pasos** | Que no haya ventaja sobre los dos en otros dominios |
+| **H2 · Cruce** | Ventaja del eje sobre los vecinos comunes, según cuántos haya | Que lo local gane siempre o nunca |
+| **H3a · Coincidencia** | Cuánto coinciden los bandos con los grupos políticos | Nada: es una medida por dominio, no una promesa |
+| **H3b · Aporte** | Cuánto mejora el eje el pronóstico cuando ya se conoce el grupo | Igual que H3a |
+
+El segundo rival de H1 y la separación de H3 se agregaron **después de ver los resultados**. La enmienda está
+anotada en el protocolo del experimento.
+
+La prueba combina las dos preguntas del roadmap. Dejar un tema fuera evalúa si el eje es común (C1) y
+predecir el período siguiente evalúa si dura (C2). RQ0 a RQ3, más abajo, pasan a ser los controles
+que permiten llamar clivaje a esa división.
+
+**Qué resultó.** Las hipótesis salieron de un ensayo en Chile, así que Chile no puede confirmarlas. La
+regla, fijada antes, era que H1 y H2 aparecieran juntas en al menos dos dominios más. Si no, el paper
+volvía a ser un estudio de Chile. Se probó en la ONU, el Parlamento Europeo y DerStandard con dos diseños.
+El segundo se escribió después de ver que H1 fallaba en la ONU con el primero.
+El detalle está en `docs/research/experiments/09-reach/` de la rama `research/01c-derstandard`.
+
+| Hipótesis | Resultado |
+|---|---|
+| **H1 · Alcance** | **No se sostiene.** El eje supera a la tendencia en DerStandard y, con un núcleo bien observado, en Europa, pero no en todas las ventanas. Si se exigen los dos rivales, solo pasa DerStandard ocultando votos. Si cada relación cuenta solo por su signo, pasa Europa en su lugar. Ningún dominio pasa con las dos medidas |
+| **H2 · Cruce** | **No se cumple** en ningún dominio. En la ONU y Europa el eje gana también de cerca |
+| **H3a · Coincidencia** | Mayor que al azar. En Europa, entre el 83 % y el 97 % de las personas está en el bando de la mayoría de su grupo, contra 63–87 % si se barajan los grupos. En Chile, 83–85 % en el de su polo, contra 54–56 % |
+| **H3b · Aporte** | Casi nulo. En Europa el eje suma entre 0,0 y 0,2 puntos de AUC, según el diseño, a un modelo que ya conoce el grupo político. En Chile suma 0,0 en las parejas sin historia cuyo polo se conoce; entre desconocidos quedan muy pocas para medirlo |
+
+**Chile tampoco cumple las reglas.** La primera versión decía que sí, con intervalos demasiado estrechos. Una
+revisión encontró el error y está corregido.
+
+La tesis de las dos memorias no se sostiene como está escrita. A casi todos los desconocidos los une un camino
+de tres pasos, y con cinco pasos se acierta casi lo mismo que con el eje, entre 0,9 puntos menos y 2,7 más. No hace
+falta toda la red.
+
+En DerStandard el acierto entre desconocidos **cambia con los años**. El AUC del eje pasa de 0,62 en 2015 a
+0,80 en 2016 y baja a 0,65 en 2022, con la misma cantidad de votos en todos los años. Hasta 2015 acierta más la
+tendencia de cada persona, entre 2016 y 2019 el eje, y desde 2020 empatan. Los caminos de tres pasos muestran la
+misma curva, así que el cambio no es propio del eje.
+
+El alza ya la publicaron [Fraxanet et al. (2024)](https://doi.org/10.1093/pnasnexus/pgae276) con votos del mismo
+foro. Lo que agrega este ensayo es que el salto cae en septiembre de 2015, que aparece también con las mismas
+personas, aunque menor (10 puntos de AUC en vez de 17), y que la división casi no cambia desde entonces hasta 2021.
+Es mayor en quienes ya tenían un bando claro: 17 puntos entre dos de esas personas, 12 si solo hay una y 7 si no
+hay ninguna. Es exploratorio y de un solo foro.
+
+**Antecedentes que limitan la novedad.** [Chiang et al. (2014)](https://jmlr.org/papers/v15/chiang14a.html) ya
+comparan lo local y lo global para predecir signos. Su factorización de rango 40 acierta más que los métodos
+locales en todos los cortes de vecinos comunes, y los métodos espectrales, más parecidos a nuestro eje, quedan
+por debajo del mejor local. [Javari et al. (2017)](https://arxiv.org/abs/1802.06265) proponen usar lo global donde
+falta lo local. [Song y Meyer (2014)](https://arxiv.org/abs/1408.6822) y
+[Tsourakakis et al. (2017)](https://arxiv.org/abs/1709.07308) estudian parejas sin vecinos comunes. Los cuatro
+usan redes fijas, sin períodos futuros, temas reservados ni control por partido.
 
 ### Qué agrega frente a medir polarización
 
@@ -50,9 +104,9 @@ los que produciría el solo error de estimación.
   emergencia y disolución.
 - **RQ1 · Estructura por temas.** ¿Una misma bipartición anticipa los signos
   de varios temas reservados? ¿Qué temas aportan información sobre los demás?
-- **RQ2 · Más allá de la coalición.** Medir el anclaje en coaliciones (Cl4).
-  Comparar el eje y la división por coalición sobre las mismas parejas
-  reservadas. Repetir RQ1 dentro de cada bloque con cobertura suficiente.
+- **RQ2 · Coalición.** Son dos preguntas. H3a mide el anclaje en coaliciones
+  (Cl4). H3b compara el eje y la división por coalición sobre las mismas
+  parejas reservadas. Repetir RQ1 dentro de cada bloque con cobertura suficiente.
   La transferencia interna sugiere estructura adicional. Establecer un
   clivaje propio requiere además evidencia de persistencia.
 - **RQ3 · Evolución.** Separar la continuidad de posiciones en el panel común,
@@ -100,10 +154,11 @@ qué experimentos se pueden retomar.
 
 | ID | Afirmación | Caso principal | Réplica o contraste | Estado actual |
 |---|---|---|---|---|
+| K0 | La división global anticipa relaciones sin historia ni vecinos comunes, y lo local la supera cuando hay muchos vecinos (H1 y H2) | Chile v5 | ONU, Parlamento Europeo y DerStandard ocultando votos | **No se sostiene.** Ningún dominio cumple H1 y H2 a la vez, tampoco Chile con los intervalos corregidos |
 | K1 | La transferencia conjunta y la recuperación individual permiten distinguir un eje común, conflictos cruzados e información insuficiente | Simulación pareada | Senado de EE. UU. y ONU | Exploratoria |
 | K2 | En Chile hay un eje común entre temas, y los temas no lo sostienen por igual | Chile v5, 2014–2025 | Senado por área legislativa y ONU por asunto | [Piloto por titulares](research/chile-v5.md) en previsión y seguridad. Faltan capas validadas y matriz completa |
 | K3 | El eje anticipa el período siguiente, y los cambios de lado superan los que produce el error de estimación | Chile entre cuatrienios | Senado por congreso | Exploratoria ([PR 12](https://github.com/bpalas/signed-networks-cleavages/pull/12)). Falta descartar efectos de cobertura |
-| K4 | La organización por temas no se reduce a la coalición | Chile con coalición como Cl4 | Senado con partido | Pendiente |
+| K4 | Los bandos coinciden en gran parte con los grupos políticos (H3a), y conocerlos agrega poco al pronóstico de quien ya sabe el grupo (H3b). Reemplaza a «no se reduce a la coalición» | Chile con coalición como Cl4 (medido con el polo político) | Parlamento Europeo con grupo político, Senado con partido | Exploratoria. H3a: 83–85 % en Chile (54–56 % al azar) y 83–97 % en Europa (63–87 %). H3b: 0,0 puntos de AUC en Chile, en las parejas sin historia cuyo polo se conoce, y 0,0–0,2 en Europa, entre desconocidos |
 
 El cambio en el papel de cada tema, que antes era K3, queda como análisis
 secundario de K2 y K3. Exige más datos por tema y período que el eje común.
@@ -137,7 +192,10 @@ Si la vinculación del Senado a áreas legislativas no alcanza cobertura
 suficiente antes del 15 de enero, usarlo para antagonismo, persistencia y
 anclaje. En ese caso no presentarlo como réplica de la alineación entre temas.
 
-**Fuera del paper.** Birdwatch, MovieLens, DerStandard, Bitcoin, Reddit,
+**Vuelven al paper, por acordar.** El Parlamento Europeo, porque trae grupo político, y DerStandard,
+porque sus usuarios no declaran partido. MovieLens solo como control sin política.
+
+**Fuera del paper.** Birdwatch, Bitcoin, Reddit,
 finanzas, regulación génica, cerebro, clima, juegos, prevalencia en
 Netzschleuder y roles de nodos. Sus notas se conservan para la generalización.
 Esta sección reemplaza a [priorities.md](priorities.md) y a la propuesta de
@@ -315,6 +373,18 @@ documentados, por lo que se deja para el final y solo si no retrasa el borrador.
 
 ## 6. Decisiones abiertas
 
+0. **Pregunta principal.** De esto dependen las demás.
+   - **Recomendada: volver a la pregunta del 22 de diciembre**, con el foco en el cambio: cuándo se enciende
+     un clivaje, qué temas lo sostienen y, cuando pierde fuerza, si se debilita o se reorganiza. El acierto
+     entre desconocidos puede ser una medida, aunque los caminos de tres pasos dan la misma curva. El alza de
+     DerStandard ya está publicada. El aporte tiene que estar en la fecha, en las mismas personas y en temas
+     que no se usaron para entrenar, y en repetirlo donde no se haya mirado.
+   - Mantener el alcance como centro, sin el cruce. Los antecedentes de la sección 1 dejan poco margen.
+
+   En DerStandard ya no quedan períodos sin abrir, así que allí no puede haber una confirmación ciega. La
+   reserva de abril–diciembre de 2022 se abrió el 24 de diciembre en la rama `research/derstandard-2022`, y
+   el protocolo sobre 2013–2018 (`docs/research/derstandard-history.md`) no se ejecutó antes de ver estos
+   resultados.
 1. **Redes.** La propuesta es Chile como caso principal, Senado como réplica y
    ONU como contraste. La Corte Suprema queda opcional.
 2. **Capas principales de Chile.** Qué etiquetas por cita se pueden usar y
@@ -327,6 +397,6 @@ documentados, por lo que se deja para el final y solo si no retrasa el borrador.
    dan una matriz más rica pero menos pares por celda.
 6. **Publicación de agregados.** Acordar con quien provee los datos de Chile v5
    qué conteos y resultados pueden estar en un repositorio público.
-7. **Título.** Mantener el tentativo o nombrar los temas.
+7. **Título.** El nuevo, el de Martín o uno que nombre los temas.
    *Which Issues Carry a Political Cleavage? Tracking Structure and
    Evolution in Signed Multilayer Networks.*
