@@ -1,10 +1,17 @@
 # Clivajes en redes multiplex temporales con signo
 
-> **¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?**
+> **[¿Cuándo una división política constituye un clivaje?](research/cleavage.md)**
+>
+> ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
 
 **[Estado actual y siguiente experimento](research/status.md)** · Chile v5.
 La revisión temática y el control de persistencia en parejas nuevas pueden
 avanzar en paralelo con el procesamiento del corpus.
+
+**Avances sobre la definición.** La [auditoría de Chile](research/memory-audit/README.md)
+reproduce la transferencia a parejas nuevas. La [prueba de alcance](research/predictive-memory.md)
+distingue la ausencia de historia de pareja de la ausencia de vecinos compartidos.
+El [control de DerStandard](research/derstandard-memory.md) compara aceleración y salto.
 
 ## Preguntas centrales
 

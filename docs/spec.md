@@ -11,6 +11,22 @@ abiertas están al final y requieren acuerdo del equipo antes de mover archivos.
 
 ## 1. Pregunta principal
 
+**Reformulación propuesta tras los pilotos.** [¿Cuándo una división política
+constituye un clivaje?](research/cleavage.md) Un mismo nivel de polarización
+por capa admite conflictos cruzados, bandos persistentes o realineamiento.
+El propósito es identificarlos con una misma trayectoria de particiones.
+El título de trabajo propuesto es *From Polarization to Cleavage: Identifying
+Persistent Divisions Across Issues in Signed Networks*. Se conserva el título
+original arriba para discusión del equipo.
+
+[The Predictive Memory of Social Conflict](research/predictive-memory.md)
+queda como prueba de alcance. Su hipótesis exigente requiere utilidad
+incremental en parejas sin historial ni vecinos comunes con afiliaciones
+fechadas. No es requisito de existencia del clivaje. La reformulación es
+posterior a la evidencia disponible y no modifica el veredicto de esas pruebas.
+
+### Pregunta empírica
+
 **¿Cuándo los conflictos sobre distintos temas dividen a los mismos actores
 en los mismos dos bandos, qué temas sostienen esa división y cómo cambia en
 el tiempo?**
@@ -20,7 +36,7 @@ En inglés, para el paper:
 > *When do conflicts over different issues split the same actors into the same
 > two camps, which issues carry that split, and how does it change over time?*
 
-El título tiene dos palabras clave y cada una corresponde a una parte:
+El título original organiza las siguientes dimensiones.
 
 | Título | Pregunta | Qué se mide | Pregunta del roadmap |
 |---|---|---|---|
@@ -42,8 +58,9 @@ El título tiene dos palabras clave y cada una corresponde a una parte:
   - **Transversal**: tiene antagonismo propio pero no transfiere en ninguna dirección.
 - **RQ2 · Más allá de la coalición.** ¿El eje común es solo
   gobierno contra oposición? Comparar con la partición por coalición (Cl4)
-  y repetir RQ1 dentro de cada coalición. Un tema que organiza la división
-  dentro de un mismo bloque sostiene un clivaje propio.
+  y repetir RQ1 dentro de cada coalición. La transferencia dentro de un bloque
+  sugiere estructura adicional. Para llamarla clivaje hay que establecer
+  también antagonismo y persistencia.
 - **RQ3 · Evolución.** ¿Cambian los bandos, cambian los temas que los
   dividen o cambian ambos? Separar continuidad de posiciones en el panel
   común y cambio en la matriz T entre períodos (emergencia, persistencia,
@@ -94,8 +111,10 @@ Extender `topics.arrow` de [shared/schema.md](../shared/schema.md) con
 
 Las capas de Chile siguen este camino, y cada paso deja un archivo versionado:
 
-1. **Descubrir** temas con nombres enmascarados ([edge-topics.md](research/edge-topics.md)).
-2. **Validar** con dos lectores en 300 casos y medir kappa ([chile-topics.md](research/chile-topics.md#revisión-a-ciegas)).
+1. **Definir** las [capas de políticas públicas](research/policy-layers.md)
+   y usar el descubrimiento abierto como sensibilidad.
+2. **Validar** las cuatro capas principales con dos lectores en 220 casos y
+   medir kappa. Los 300 casos del diccionario corresponden a otra evaluación.
 3. **Congelar** las capas como `layer_version`, antes de estimar cualquier bando.
 4. **Construir** la red por capa y período, y recién entonces aplicar el análisis.
 
