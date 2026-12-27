@@ -1,0 +1,7 @@
+start,end,topic,pairs,can_flip,configurations,exact_p
+2014,2018,pension_afp,889,659,,
+2014,2018,seguridad,188,4,2.000000,0.500000
+2018,2022,pension_afp,523,215,,
+2018,2022,seguridad,418,163,,
+2014,2022,pension_afp,232,99,,
+2014,2022,seguridad,133,20,7.000000,0.428571

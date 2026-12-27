@@ -1,5 +1,11 @@
 # DerStandard · ¿Desde cuándo existe la división de 2019?
 
+> **Actualización de la reserva.** Según el informe paralelo del experimento 09,
+> el equipo abrió la reserva en otra rama el 24 de diciembre y ya examinó
+> 2013–2018 y abril–diciembre de 2022. Esta copia conserva el protocolo original.
+> Aquí no se reprodujeron esos análisis. Para confirmar hipótesis nuevas hacen
+> falta datos independientes. Véase la [lectura de 2015 y 2021](derstandard-memory.md).
+
 ## Protocolo fijado antes de calcular aciertos
 
 Escrito el 23 de diciembre de 2026. Complementa la [prueba de persistencia](derstandard-persistence.md),
@@ -90,10 +96,10 @@ aplican con su nulo, sus tasas y Holm aparte sobre 12 contrastes. Hablar de emer
 de reorganización exige además que los años anteriores al cambio den la misma lectura.
 Un único año distinto se informa como excepción.
 
-## Confirmación reservada · abril–diciembre de 2022
+## Plan original de confirmación · abril–diciembre de 2022
 
-La prueba de persistencia termina en enero–marzo de 2022. Los tres trimestres
-siguientes quedan **sin abrir** hasta que sus resultados estén escritos.
+La prueba de persistencia termina en enero–marzo de 2022. El plan original
+reservaba los tres trimestres siguientes hasta que se escribieran sus resultados.
 
 | 2022 | T2 | T3 | T4 |
 |---|---:|---:|---:|
@@ -117,9 +123,9 @@ Cualquier otro resultado se informa como no confirmado.
 - Los años comparten personas y no son réplicas independientes.
 - Las redacciones cambian. Un mismo tema puede cubrir asuntos distintos en 2013 y 2019.
 
-## Ejecución
+## Ejecución prevista al redactar el protocolo
 
-Pendiente. La pregunta 1 y la confirmación pueden reutilizar
-`scripts/derstandard_persistence.py` cambiando los trimestres evaluados. Falta programar
-los autores nuevos y el recorte de cobertura. Cualquier cambio posterior a este texto
-se anotará con su fecha y su motivo.
+El plan preveía reutilizar `scripts/derstandard_persistence.py` para la pregunta 1
+y la confirmación cambiando los trimestres evaluados. En ese momento faltaba
+programar el control con autores nuevos y el recorte de cobertura. Cualquier
+cambio posterior a este texto se anotará con su fecha y su motivo.

@@ -15,6 +15,11 @@ clivaje débil; de Cl1 a Cl3, un clivaje; las cuatro, un clivaje anclado. Este
 repo aplica la misma definición, con el mismo detector y los mismos nulos, a
 redes de otros campos. La política es el caso de calibración.
 
+La [propuesta para el manuscrito](research/cleavage.md) exige seguir una misma
+división entre pruebas. Distingue el anclaje de la [ganancia predictiva
+condicional](research/cleavage-memory.md). Los veredictos históricos de DF4
+y su código conservan las reglas que siguen.
+
 ## Cómo se corre
 
 ```bash
