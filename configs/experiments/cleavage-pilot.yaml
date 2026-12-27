@@ -1,0 +1,9 @@
+name: cleavage-pilot
+output: results/cleavage-pilot
+env:
+  PYTHONPATH: "python:."
+  OPENBLAS_NUM_THREADS: 1
+steps:
+  - python: scripts/studies/cleavage_pilot.py
+    name: scotus
+    args: ["{output}", "--seed", 271828, "--positions", 1000]
