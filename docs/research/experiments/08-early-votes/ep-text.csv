@@ -1,0 +1,33 @@
+dataset,scope,part,model,items,auc,gain,low,high,rho_aligned
+ep,seen,all,one axis,701,0.7962,-0.0028,-0.0149,0.0076,
+ep,seen,all,past,701,0.8013,0.0023,0.0018,0.0028,
+ep,seen,all,global,701,0.7990,0.0000,0.0000,0.0000,
+ep,seen,all,topic,701,0.8147,0.0157,-0.0049,0.0302,0.5352
+ep,seen,all,words,701,0.8264,0.0273,0.0169,0.0368,0.5816
+ep,seen,all,text,701,0.8301,0.0310,0.0214,0.0383,0.6032
+ep,seen,all,placebo,701,0.7993,0.0003,-0.0009,0.0019,-0.0623
+ep,seen,all,ceiling (half),701,0.8955,0.0979,,,
+ep,seen,novel,one axis,381,0.7824,0.0001,-0.0121,0.0119,
+ep,seen,novel,past,381,0.7851,0.0028,0.0022,0.0035,
+ep,seen,novel,global,381,0.7823,0.0000,0.0000,0.0000,
+ep,seen,novel,topic,381,0.7770,-0.0053,-0.0343,0.0196,0.2541
+ep,seen,novel,words,381,0.7874,0.0051,-0.0045,0.0140,0.2957
+ep,seen,novel,text,381,0.7916,0.0093,0.0020,0.0162,0.3290
+ep,seen,novel,placebo,381,0.7824,0.0002,-0.0006,0.0011,-0.0309
+ep,seen,novel,ceiling (half),381,0.8780,0.0961,,,
+ep,unseen,all,one axis,701,0.7626,0.0012,-0.0132,0.0148,
+ep,unseen,all,past,701,0.7631,0.0016,0.0010,0.0024,
+ep,unseen,all,global,701,0.7614,0.0000,0.0000,0.0000,
+ep,unseen,all,topic,701,0.7614,0.0000,0.0000,0.0000,-0.4498
+ep,unseen,all,words,701,0.7637,0.0023,-0.0063,0.0108,-0.1202
+ep,unseen,all,text,701,0.7627,0.0013,-0.0068,0.0104,0.1213
+ep,unseen,all,placebo,701,0.7615,0.0000,-0.0003,0.0005,-0.4501
+ep,unseen,all,ceiling (half),701,0.8674,0.1054,,,
+ep,unseen,novel,one axis,381,0.7636,-0.0033,-0.0142,0.0076,
+ep,unseen,novel,past,381,0.7691,0.0021,0.0013,0.0030,
+ep,unseen,novel,global,381,0.7669,0.0000,0.0000,0.0000,
+ep,unseen,novel,topic,381,0.7669,0.0000,0.0000,0.0000,-0.2147
+ep,unseen,novel,words,381,0.7617,-0.0052,-0.0140,0.0056,-0.0181
+ep,unseen,novel,text,381,0.7624,-0.0045,-0.0116,0.0051,0.0603
+ep,unseen,novel,placebo,381,0.7665,-0.0004,-0.0013,0.0003,-0.2168
+ep,unseen,novel,ceiling (half),381,0.8675,0.1005,,,
