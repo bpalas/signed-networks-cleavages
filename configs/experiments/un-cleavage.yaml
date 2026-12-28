@@ -1,0 +1,10 @@
+name: un-cleavage
+output: results/un-cleavage
+env:
+  PYTHONPATH: "python:."
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+steps:
+  - python: scripts/studies/un_cleavage.py
+    name: un
+    args: ["{output}", "--seed", 161803, "--positions", 4000]
