@@ -18,7 +18,9 @@ El [artículo principal](../spec.md) separa la medición del clivaje de las cons
 
 **Control de identificación, terminado.** El [estudio 13](../studies/identification/README.md) simuló divisiones conocidas con las máscaras reales. Solo la Corte cumple los límites de error y potencia. Los dos pares de la ONU que pasaron no deben usarse como evidencia principal.
 
-**Siguiente paso.** Completar la [definición propuesta](definition.md): medir la transversalidad con pocos votos por tema y fijar sus umbrales por simulación antes de abrir una reserva.
+**Definición, evaluada.** El [estudio 14](../studies/definition/README.md) mide si dos temas o períodos comparten división. Funciona en la Corte. En la ONU solo entre períodos.
+
+**Siguiente paso.** Fijar la regla de alcance y tratar votaciones encadenadas. Después, sellar un protocolo para la Corte de 1946–1994 y abrirla una sola vez.
 
 **G4.** El análisis temporal no justifica afirmar que la memoria mejora la predicción en general. Cualquier réplica debe evaluar orígenes completos, comparar con la media histórica y ajustar solo con resultados conocidos al corte. Hacen falta bloques suficientes para estimar incertidumbre por tiempo y actores con reajuste.
 

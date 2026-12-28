@@ -1,6 +1,6 @@
 # Definición de clivaje · propuesta
 
-**Estado.** Propuesta del 28 de diciembre de 2026, posterior a los pilotos y probada solo con votos simulados. No reemplaza todavía la [especificación](../spec.md).
+**Estado.** Propuesta del 28 de diciembre de 2026, posterior a los pilotos y evaluada con votos simulados sobre márgenes reales. No reemplaza todavía la [especificación](../spec.md).
 
 ## La idea
 
@@ -8,13 +8,13 @@ Un clivaje es **una misma división** que separa a las personas más de lo que e
 
 ## Objeto
 
-Para cada capa $a=(k,t)$, tema y período, sea $x$ la tabla de votos y $r$ su residuo frente a un modelo con un efecto por persona y otro por decisión. Sea $\mathcal N$ la distribución uniforme sobre las tablas con la misma participación y los mismos márgenes. El **exceso de coincidencia** de cada pareja es
+Para cada capa $a=(k,t)$, tema y período, sea $x$ la tabla de votos y $r$ su residuo frente a un modelo con un efecto por persona y otro por decisión. Sea $\mathcal N_a$ la distribución uniforme sobre las tablas con la misma participación y los mismos márgenes. El **exceso de coincidencia** de cada pareja es
 
 $$
-E_a(i,j)=\frac{\sum_e r_{ie}r_{je}-\mathbb E_{\mathcal N}\big[\sum_e r_{ie}r_{je}\big]}{I_a(i,j)},\qquad i\ne j,
+E_a(i,j)=\frac{\sum_e r_{ie}r_{je}-\mathbb E_{\mathcal N_a}\big[\sum_e r_{ie}r_{je}\big]}{V_a(i,j)},\qquad i\ne j,
 $$
 
-donde $I_a(i,j)$ es la información que aporta la capa sobre esa pareja. Con un peso común por pareja, $\langle A,B\rangle=\sum_{i<j}w_{ij}A_{ij}B_{ij}$. Entonces
+donde $V_a(i,j)$ es la varianza de esa suma en $\mathcal N_a$: cuánto puede moverse la pareja sin cambiar los márgenes. Al reunir varios temas o períodos se suman sus numeradores y sus varianzas, y **cada tabla conserva sus propios márgenes**. Si se juntaran antes, una tendencia a votar sí que cambia con el tema parecería una división. Con un peso común por pareja, $\langle A,B\rangle=\sum_{i<j}w_{ij}A_{ij}B_{ij}$. Entonces
 
 $$
 \varphi_a^2=\langle E_a,E_a\rangle \;\;\text{(fuerza)},\qquad
@@ -41,28 +41,25 @@ $S$ contiene al menos dos temas y dos períodos. El **anclaje** en grupos extern
 
 **Corolario, giro o cambio de peso.** Sean $u\perp w$. Si la historia mezcla las dos divisiones con pesos 80/20 y el futuro con 20/80, $\kappa=0{,}32/0{,}68\approx0{,}47$. Con un giro completo, $\kappa=0$. Sin cambio, $\kappa=1$.
 
-**Estimación sin ruido propio.** Las decisiones de cada capa se reparten al azar en dos mitades. $\varphi_a^2$ se estima multiplicando una mitad por la otra, nunca una por sí misma. Si las decisiones son independientes dados los márgenes, el valor esperado bajo $\mathcal N$ es cero. El cociente $\kappa$ no es insesgado en muestras finitas.
+**Estimación.** La fuerza se calcula multiplicando solo decisiones distintas, y se le resta su media en tablas con los mismos márgenes. Su valor p sale del lugar que ocupa la tabla observada entre 39 tablas de una cadena reversible en la que entra en una posición al azar. Es exacto si $\mathcal N_a$ es cierta, aunque la cadena se mezcle despacio. El cociente $\kappa$ no es insesgado y tiende a pasar de 1 con pocos votos.
 
-## Primera prueba
+**Regla.** Una fuerza está presente si $p\le0{,}05$, en lugar del umbral $\delta$ de la definición. Dos capas comparten división si $\kappa\ge\kappa_0=0{,}5$. Si falta alguna fuerza, la respuesta es indeterminado.
 
-[Código](../../scripts/studies/division_trial.py), [pruebas](../../tests/test_division_trial.py) y [resultados](../studies/definition/). Votos simulados con la participación y los márgenes reales. Mediana y rango del 10 al 90 % del parecido entre origen y período siguiente, en la Corte de 1999 con $\theta=4$ y 16 réplicas:
+## Evidencia
 
-| Caso | Teoría | Parecido nuevo | Memoria anterior |
-|---|---:|---:|---:|
-| Misma división | 1 | 1,00 (0,98 a 1,02) | 0,98 |
-| Cambio de peso | 0,47 | 0,47 (0,38 a 0,55) | 0,03 |
-| Giro | 0 | −0,06 (−0,12 a −0,03) | 0,01 |
-| Sin división | no existe | se abstiene en 16 de 16 | 0,18 |
+[Estudio 14](../studies/definition/README.md), con la regla fijada antes de evaluarla. [Código](../../python/signed_roles/division.py) y [pruebas](../../tests/test_division.py).
 
-La memoria anterior confunde el giro con el cambio de peso, y la nueva los separa. En 2011 el resultado es similar, con más dispersión en el cambio de peso (0,19 a 0,79).
+| | Transversalidad | Persistencia |
+|---|---|---|
+| **Corte** | Acierta en el 98 % de los casos decididos, y decide el 45 % | Acierta en más del 93 % y decide el 86 % o más |
+| **ONU** | No funciona: decide un 3 % o menos | Acierta en el 99 %, pero decide solo el 16 % de los giros |
 
-**En la ONU sirve a medias.** Con el origen 2004, el parecido da 0,97 si la división sigue igual y 0,05 si gira, pero se abstiene en 4 de 10 giros. La memoria anterior da 0,81 **incluso sin ninguna división**: allí un valor alto refleja los márgenes. Con el origen 2014 se abstiene en la mayoría de los casos.
+En los votos de la Corte ya explorados, los seis temas comparten una misma división en la historia que termina en 1999. En la que termina en 2011 ocurre lo mismo en todas las comparaciones que se pueden decidir.
 
-**Con votos reales ya explorados**, el parecido entre origen y período siguiente es 0,99 y 1,00 en la Corte, y 0,97 y 0,98 en la ONU. Es descriptivo.
+## Lo que falta
 
-## Lo que todavía no funciona
-
-- **Transversalidad.** Entre temas sueltos el parecido debería valer 1 y sale entre 0,57 y 0,84 en la Corte, y cerca de 0 en la ONU. Hay pocos votos por tema. Con la medida actual no se puede afirmar ni descartar la condición 2.
-- **Umbrales.** $\delta$ se tomó como el máximo de 16 simulaciones sin división (10 en la ONU). $\kappa_0$ no está fijado.
-- **Abstención desigual.** En la ONU se abstiene más ante un giro que ante una división estable, lo que puede sesgar las comparaciones.
-- **Dependencia.** Si las votaciones están encadenadas, las dos mitades comparten ruido y la fuerza se infla. Hay que repartir procedimientos o casos completos.
+- **Quiénes forman cada bando.** El código mide fuerza y parecido, pero aún no estima $z$ ni comprueba que haya coincidencia dentro de los bandos y rechazo entre ellos (condición 1).
+- **Dependencia.** Si las votaciones están encadenadas, la fuerza se infla. Hay que tomar el caso o el procedimiento completo como unidad.
+- **Más de dos bandos y solapes intermedios.** Solo se probaron dos bandos y divisiones casi ortogonales.
+- **El umbral 0,5** es una convención. Separa bien los casos extremos y deja pasar el 12 % de los cambios de peso 80/20.
+- **Alcance.** Falta la regla que convierte las comparaciones por pareja en un alcance $S$, con corrección por comparaciones múltiples.
