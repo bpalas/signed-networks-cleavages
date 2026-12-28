@@ -9,7 +9,16 @@ import numpy as np
 import pandas as pd
 from signed_roles.paths import ROOT
 
-from scripts.derstandard_persistence import EXTRA, LATER, ORIGIN, OUT, halves, load, prepare
+from scripts.derstandard_persistence import (
+    EXTRA,
+    LATER,
+    ORIGIN,
+    OUT,
+    RESERVED,
+    halves,
+    load,
+    prepare,
+)
 from scripts.derstandard_transfer import PAIRS
 from scripts.fetch_derstandard import table
 
@@ -34,7 +43,7 @@ def split_camps(quarter, drop=frozenset(), suffix=""):
         votes, out = load(quarter), {}
         votes = votes[~votes.article.isin(drop)]
         for p, pair in enumerate(PAIRS):
-            seed = [45, QUARTERS.index(quarter), p]
+            seed = [45, sorted([*QUARTERS, *RESERVED]).index(quarter), p]
             for h, z in enumerate(halves(votes[~votes.topic.isin(pair)], seed)):
                 out[f"{p}{h}"] = z
         pd.DataFrame(out).fillna(0).to_parquet(path)
@@ -94,14 +103,18 @@ def analyse(camps, rng, reps=1000):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-pandemic", action="store_true", help="post hoc sensitivity")
-    suffix = "-without-pandemic" if parser.parse_args().without_pandemic else ""
+    parser.add_argument("--reserved", action="store_true", help="add April-December 2022")
+    args = parser.parse_args()
+    suffix = "-without-pandemic" if args.without_pandemic else ""
+    period = "-2022" if args.reserved else ""
+    quarters = [*QUARTERS, *RESERVED] if args.reserved else QUARTERS
     drop = pandemic_articles() if suffix else frozenset()
     with ProcessPoolExecutor(2) as pool:
-        list(pool.map(prepare, QUARTERS))
+        list(pool.map(prepare, quarters))
     with ProcessPoolExecutor(3) as pool:
-        tables = list(pool.map(split_camps, QUARTERS, repeat(drop), repeat(suffix)))
+        tables = list(pool.map(split_camps, quarters, repeat(drop), repeat(suffix)))
     voters = sorted(set().union(*(t.index for t in tables)))
-    names = pd.Series(QUARTERS)
+    names = pd.Series(quarters)
     dates, pairs = [], []
     for p, pair in enumerate(PAIRS):
         x = [t[[f"{p}0", f"{p}1"]].reindex(voters, fill_value=0).to_numpy() for t in tables]
@@ -113,5 +126,7 @@ if __name__ == "__main__":
     docs = ROOT / "docs" / "research"
     for name, frames in (("breaks", dates), ("changes", pairs)):
         frame = pd.concat(frames, ignore_index=True)
-        frame.to_csv(docs / f"derstandard-{name}{suffix}.csv", index=False, float_format="%.6f")
+        frame.to_csv(
+            docs / f"derstandard-{name}{suffix}{period}.csv", index=False, float_format="%.6f"
+        )
         print(frame.to_string())

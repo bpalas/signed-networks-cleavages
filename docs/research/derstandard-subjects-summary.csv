@@ -1,0 +1,2 @@
+cases,subjects,strong,strong_subjects,strong_years,repeats,median_advantage,coherence_rho,coherence_low,coherence_high,negative_rho,negative_low,negative_high,anticipated
+243,63,82,38,9,True,0.073697,0.690911,0.568216,0.784375,0.339276,0.156279,0.521043,True

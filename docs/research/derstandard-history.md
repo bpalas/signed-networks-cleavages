@@ -3,8 +3,8 @@
 > **Actualización de la reserva.** Según el informe paralelo del experimento 09,
 > el equipo abrió la reserva en otra rama el 24 de diciembre y ya examinó
 > 2013–2018 y abril–diciembre de 2022. Esta copia conserva el protocolo original.
-> Aquí no se reprodujeron esos análisis. Para confirmar hipótesis nuevas hacen
-> falta datos independientes. Véase la [lectura de 2015 y 2021](derstandard-memory.md).
+> El [informe de 2022](derstandard-2022.md) trae esos resultados. Para confirmar
+> hipótesis nuevas hacen falta datos independientes. Véase la [lectura de 2015 y 2021](derstandard-memory.md).
 
 ## Protocolo fijado antes de calcular aciertos
 
@@ -125,6 +125,7 @@ Cualquier otro resultado se informa como no confirmado.
 
 ## Ejecución prevista al redactar el protocolo
 
+La confirmación se abrió el 24 de diciembre de 2026 y [se cumplió](derstandard-2022.md).
 El plan preveía reutilizar `scripts/derstandard_persistence.py` para la pregunta 1
 y la confirmación cambiando los trimestres evaluados. En ese momento faltaba
 programar el control con autores nuevos y el recorte de cobertura. Cualquier
