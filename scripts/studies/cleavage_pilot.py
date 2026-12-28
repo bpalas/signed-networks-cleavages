@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from signed_roles.geometry import Geometry, Unidentified, geometry, overlap
+from signed_roles.margins import margin_support
 from signed_roles.paths import DATA_RAW
 from signed_roles.sources import sha256
 
@@ -104,9 +105,9 @@ def fit(history, sources, split, end, seed, *, median_rates=False):
     return Forecast(actors, previous, current, disagreement, predictions)
 
 
-def score(forecast, target, seed, positions):
+def score(forecast, target, seed, positions, *, diagnostics=False):
     """Apply fixed predictions first. Test margins enter only the conditional reference."""
-    if positions < 2:
+    if positions is not None and positions < 2:
         raise ValueError("At least two positions required")
     x = matrix(target, forecast.actors)
     valid = (x == 1).any(axis=0) & (x == -1).any(axis=0) & (np.isfinite(x).sum(axis=0) >= 3)
@@ -121,6 +122,18 @@ def score(forecast, target, seed, positions):
     x = x[:, valid]
     a, b, _ = sensitivities(forecast.predictions, x)
     values = ((a + b) / 2).mean(axis=1)
+    if diagnostics:
+        row["switches"], row["unique_table"] = margin_support(x)
+        row["minority5"] = int((np.minimum((x == 1).sum(axis=0), (x == -1).sum(axis=0)) >= 5).sum())
+    if positions is None:
+        # Descriptive variants do not perform a second family of null tests.
+        return {
+            "cases": row["cases"],
+            "evaluated": row["evaluated"],
+            "ba": values[0],
+            "gain": values[0] - values[2:].mean(),
+            "status": "descriptive",
+        }
     draws, observed = path(forecast.predictions[:1], x, seed, size=positions)
     if not np.isfinite(draws).all() or not np.isclose(draws[observed, 0], values[0]):
         raise ValueError("Invalid path statistic")
@@ -133,6 +146,8 @@ def score(forecast, target, seed, positions):
         excess=values[0] - ref,
         gain=values[0] - values[2:].mean(),
     )
+    if diagnostics:
+        row["null_sd"] = draws.std()
     if np.ptp(draws) < 1e-12:
         row.update(status="immobile null")
     else:
@@ -140,9 +155,23 @@ def score(forecast, target, seed, positions):
     return row
 
 
-def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions, median_rates=False):
+def evaluate(
+    data,
+    areas=AREAS,
+    windows=WINDOWS,
+    *,
+    seed,
+    positions,
+    median_rates=False,
+    test_events=None,
+    diagnostics=False,
+):
     """One shared fit per pair, regardless of which future decisions are evaluable."""
     validate(data)
+    if positions is None:
+        raise ValueError("Primary evaluation requires a conditional test")
+    # An optional restriction on destination cases must never affect actor eligibility.
+    destinations = data if test_events is None else data[data.event.isin(test_events)]
     if len(areas) < 4 or len(set(areas)) != len(areas):
         raise ValueError("Need at least four distinct topics")
     rows = []
@@ -175,9 +204,18 @@ def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions, median_rate
                 gap=now.gap,
                 memory=overlap(fitted.previous, now),
             )
+            if diagnostics:
+                current = train[(train.year > split) & train.choice.notna()]
+                row.update(
+                    activity=current.actor.isin(fitted.actors).sum() / len(fitted.actors),
+                    coverage=len(fitted.actors) / current.actor.nunique(),
+                    small_share=min((z > 0).sum(), (z < 0).sum()) / np.count_nonzero(z),
+                )
             for j, name in enumerate(("a", "b")):
-                target = data[data.year.between(end + 1, finish) & (data.topic == pair[j])]
-                result = score(fitted, target, step + j + 1, positions)
+                target = destinations[
+                    destinations.year.between(end + 1, finish) & (destinations.topic == pair[j])
+                ]
+                result = score(fitted, target, step + j + 1, positions, diagnostics=diagnostics)
                 row.update({f"{name}_{k}": v for k, v in result.items()})
             row["min_gain"] = (
                 min(row["a_gain"], row["b_gain"])
