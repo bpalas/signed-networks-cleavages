@@ -1,0 +1,16 @@
+family,config,validation_auc,seconds
+logistic,features base,0.7047,0.0443
+logistic,features base+axis,0.7050,0.0173
+logistic,features base+clusters,0.7048,0.0192
+logistic,features base+layers,0.7185,0.0180
+logistic,features all,0.7194,0.0237
+forest,leaf 20,0.7108,0.3132
+forest,leaf 100,0.7028,0.2555
+xgboost,depth 3,0.7177,0.1166
+xgboost,depth 6,0.7087,0.2261
+xgboost,"depth 4, regularised",0.7175,0.2065
+xgboost,"depth 4, monotone",0.7156,0.1462
+network,16,0.7165,0.1972
+network,64-32,0.7101,0.4591
+network,"64-32, regularised",0.7183,0.4594
+network,32 tanh,0.7167,0.2153

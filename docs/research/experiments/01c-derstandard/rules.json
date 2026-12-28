@@ -1,0 +1,134 @@
+{
+ "covote": {
+  "A|zero": [
+   null,
+   0.0
+  ],
+  "A|selected": [
+   null,
+   0.0
+  ],
+  "B|zero": [
+   null,
+   0.0
+  ],
+  "B|selected": [
+   null,
+   0.0
+  ],
+  "C|zero": [
+   1.0,
+   0.0
+  ],
+  "C|selected": [
+   1.0,
+   0.0
+  ],
+  "D|zero": [
+   0.0,
+   0.0
+  ],
+  "D|selected": [
+   null,
+   0.0
+  ],
+  "E|zero": [
+   5,
+   0.0
+  ],
+  "E|selected": [
+   1,
+   0.17
+  ],
+  "F|zero": [
+   5,
+   0.0
+  ],
+  "F|selected": [
+   1,
+   0.03
+  ],
+  "G|zero": [
+   0.1,
+   0.0
+  ],
+  "G|selected": [
+   0.1,
+   0.0
+  ],
+  "H*|zero": [
+   null,
+   0.0
+  ],
+  "H*|selected": [
+   null,
+   0.0
+  ]
+ },
+ "voter_author": {
+  "A|zero": [
+   null,
+   0.0
+  ],
+  "A|selected": [
+   null,
+   0.0
+  ],
+  "B|zero": [
+   null,
+   0.0
+  ],
+  "B|selected": [
+   null,
+   0.15
+  ],
+  "C|zero": [
+   1.0,
+   0.0
+  ],
+  "C|selected": [
+   1.0,
+   0.0
+  ],
+  "D|zero": [
+   0.0,
+   0.0
+  ],
+  "D|selected": [
+   0.25,
+   0.0
+  ],
+  "E|zero": [
+   5,
+   0.0
+  ],
+  "E|selected": [
+   20,
+   -0.01
+  ],
+  "F|zero": [
+   5,
+   0.0
+  ],
+  "F|selected": [
+   20,
+   -0.05
+  ],
+  "G|zero": [
+   0.1,
+   0.0
+  ],
+  "G|selected": [
+   0.1,
+   0.0
+  ],
+  "H*|zero": [
+   null,
+   0.0
+  ],
+  "H*|selected": [
+   null,
+   0.0
+  ]
+ }
+}

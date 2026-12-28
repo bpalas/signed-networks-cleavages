@@ -1,0 +1,13 @@
+system,by,third,changes,value,kept
+derstandard,strength,low,14,0.1031,0.8231
+derstandard,strength,middle,13,0.1982,0.9019
+derstandard,strength,high,13,0.3227,0.9126
+derstandard,jump,low,14,1.0410,0.9059
+derstandard,jump,middle,13,1.1117,0.8610
+derstandard,jump,high,13,1.3278,0.8645
+senate,strength,low,33,0.2139,0.7921
+senate,strength,middle,33,0.3151,0.8926
+senate,strength,high,33,0.4774,0.9451
+senate,jump,low,33,1.0555,0.9270
+senate,jump,middle,33,1.2176,0.8892
+senate,jump,high,33,1.6664,0.8136

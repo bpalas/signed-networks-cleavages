@@ -1,0 +1,10 @@
+check,cases,value,low,high,result
+"control, strength",88,0.0227,,,holds
+"control, sides",88,1.0123,,,holds
+"control, weak divisions",88,-0.2488,-0.4051,-0.0611,holds
+1a strength changes,99,0.2525,0.1428,0.3608,holds
+1b sides stay,25,0.9008,0.8699,0.9332,holds
+2 weak divisions lose their sides,99,0.5303,0.2878,0.6902,holds
+3 sides wear at equal strength,32,0.0848,0.0433,0.1342,holds
+known shifts,4,-0.6461,0.0001,0.0001,holds
+answer,25,,,,the sides stay

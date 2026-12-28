@@ -1,0 +1,17 @@
+contrast,items,crossing,value,low,high
+"crossing, axes",432,0.3336,0.8427,0.8188,0.8690
+"crossing, unanimity",432,0.3336,0.5994,0.5584,0.6365
+"crossing, group",432,0.3336,0.8521,0.8247,0.8795
+"crossing, axes minus unanimity",432,0.3336,0.2433,0.2051,0.2901
+"crossing, axes minus group",432,0.3336,-0.0094,-0.0292,0.0108
+"crossing, chosen votes",432,0.3336,0.9040,0.8786,0.9279
+"crossing, chosen minus random",432,0.3336,0.0612,0.0340,0.0854
+"pairs, axes minus group",432,0.3336,0.0398,0.0309,0.0484
+"crossing, axes, divided items",151,0.4768,0.8733,0.8350,0.9123
+"crossing, unanimity, divided items",151,0.4768,0.5658,0.5213,0.6114
+"crossing, group, divided items",151,0.4768,0.9074,0.8769,0.9394
+"crossing, axes minus unanimity, divided items",151,0.4768,0.3075,0.2562,0.3660
+"crossing, axes minus group, divided items",151,0.4768,-0.0341,-0.0558,-0.0132
+"crossing, chosen votes, divided items",151,0.4768,0.9066,0.8718,0.9403
+"crossing, chosen minus random, divided items",151,0.4768,0.0333,-0.0014,0.0640
+"pairs, axes minus group, divided items",151,0.4768,0.0156,0.0068,0.0242

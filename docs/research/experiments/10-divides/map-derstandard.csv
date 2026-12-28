@@ -1,0 +1,361 @@
+system,kind,topic,people,from,to,articles_from,articles_to,strength_from,strength_to,factor,factor_low,factor_high,kept,kept_low,kept_high,sure,force,sides,cell
+derstandard,change,domestic,1000,2013-14,2014-15,10647,10439,0.2194,0.2395,1.0913,0.9063,1.3142,0.9100,0.8725,0.9475,False,unknown,stable,undetermined
+derstandard,change,domestic,1000,2013-14,2015-16,10647,11246,0.2194,0.3707,1.6890,1.4171,2.0131,0.6955,0.6543,0.7367,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2013-14,2016-17,10647,10602,0.2194,0.3289,1.4988,1.2516,1.7949,0.6767,0.6225,0.7308,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2013-14,2017-18,10647,10059,0.2194,0.3440,1.5674,1.3086,1.8773,0.6597,0.6085,0.7108,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2013-14,2018-19,10647,9041,0.2194,0.3439,1.5669,1.3222,1.8570,0.6176,0.5578,0.6774,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2013-14,2019-20,10647,6613,0.2194,0.2696,1.2285,1.0397,1.4516,0.6313,0.5762,0.6864,True,unknown,changes,undetermined
+derstandard,change,domestic,1000,2013-14,2020-21,10647,6104,0.2194,0.2516,1.1465,0.9428,1.3942,0.5759,0.5254,0.6263,False,unknown,changes,undetermined
+derstandard,change,domestic,1000,2013-14,2021-22,10647,5897,0.2194,0.1942,0.8850,0.7330,1.0684,0.4761,0.4161,0.5360,False,unknown,changes,undetermined
+derstandard,change,domestic,1000,2014-15,2015-16,10439,11246,0.2395,0.3707,1.5477,1.3014,1.8406,0.8575,0.7971,0.9179,True,changes,unknown,undetermined
+derstandard,change,domestic,1000,2014-15,2016-17,10439,10602,0.2395,0.3289,1.3734,1.1592,1.6272,0.8094,0.7528,0.8660,True,unknown,unknown,undetermined
+derstandard,change,domestic,1000,2014-15,2017-18,10439,10059,0.2395,0.3440,1.4362,1.2059,1.7104,0.7600,0.7009,0.8191,True,unknown,unknown,undetermined
+derstandard,change,domestic,1000,2014-15,2018-19,10439,9041,0.2395,0.3439,1.4358,1.2084,1.7060,0.7150,0.6500,0.7800,True,unknown,changes,undetermined
+derstandard,change,domestic,1000,2014-15,2019-20,10439,6613,0.2395,0.2696,1.1257,0.9318,1.3599,0.7112,0.6562,0.7662,False,unknown,changes,undetermined
+derstandard,change,domestic,1000,2014-15,2020-21,10439,6104,0.2395,0.2516,1.0505,0.8807,1.2530,0.6517,0.6023,0.7010,False,unknown,changes,undetermined
+derstandard,change,domestic,1000,2014-15,2021-22,10439,5897,0.2395,0.1942,0.8109,0.6702,0.9812,0.5174,0.4464,0.5885,True,unknown,changes,undetermined
+derstandard,change,domestic,1000,2015-16,2016-17,11246,10602,0.3707,0.3289,0.8874,0.7650,1.0294,0.9478,0.9291,0.9665,False,unknown,stable,undetermined
+derstandard,change,domestic,1000,2015-16,2017-18,11246,10059,0.3707,0.3440,0.9280,0.7971,1.0803,0.8599,0.8199,0.8998,False,unknown,stable,undetermined
+derstandard,change,domestic,1000,2015-16,2018-19,11246,9041,0.3707,0.3439,0.9277,0.7973,1.0794,0.8296,0.7971,0.8620,False,unknown,unknown,undetermined
+derstandard,change,domestic,1000,2015-16,2019-20,11246,6613,0.3707,0.2696,0.7274,0.6186,0.8552,0.7794,0.7432,0.8155,True,unknown,unknown,undetermined
+derstandard,change,domestic,1000,2015-16,2020-21,11246,6104,0.3707,0.2516,0.6788,0.5654,0.8149,0.7156,0.6832,0.7481,True,unknown,changes,undetermined
+derstandard,change,domestic,1000,2015-16,2021-22,11246,5897,0.3707,0.1942,0.5239,0.4328,0.6343,0.5280,0.4534,0.6026,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2016-17,2017-18,10602,10059,0.3289,0.3440,1.0457,0.9023,1.2119,0.9507,0.9340,0.9675,False,stable,stable,persistence
+derstandard,change,domestic,1000,2016-17,2018-19,10602,9041,0.3289,0.3439,1.0454,0.9029,1.2105,0.9213,0.9047,0.9380,False,stable,stable,persistence
+derstandard,change,domestic,1000,2016-17,2019-20,10602,6613,0.3289,0.2696,0.8197,0.6996,0.9603,0.8717,0.8407,0.9026,True,unknown,stable,undetermined
+derstandard,change,domestic,1000,2016-17,2020-21,10602,6104,0.3289,0.2516,0.7649,0.6380,0.9170,0.8049,0.7782,0.8316,True,unknown,unknown,undetermined
+derstandard,change,domestic,1000,2016-17,2021-22,10602,5897,0.3289,0.1942,0.5904,0.4843,0.7199,0.5985,0.5109,0.6860,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2017-18,2018-19,10059,9041,0.3440,0.3439,0.9997,0.8660,1.1541,0.9734,0.9638,0.9831,False,stable,stable,persistence
+derstandard,change,domestic,1000,2017-18,2019-20,10059,6613,0.3440,0.2696,0.7838,0.6749,0.9103,0.9265,0.9042,0.9488,True,unknown,stable,undetermined
+derstandard,change,domestic,1000,2017-18,2020-21,10059,6104,0.3440,0.2516,0.7315,0.6178,0.8661,0.8528,0.8247,0.8808,True,unknown,stable,undetermined
+derstandard,change,domestic,1000,2017-18,2021-22,10059,5897,0.3440,0.1942,0.5646,0.4643,0.6866,0.6306,0.5464,0.7148,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2018-19,2019-20,9041,6613,0.3439,0.2696,0.7840,0.6724,0.9141,0.9580,0.9448,0.9711,True,unknown,stable,undetermined
+derstandard,change,domestic,1000,2018-19,2020-21,9041,6104,0.3439,0.2516,0.7317,0.6111,0.8760,0.8828,0.8516,0.9140,True,unknown,stable,undetermined
+derstandard,change,domestic,1000,2018-19,2021-22,9041,5897,0.3439,0.1942,0.5648,0.4672,0.6828,0.6527,0.5624,0.7430,True,changes,changes,joint transformation
+derstandard,change,domestic,1000,2019-20,2020-21,6613,6104,0.2696,0.2516,0.9332,0.7857,1.1085,0.9437,0.9188,0.9686,False,unknown,stable,undetermined
+derstandard,change,domestic,1000,2019-20,2021-22,6613,5897,0.2696,0.1942,0.7204,0.5970,0.8692,0.7437,0.6503,0.8371,True,unknown,unknown,undetermined
+derstandard,change,domestic,1000,2020-21,2021-22,6104,5897,0.2516,0.1942,0.7719,0.6310,0.9442,0.8516,0.7807,0.9226,True,unknown,unknown,undetermined
+derstandard,change,international,1000,2013-14,2014-15,5780,6262,0.3759,0.3245,0.8633,0.7155,1.0416,0.9644,0.9199,1.0088,False,unknown,stable,undetermined
+derstandard,change,international,1000,2013-14,2015-16,5780,6448,0.3759,0.2998,0.7978,0.6618,0.9617,0.7003,0.6116,0.7890,True,unknown,changes,undetermined
+derstandard,change,international,1000,2013-14,2016-17,5780,7139,0.3759,0.3198,0.8508,0.6979,1.0373,0.6095,0.5176,0.7015,False,unknown,changes,undetermined
+derstandard,change,international,1000,2013-14,2017-18,5780,6361,0.3759,0.3396,0.9035,0.7474,1.0921,0.5573,0.4550,0.6596,False,unknown,changes,undetermined
+derstandard,change,international,1000,2013-14,2018-19,5780,5780,0.3759,0.3154,0.8392,0.6627,1.0627,0.5048,0.4064,0.6031,False,unknown,changes,undetermined
+derstandard,change,international,1000,2013-14,2019-20,5780,4400,0.3759,0.2577,0.6858,0.5440,0.8644,0.4911,0.3556,0.6266,True,unknown,changes,undetermined
+derstandard,change,international,1000,2013-14,2020-21,5780,4848,0.3759,0.2778,0.7392,0.5928,0.9218,0.4464,0.3524,0.5405,True,unknown,changes,undetermined
+derstandard,change,international,1000,2013-14,2021-22,5780,4564,0.3759,0.2407,0.6403,0.5312,0.7718,0.6757,0.5783,0.7731,True,changes,changes,joint transformation
+derstandard,change,international,1000,2014-15,2015-16,6262,6448,0.3245,0.2998,0.9241,0.7774,1.0984,0.7860,0.7142,0.8579,False,unknown,unknown,undetermined
+derstandard,change,international,1000,2014-15,2016-17,6262,7139,0.3245,0.3198,0.9856,0.8252,1.1771,0.6737,0.5874,0.7600,False,stable,changes,realignment
+derstandard,change,international,1000,2014-15,2017-18,6262,6361,0.3245,0.3396,1.0465,0.8733,1.2540,0.6346,0.5444,0.7248,False,unknown,changes,undetermined
+derstandard,change,international,1000,2014-15,2018-19,6262,5780,0.3245,0.3154,0.9721,0.7775,1.2154,0.5927,0.4891,0.6964,False,unknown,changes,undetermined
+derstandard,change,international,1000,2014-15,2019-20,6262,4400,0.3245,0.2577,0.7943,0.6357,0.9925,0.5803,0.4455,0.7152,True,unknown,changes,undetermined
+derstandard,change,international,1000,2014-15,2020-21,6262,4848,0.3245,0.2778,0.8562,0.6966,1.0524,0.5292,0.4400,0.6183,False,unknown,changes,undetermined
+derstandard,change,international,1000,2014-15,2021-22,6262,4564,0.3245,0.2407,0.7417,0.6129,0.8974,0.7060,0.6296,0.7824,True,unknown,changes,undetermined
+derstandard,change,international,1000,2015-16,2016-17,6448,7139,0.2998,0.3198,1.0666,0.9032,1.2594,0.9483,0.9287,0.9679,False,unknown,stable,undetermined
+derstandard,change,international,1000,2015-16,2017-18,6448,6361,0.2998,0.3396,1.1325,0.9599,1.3362,0.8854,0.8458,0.9250,False,unknown,stable,undetermined
+derstandard,change,international,1000,2015-16,2018-19,6448,5780,0.2998,0.3154,1.0520,0.8533,1.2970,0.8621,0.8268,0.8975,False,unknown,stable,undetermined
+derstandard,change,international,1000,2015-16,2019-20,6448,4400,0.2998,0.2577,0.8596,0.7006,1.0547,0.8034,0.7346,0.8722,False,unknown,unknown,undetermined
+derstandard,change,international,1000,2015-16,2020-21,6448,4848,0.2998,0.2778,0.9266,0.7710,1.1136,0.7416,0.6882,0.7950,False,unknown,changes,undetermined
+derstandard,change,international,1000,2015-16,2021-22,6448,4564,0.2998,0.2407,0.8026,0.6770,0.9515,0.7369,0.6478,0.8260,True,unknown,unknown,undetermined
+derstandard,change,international,1000,2016-17,2017-18,7139,6361,0.3198,0.3396,1.0618,0.8958,1.2587,0.9307,0.9045,0.9569,False,unknown,stable,undetermined
+derstandard,change,international,1000,2016-17,2018-19,7139,5780,0.3198,0.3154,0.9864,0.8202,1.1862,0.9162,0.8909,0.9415,False,stable,stable,persistence
+derstandard,change,international,1000,2016-17,2019-20,7139,4400,0.3198,0.2577,0.8060,0.6564,0.9896,0.8403,0.8066,0.8740,True,unknown,stable,undetermined
+derstandard,change,international,1000,2016-17,2020-21,7139,4848,0.3198,0.2778,0.8688,0.7259,1.0397,0.8070,0.7707,0.8433,False,unknown,unknown,undetermined
+derstandard,change,international,1000,2016-17,2021-22,7139,4564,0.3198,0.2407,0.7525,0.6275,0.9025,0.7571,0.6635,0.8507,True,unknown,unknown,undetermined
+derstandard,change,international,1000,2017-18,2018-19,6361,5780,0.3396,0.3154,0.9289,0.7550,1.1429,0.9868,0.9618,1.0118,False,unknown,stable,undetermined
+derstandard,change,international,1000,2017-18,2019-20,6361,4400,0.3396,0.2577,0.7590,0.6172,0.9335,0.9303,0.9036,0.9570,True,unknown,stable,undetermined
+derstandard,change,international,1000,2017-18,2020-21,6361,4848,0.3396,0.2778,0.8182,0.6831,0.9799,0.8987,0.8677,0.9296,True,unknown,stable,undetermined
+derstandard,change,international,1000,2017-18,2021-22,6361,4564,0.3396,0.2407,0.7087,0.5929,0.8472,0.7804,0.6622,0.8987,True,unknown,unknown,undetermined
+derstandard,change,international,1000,2018-19,2019-20,5780,4400,0.3154,0.2577,0.8171,0.6593,1.0128,0.9629,0.9452,0.9805,False,unknown,stable,undetermined
+derstandard,change,international,1000,2018-19,2020-21,5780,4848,0.3154,0.2778,0.8808,0.7294,1.0636,0.9278,0.9041,0.9515,False,unknown,stable,undetermined
+derstandard,change,international,1000,2018-19,2021-22,5780,4564,0.3154,0.2407,0.7630,0.6114,0.9522,0.7732,0.6563,0.8900,True,unknown,unknown,undetermined
+derstandard,change,international,1000,2019-20,2020-21,4400,4848,0.2577,0.2778,1.0779,0.8832,1.3155,0.9488,0.9235,0.9741,False,unknown,stable,undetermined
+derstandard,change,international,1000,2019-20,2021-22,4400,4564,0.2577,0.2407,0.9337,0.7521,1.1591,0.7911,0.6361,0.9461,False,unknown,unknown,undetermined
+derstandard,change,international,1000,2020-21,2021-22,4848,4564,0.2778,0.2407,0.8662,0.7156,1.0486,0.8196,0.6939,0.9453,False,unknown,unknown,undetermined
+derstandard,change,economy,1000,2013-14,2014-15,4885,5528,0.1667,0.2851,1.7107,1.3057,2.2414,0.7730,0.6774,0.8687,True,changes,unknown,undetermined
+derstandard,change,economy,1000,2013-14,2015-16,4885,5543,0.1667,0.1973,1.1838,0.9461,1.4811,0.7635,0.6357,0.8914,False,unknown,unknown,undetermined
+derstandard,change,economy,1000,2013-14,2016-17,4885,5602,0.1667,0.2051,1.2308,0.9692,1.5629,0.7018,0.5761,0.8275,False,unknown,unknown,undetermined
+derstandard,change,economy,1000,2013-14,2017-18,4885,5007,0.1667,0.1982,1.1893,0.9390,1.5065,0.6257,0.4656,0.7859,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2013-14,2018-19,4885,4442,0.1667,0.2051,1.2305,0.9185,1.6485,0.5403,0.4177,0.6629,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2013-14,2019-20,4885,3312,0.1667,0.1947,1.1680,0.8914,1.5303,0.5418,0.4171,0.6666,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2013-14,2020-21,4885,2875,0.1667,0.1631,0.9788,0.7339,1.3055,0.5257,0.4055,0.6460,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2013-14,2021-22,4885,2618,0.1667,0.1637,0.9819,0.7496,1.2860,0.5038,0.3699,0.6378,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2014-15,2015-16,5528,5543,0.2851,0.1973,0.6920,0.5232,0.9152,0.6920,0.5912,0.7928,True,unknown,changes,undetermined
+derstandard,change,economy,1000,2014-15,2016-17,5528,5602,0.2851,0.2051,0.7194,0.5428,0.9535,0.6122,0.5212,0.7032,True,unknown,changes,undetermined
+derstandard,change,economy,1000,2014-15,2017-18,5528,5007,0.2851,0.1982,0.6952,0.5105,0.9468,0.5525,0.4655,0.6394,True,unknown,changes,undetermined
+derstandard,change,economy,1000,2014-15,2018-19,5528,4442,0.2851,0.2051,0.7193,0.5076,1.0193,0.4794,0.3992,0.5597,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2014-15,2019-20,5528,3312,0.2851,0.1947,0.6827,0.4860,0.9591,0.4703,0.3962,0.5445,True,unknown,changes,undetermined
+derstandard,change,economy,1000,2014-15,2020-21,5528,2875,0.2851,0.1631,0.5722,0.4109,0.7968,0.4317,0.3668,0.4965,True,changes,changes,joint transformation
+derstandard,change,economy,1000,2014-15,2021-22,5528,2618,0.2851,0.1637,0.5739,0.4234,0.7779,0.3737,0.2866,0.4608,True,changes,changes,joint transformation
+derstandard,change,economy,1000,2015-16,2016-17,5543,5602,0.1973,0.2051,1.0397,0.8768,1.2329,0.9579,0.9252,0.9906,False,stable,stable,persistence
+derstandard,change,economy,1000,2015-16,2017-18,5543,5007,0.1973,0.1982,1.0047,0.8237,1.2256,0.8334,0.7665,0.9003,False,stable,unknown,undetermined
+derstandard,change,economy,1000,2015-16,2018-19,5543,4442,0.1973,0.2051,1.0395,0.8452,1.2784,0.7698,0.7058,0.8338,False,unknown,unknown,undetermined
+derstandard,change,economy,1000,2015-16,2019-20,5543,3312,0.1973,0.1947,0.9866,0.8187,1.1891,0.7222,0.6367,0.8077,False,stable,unknown,undetermined
+derstandard,change,economy,1000,2015-16,2020-21,5543,2875,0.1973,0.1631,0.8269,0.6747,1.0133,0.6331,0.5439,0.7223,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2015-16,2021-22,5543,2618,0.1973,0.1637,0.8294,0.6796,1.0123,0.5961,0.4705,0.7217,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2016-17,2017-18,5602,5007,0.2051,0.1982,0.9663,0.8108,1.1517,0.8926,0.8362,0.9491,False,stable,stable,persistence
+derstandard,change,economy,1000,2016-17,2018-19,5602,4442,0.2051,0.2051,0.9998,0.8329,1.2002,0.8575,0.8186,0.8964,False,stable,stable,persistence
+derstandard,change,economy,1000,2016-17,2019-20,5602,3312,0.2051,0.1947,0.9490,0.8048,1.1190,0.8108,0.7633,0.8583,False,stable,unknown,undetermined
+derstandard,change,economy,1000,2016-17,2020-21,5602,2875,0.2051,0.1631,0.7953,0.6511,0.9714,0.7133,0.6381,0.7885,True,unknown,changes,undetermined
+derstandard,change,economy,1000,2016-17,2021-22,5602,2618,0.2051,0.1637,0.7978,0.6644,0.9579,0.6428,0.5281,0.7575,True,unknown,changes,undetermined
+derstandard,change,economy,1000,2017-18,2018-19,5007,4442,0.1982,0.2051,1.0346,0.8412,1.2725,0.9721,0.9453,0.9989,False,unknown,stable,undetermined
+derstandard,change,economy,1000,2017-18,2019-20,5007,3312,0.1982,0.1947,0.9820,0.7979,1.2086,0.8899,0.8379,0.9418,False,unknown,stable,undetermined
+derstandard,change,economy,1000,2017-18,2020-21,5007,2875,0.1982,0.1631,0.8230,0.6736,1.0055,0.7575,0.6766,0.8383,False,unknown,unknown,undetermined
+derstandard,change,economy,1000,2017-18,2021-22,5007,2618,0.1982,0.1637,0.8256,0.6657,1.0238,0.6099,0.4920,0.7279,False,unknown,changes,undetermined
+derstandard,change,economy,1000,2018-19,2019-20,4442,3312,0.2051,0.1947,0.9492,0.7866,1.1454,0.9387,0.9001,0.9773,False,unknown,stable,undetermined
+derstandard,change,economy,1000,2018-19,2020-21,4442,2875,0.2051,0.1631,0.7955,0.6318,1.0016,0.7861,0.7383,0.8339,False,unknown,unknown,undetermined
+derstandard,change,economy,1000,2018-19,2021-22,4442,2618,0.2051,0.1637,0.7980,0.6400,0.9948,0.6632,0.5633,0.7631,True,unknown,changes,undetermined
+derstandard,change,economy,1000,2019-20,2020-21,3312,2875,0.1947,0.1631,0.8381,0.6769,1.0375,0.9018,0.8642,0.9395,False,unknown,stable,undetermined
+derstandard,change,economy,1000,2019-20,2021-22,3312,2618,0.1947,0.1637,0.8407,0.6850,1.0318,0.7864,0.6790,0.8937,False,unknown,unknown,undetermined
+derstandard,change,economy,1000,2020-21,2021-22,2875,2618,0.1631,0.1637,1.0031,0.8141,1.2360,0.8931,0.8109,0.9753,False,stable,stable,persistence
+derstandard,change,sport,1000,2013-14,2014-15,5069,5012,0.1163,0.1115,0.9587,0.7579,1.2128,0.8872,0.7822,0.9922,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2013-14,2015-16,5069,5363,0.1163,0.0934,0.8032,0.6456,0.9992,0.7766,0.6140,0.9393,True,unknown,unknown,undetermined
+derstandard,change,sport,1000,2013-14,2016-17,5069,5384,0.1163,0.1034,0.8893,0.7263,1.0888,0.7107,0.5229,0.8985,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2013-14,2017-18,5069,5548,0.1163,0.0916,0.7873,0.6290,0.9853,0.5861,0.4086,0.7637,True,unknown,changes,undetermined
+derstandard,change,sport,1000,2013-14,2018-19,5069,5000,0.1163,0.0969,0.8334,0.6288,1.1045,0.5214,0.3307,0.7121,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2013-14,2019-20,5069,4386,0.1163,0.0974,0.8374,0.6600,1.0625,0.5753,0.4279,0.7226,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2013-14,2020-21,5069,5241,0.1163,0.0850,0.7308,0.5659,0.9438,0.3852,0.2383,0.5320,True,unknown,changes,undetermined
+derstandard,change,sport,1000,2013-14,2021-22,5069,4847,0.1163,0.0979,0.8418,0.6783,1.0445,0.3217,0.1999,0.4435,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2014-15,2015-16,5012,5363,0.1115,0.0934,0.8378,0.6740,1.0414,0.8754,0.7459,1.0049,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2014-15,2016-17,5012,5384,0.1115,0.1034,0.9276,0.7299,1.1788,0.7537,0.6050,0.9024,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2014-15,2017-18,5012,5548,0.1115,0.0916,0.8212,0.6063,1.1122,0.6304,0.4549,0.8058,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2014-15,2018-19,5012,5000,0.1115,0.0969,0.8693,0.6186,1.2216,0.5611,0.3896,0.7326,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2014-15,2019-20,5012,4386,0.1115,0.0974,0.8735,0.6398,1.1925,0.5490,0.3947,0.7034,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2014-15,2020-21,5012,5241,0.1115,0.0850,0.7623,0.5657,1.0272,0.4081,0.2273,0.5889,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2014-15,2021-22,5012,4847,0.1115,0.0979,0.8780,0.6514,1.1835,0.3104,0.1816,0.4393,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2015-16,2016-17,5363,5384,0.0934,0.1034,1.1072,0.8854,1.3846,0.8304,0.6528,1.0079,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2015-16,2017-18,5363,5548,0.0934,0.0916,0.9802,0.7633,1.2588,0.7637,0.6183,0.9090,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2015-16,2018-19,5363,5000,0.0934,0.0969,1.0376,0.7712,1.3960,0.6428,0.4782,0.8074,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2015-16,2019-20,5363,4386,0.0934,0.0974,1.0427,0.7985,1.3615,0.6255,0.5259,0.7251,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2015-16,2020-21,5363,5241,0.0934,0.0850,0.9099,0.6763,1.2243,0.4766,0.3154,0.6377,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2015-16,2021-22,5363,4847,0.0934,0.0979,1.0481,0.7855,1.3984,0.3772,0.2751,0.4794,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2016-17,2017-18,5384,5548,0.1034,0.0916,0.8853,0.6900,1.1358,0.7792,0.6375,0.9208,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2016-17,2018-19,5384,5000,0.1034,0.0969,0.9372,0.7123,1.2329,0.8271,0.6795,0.9748,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2016-17,2019-20,5384,4386,0.1034,0.0974,0.9417,0.7104,1.2483,0.7209,0.5889,0.8530,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2016-17,2020-21,5384,5241,0.1034,0.0850,0.8218,0.6081,1.1106,0.4676,0.2603,0.6750,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2016-17,2021-22,5384,4847,0.1034,0.0979,0.9466,0.7373,1.2152,0.4008,0.2685,0.5331,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2017-18,2018-19,5548,5000,0.0916,0.0969,1.0586,0.7934,1.4124,0.9065,0.8268,0.9862,False,unknown,stable,undetermined
+derstandard,change,sport,1000,2017-18,2019-20,5548,4386,0.0916,0.0974,1.0637,0.8008,1.4130,0.8119,0.6878,0.9360,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2017-18,2020-21,5548,5241,0.0916,0.0850,0.9283,0.6655,1.2948,0.6431,0.4954,0.7908,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2017-18,2021-22,5548,4847,0.0916,0.0979,1.0692,0.7877,1.4514,0.4326,0.3057,0.5594,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2018-19,2019-20,5000,4386,0.0969,0.0974,1.0049,0.7435,1.3582,0.8053,0.7045,0.9061,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2018-19,2020-21,5000,5241,0.0969,0.0850,0.8769,0.5949,1.2927,0.6692,0.4826,0.8557,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2018-19,2021-22,5000,4847,0.0969,0.0979,1.0101,0.7354,1.3872,0.4769,0.3452,0.6087,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2019-20,2020-21,4386,5241,0.0974,0.0850,0.8727,0.6379,1.1939,0.7679,0.6132,0.9227,False,unknown,unknown,undetermined
+derstandard,change,sport,1000,2019-20,2021-22,4386,4847,0.0974,0.0979,1.0052,0.7666,1.3181,0.5639,0.4236,0.7042,False,unknown,changes,undetermined
+derstandard,change,sport,1000,2020-21,2021-22,5241,4847,0.0850,0.0979,1.1518,0.8335,1.5917,0.5882,0.4057,0.7707,False,unknown,changes,undetermined
+derstandard,change,web,1000,2013-14,2014-15,6491,6498,0.1229,0.0959,0.7803,0.5531,1.1008,0.7881,0.5257,1.0504,False,unknown,unknown,undetermined
+derstandard,change,web,1000,2013-14,2015-16,6491,6150,0.1229,0.1352,1.0999,0.7894,1.5326,0.4055,0.3014,0.5095,False,unknown,changes,undetermined
+derstandard,change,web,1000,2013-14,2016-17,6491,5924,0.1229,0.1432,1.1647,0.8665,1.5655,0.3593,0.2670,0.4516,False,unknown,changes,undetermined
+derstandard,change,web,1000,2013-14,2017-18,6491,5948,0.1229,0.1158,0.9416,0.6836,1.2969,0.2951,0.1713,0.4190,False,unknown,changes,undetermined
+derstandard,change,web,1000,2013-14,2018-19,6491,5567,0.1229,0.1044,0.8495,0.6119,1.1794,0.2414,0.1618,0.3209,False,unknown,changes,undetermined
+derstandard,change,web,1000,2013-14,2019-20,6491,4922,0.1229,0.1178,0.9585,0.6751,1.3610,0.2325,0.1558,0.3093,False,unknown,changes,undetermined
+derstandard,change,web,1000,2013-14,2020-21,6491,4504,0.1229,0.0914,0.7432,0.5529,0.9991,0.2815,0.1701,0.3929,True,unknown,changes,undetermined
+derstandard,change,web,1000,2013-14,2021-22,6491,3496,0.1229,0.0855,0.6953,0.5142,0.9400,0.2600,0.1318,0.3881,True,unknown,changes,undetermined
+derstandard,change,web,1000,2014-15,2015-16,6498,6150,0.0959,0.1352,1.4097,1.0685,1.8598,0.8077,0.5335,1.0819,True,unknown,unknown,undetermined
+derstandard,change,web,1000,2014-15,2016-17,6498,5924,0.0959,0.1432,1.4927,1.1596,1.9215,0.7168,0.5449,0.8886,True,unknown,unknown,undetermined
+derstandard,change,web,1000,2014-15,2017-18,6498,5948,0.0959,0.1158,1.2068,0.9184,1.5856,0.6503,0.4442,0.8563,False,unknown,unknown,undetermined
+derstandard,change,web,1000,2014-15,2018-19,6498,5567,0.0959,0.1044,1.0887,0.8026,1.4769,0.6083,0.3949,0.8218,False,unknown,unknown,undetermined
+derstandard,change,web,1000,2014-15,2019-20,6498,4922,0.0959,0.1178,1.2285,0.9169,1.6459,0.5124,0.3335,0.6914,False,unknown,changes,undetermined
+derstandard,change,web,1000,2014-15,2020-21,6498,4504,0.0959,0.0914,0.9525,0.7392,1.2274,0.4832,0.3848,0.5816,False,unknown,changes,undetermined
+derstandard,change,web,1000,2014-15,2021-22,6498,3496,0.0959,0.0855,0.8911,0.6657,1.1927,0.3386,0.2154,0.4617,False,unknown,changes,undetermined
+derstandard,change,web,1000,2015-16,2016-17,6150,5924,0.1352,0.1432,1.0589,0.8691,1.2902,0.8913,0.8084,0.9743,False,unknown,stable,undetermined
+derstandard,change,web,1000,2015-16,2017-18,6150,5948,0.1352,0.1158,0.8561,0.6908,1.0609,0.8270,0.7569,0.8971,False,unknown,unknown,undetermined
+derstandard,change,web,1000,2015-16,2018-19,6150,5567,0.1352,0.1044,0.7723,0.6299,0.9470,0.7522,0.6747,0.8298,True,unknown,unknown,undetermined
+derstandard,change,web,1000,2015-16,2019-20,6150,4922,0.1352,0.1178,0.8715,0.6917,1.0980,0.6733,0.5770,0.7696,False,unknown,changes,undetermined
+derstandard,change,web,1000,2015-16,2020-21,6150,4504,0.1352,0.0914,0.6757,0.5451,0.8376,0.5099,0.3887,0.6311,True,unknown,changes,undetermined
+derstandard,change,web,1000,2015-16,2021-22,6150,3496,0.1352,0.0855,0.6321,0.4771,0.8375,0.3352,0.2074,0.4630,True,unknown,changes,undetermined
+derstandard,change,web,1000,2016-17,2017-18,5924,5948,0.1432,0.1158,0.8085,0.6549,0.9980,0.9366,0.8603,1.0130,True,unknown,stable,undetermined
+derstandard,change,web,1000,2016-17,2018-19,5924,5567,0.1432,0.1044,0.7294,0.5744,0.9262,0.8750,0.8015,0.9486,True,unknown,stable,undetermined
+derstandard,change,web,1000,2016-17,2019-20,5924,4922,0.1432,0.1178,0.8230,0.6699,1.0110,0.7602,0.6998,0.8205,False,unknown,unknown,undetermined
+derstandard,change,web,1000,2016-17,2020-21,5924,4504,0.1432,0.0914,0.6381,0.5239,0.7773,0.6307,0.5175,0.7439,True,changes,changes,joint transformation
+derstandard,change,web,1000,2016-17,2021-22,5924,3496,0.1432,0.0855,0.5970,0.4591,0.7762,0.4534,0.3281,0.5787,True,changes,changes,joint transformation
+derstandard,change,web,1000,2017-18,2018-19,5948,5567,0.1158,0.1044,0.9022,0.7094,1.1474,0.9529,0.8779,1.0280,False,unknown,stable,undetermined
+derstandard,change,web,1000,2017-18,2019-20,5948,4922,0.1158,0.1178,1.0180,0.8358,1.2398,0.8410,0.7393,0.9426,False,stable,unknown,undetermined
+derstandard,change,web,1000,2017-18,2020-21,5948,4504,0.1158,0.0914,0.7893,0.6408,0.9722,0.6600,0.5270,0.7929,True,unknown,changes,undetermined
+derstandard,change,web,1000,2017-18,2021-22,5948,3496,0.1158,0.0855,0.7384,0.5672,0.9613,0.4912,0.3705,0.6119,True,unknown,changes,undetermined
+derstandard,change,web,1000,2018-19,2019-20,5567,4922,0.1044,0.1178,1.1283,0.8701,1.4632,0.9311,0.8709,0.9913,False,unknown,stable,undetermined
+derstandard,change,web,1000,2018-19,2020-21,5567,4504,0.1044,0.0914,0.8749,0.6903,1.1088,0.7100,0.6021,0.8178,False,unknown,unknown,undetermined
+derstandard,change,web,1000,2018-19,2021-22,5567,3496,0.1044,0.0855,0.8184,0.6071,1.1034,0.4672,0.3513,0.5830,False,unknown,changes,undetermined
+derstandard,change,web,1000,2019-20,2020-21,4922,4504,0.1178,0.0914,0.7754,0.6218,0.9669,0.8691,0.7435,0.9947,True,unknown,unknown,undetermined
+derstandard,change,web,1000,2019-20,2021-22,4922,3496,0.1178,0.0855,0.7254,0.5614,0.9372,0.5241,0.3950,0.6532,True,unknown,changes,undetermined
+derstandard,change,web,1000,2020-21,2021-22,4504,3496,0.0914,0.0855,0.9355,0.7334,1.1933,0.7350,0.6165,0.8536,False,unknown,unknown,undetermined
+derstandard,topics,2013-14,1000,domestic,international,10647,5780,0.2194,0.3750,1.7089,1.4105,2.0703,0.3026,0.2153,0.3900,True,changes,changes,joint transformation
+derstandard,topics,2013-14,1000,domestic,economy,10647,4885,0.2194,0.1660,0.7565,0.5938,0.9638,0.5624,0.4588,0.6660,True,unknown,changes,undetermined
+derstandard,topics,2013-14,1000,domestic,sport,10647,5069,0.2194,0.1192,0.5431,0.4629,0.6371,0.1496,0.0854,0.2138,True,changes,changes,joint transformation
+derstandard,topics,2013-14,1000,domestic,web,10647,6491,0.2194,0.1251,0.5702,0.4529,0.7179,0.1489,0.0802,0.2175,True,changes,changes,joint transformation
+derstandard,topics,2013-14,1000,international,economy,5780,4885,0.3750,0.1660,0.4427,0.3533,0.5547,0.5157,0.3888,0.6426,True,changes,changes,joint transformation
+derstandard,topics,2013-14,1000,international,sport,5780,5069,0.3750,0.1192,0.3178,0.2719,0.3715,0.1381,0.0564,0.2197,True,changes,changes,joint transformation
+derstandard,topics,2013-14,1000,international,web,5780,6491,0.3750,0.1251,0.3337,0.2502,0.4450,0.1635,0.0711,0.2559,True,changes,changes,joint transformation
+derstandard,topics,2013-14,1000,economy,sport,4885,5069,0.1660,0.1192,0.7179,0.6029,0.8547,0.1758,0.0545,0.2971,True,unknown,changes,undetermined
+derstandard,topics,2013-14,1000,economy,web,4885,6491,0.1660,0.1251,0.7537,0.5417,1.0488,0.1855,0.0998,0.2713,False,unknown,changes,undetermined
+derstandard,topics,2013-14,1000,sport,web,5069,6491,0.1192,0.1251,1.0499,0.8332,1.3230,0.0974,0.0224,0.1725,False,unknown,changes,undetermined
+derstandard,topics,2014-15,1000,domestic,international,10439,6262,0.2407,0.3252,1.3511,1.1474,1.5911,0.4680,0.3287,0.6073,True,unknown,changes,undetermined
+derstandard,topics,2014-15,1000,domestic,economy,10439,5528,0.2407,0.2816,1.1701,0.8775,1.5603,0.4554,0.3650,0.5458,False,unknown,changes,undetermined
+derstandard,topics,2014-15,1000,domestic,sport,10439,5012,0.2407,0.1109,0.4609,0.3652,0.5816,0.1323,0.0350,0.2295,True,changes,changes,joint transformation
+derstandard,topics,2014-15,1000,domestic,web,10439,6498,0.2407,0.0981,0.4074,0.3361,0.4940,0.6742,0.3032,1.0452,True,changes,unknown,undetermined
+derstandard,topics,2014-15,1000,international,economy,6262,5528,0.3252,0.2816,0.8660,0.6645,1.1286,0.6453,0.5726,0.7180,False,unknown,changes,undetermined
+derstandard,topics,2014-15,1000,international,sport,6262,5012,0.3252,0.1109,0.3411,0.2615,0.4450,0.1561,0.0623,0.2498,True,changes,changes,joint transformation
+derstandard,topics,2014-15,1000,international,web,6262,6498,0.3252,0.0981,0.3016,0.2339,0.3888,0.5316,0.3504,0.7129,True,changes,changes,joint transformation
+derstandard,topics,2014-15,1000,economy,sport,5528,5012,0.2816,0.1109,0.3939,0.2800,0.5541,0.1129,0.0403,0.1855,True,changes,changes,joint transformation
+derstandard,topics,2014-15,1000,economy,web,5528,6498,0.2816,0.0981,0.3482,0.2417,0.5016,0.3798,0.2486,0.5110,True,changes,changes,joint transformation
+derstandard,topics,2014-15,1000,sport,web,5012,6498,0.1109,0.0981,0.8840,0.7185,1.0878,0.1008,-0.0190,0.2206,False,unknown,changes,undetermined
+derstandard,topics,2015-16,1000,domestic,international,11246,6448,0.3718,0.3005,0.8083,0.7417,0.8810,0.7995,0.7146,0.8843,True,unknown,unknown,undetermined
+derstandard,topics,2015-16,1000,domestic,economy,11246,5543,0.3718,0.1992,0.5357,0.4804,0.5973,0.7627,0.6684,0.8570,True,changes,unknown,undetermined
+derstandard,topics,2015-16,1000,domestic,sport,11246,5363,0.3718,0.0927,0.2494,0.1995,0.3117,0.2507,0.1735,0.3278,True,changes,changes,joint transformation
+derstandard,topics,2015-16,1000,domestic,web,11246,6150,0.3718,0.1356,0.3647,0.3091,0.4303,0.8790,0.8086,0.9495,True,changes,stable,activation or weakening
+derstandard,topics,2015-16,1000,international,economy,6448,5543,0.3005,0.1992,0.6627,0.5884,0.7463,0.8415,0.7531,0.9298,True,changes,unknown,undetermined
+derstandard,topics,2015-16,1000,international,sport,6448,5363,0.3005,0.0927,0.3085,0.2453,0.3880,0.4986,0.2371,0.7601,True,changes,changes,joint transformation
+derstandard,topics,2015-16,1000,international,web,6448,6150,0.3005,0.1356,0.4512,0.3883,0.5243,0.9169,0.7880,1.0458,True,changes,unknown,undetermined
+derstandard,topics,2015-16,1000,economy,sport,5543,5363,0.1992,0.0927,0.4656,0.3759,0.5766,0.4099,0.2153,0.6044,True,changes,changes,joint transformation
+derstandard,topics,2015-16,1000,economy,web,5543,6150,0.1992,0.1356,0.6809,0.5724,0.8100,0.7835,0.6581,0.9089,True,unknown,unknown,undetermined
+derstandard,topics,2015-16,1000,sport,web,5363,6150,0.0927,0.1356,1.4626,1.1838,1.8069,0.3155,0.1624,0.4687,True,unknown,changes,undetermined
+derstandard,topics,2016-17,1000,domestic,international,10602,7139,0.3287,0.3206,0.9751,0.8812,1.0790,0.7936,0.7173,0.8698,False,stable,unknown,undetermined
+derstandard,topics,2016-17,1000,domestic,economy,10602,5602,0.3287,0.2035,0.6190,0.5759,0.6652,0.7999,0.7171,0.8828,True,changes,unknown,undetermined
+derstandard,topics,2016-17,1000,domestic,sport,10602,5384,0.3287,0.1041,0.3167,0.2629,0.3815,0.1687,0.0958,0.2416,True,changes,changes,joint transformation
+derstandard,topics,2016-17,1000,domestic,web,10602,5924,0.3287,0.1427,0.4340,0.3889,0.4844,0.8131,0.7437,0.8824,True,changes,unknown,undetermined
+derstandard,topics,2016-17,1000,international,economy,7139,5602,0.3206,0.2035,0.6348,0.5761,0.6994,0.8061,0.7225,0.8897,True,changes,unknown,undetermined
+derstandard,topics,2016-17,1000,international,sport,7139,5384,0.3206,0.1041,0.3248,0.2622,0.4024,0.2145,0.1171,0.3118,True,changes,changes,joint transformation
+derstandard,topics,2016-17,1000,international,web,7139,5924,0.3206,0.1427,0.4451,0.3878,0.5109,0.9389,0.8829,0.9949,True,changes,stable,activation or weakening
+derstandard,topics,2016-17,1000,economy,sport,5602,5384,0.2035,0.1041,0.5117,0.4222,0.6202,0.2066,0.1012,0.3119,True,changes,changes,joint transformation
+derstandard,topics,2016-17,1000,economy,web,5602,5924,0.2035,0.1427,0.7012,0.6159,0.7983,0.7887,0.6882,0.8892,True,changes,unknown,undetermined
+derstandard,topics,2016-17,1000,sport,web,5384,5924,0.1041,0.1427,1.3704,1.1224,1.6731,0.2147,0.1160,0.3134,True,unknown,changes,undetermined
+derstandard,topics,2017-18,1000,domestic,international,10059,6361,0.3435,0.3377,0.9832,0.9101,1.0622,0.8485,0.7876,0.9095,False,stable,unknown,undetermined
+derstandard,topics,2017-18,1000,domestic,economy,10059,5007,0.3435,0.1940,0.5648,0.4975,0.6412,0.8736,0.7963,0.9509,True,changes,unknown,undetermined
+derstandard,topics,2017-18,1000,domestic,sport,10059,5548,0.3435,0.0916,0.2665,0.2207,0.3220,0.5575,0.3906,0.7243,True,changes,changes,joint transformation
+derstandard,topics,2017-18,1000,domestic,web,10059,5948,0.3435,0.1154,0.3359,0.2824,0.3996,0.8362,0.7564,0.9160,True,changes,unknown,undetermined
+derstandard,topics,2017-18,1000,international,economy,6361,5007,0.3377,0.1940,0.5744,0.5140,0.6420,0.7320,0.6135,0.8505,True,changes,unknown,undetermined
+derstandard,topics,2017-18,1000,international,sport,6361,5548,0.3377,0.0916,0.2711,0.2230,0.3296,0.6491,0.4558,0.8425,True,changes,unknown,undetermined
+derstandard,topics,2017-18,1000,international,web,6361,5948,0.3377,0.1154,0.3416,0.2831,0.4122,0.9083,0.8273,0.9893,True,changes,stable,activation or weakening
+derstandard,topics,2017-18,1000,economy,sport,5007,5548,0.1940,0.0916,0.4720,0.4002,0.5566,0.5049,0.3723,0.6375,True,changes,changes,joint transformation
+derstandard,topics,2017-18,1000,economy,web,5007,5948,0.1940,0.1154,0.5947,0.4916,0.7195,0.7591,0.6118,0.9065,True,changes,unknown,undetermined
+derstandard,topics,2017-18,1000,sport,web,5548,5948,0.0916,0.1154,1.2602,0.9988,1.5898,0.6674,0.4586,0.8763,False,unknown,unknown,undetermined
+derstandard,topics,2018-19,1000,domestic,international,9041,5780,0.3444,0.3167,0.9196,0.8042,1.0515,0.8878,0.8214,0.9542,False,stable,stable,persistence
+derstandard,topics,2018-19,1000,domestic,economy,9041,4442,0.3444,0.2071,0.6014,0.5340,0.6773,0.8793,0.8143,0.9443,True,changes,stable,activation or weakening
+derstandard,topics,2018-19,1000,domestic,sport,9041,5000,0.3444,0.0959,0.2785,0.2184,0.3552,0.5165,0.3461,0.6869,True,changes,changes,joint transformation
+derstandard,topics,2018-19,1000,domestic,web,9041,5567,0.3444,0.1036,0.3008,0.2563,0.3530,0.8203,0.7525,0.8882,True,changes,unknown,undetermined
+derstandard,topics,2018-19,1000,international,economy,5780,4442,0.3167,0.2071,0.6540,0.5437,0.7867,0.7867,0.7105,0.8630,True,changes,unknown,undetermined
+derstandard,topics,2018-19,1000,international,sport,5780,5000,0.3167,0.0959,0.3029,0.2230,0.4113,0.5172,0.3656,0.6687,True,changes,changes,joint transformation
+derstandard,topics,2018-19,1000,international,web,5780,5567,0.3167,0.1036,0.3271,0.2608,0.4103,0.9060,0.8297,0.9823,True,changes,stable,activation or weakening
+derstandard,topics,2018-19,1000,economy,sport,4442,5000,0.2071,0.0959,0.4631,0.3601,0.5956,0.5058,0.3080,0.7036,True,changes,changes,joint transformation
+derstandard,topics,2018-19,1000,economy,web,4442,5567,0.2071,0.1036,0.5001,0.4265,0.5865,0.7821,0.7094,0.8547,True,changes,unknown,undetermined
+derstandard,topics,2018-19,1000,sport,web,5000,5567,0.0959,0.1036,1.0801,0.7942,1.4687,0.5601,0.3896,0.7305,False,unknown,changes,undetermined
+derstandard,topics,2019-20,1000,domestic,international,6613,4400,0.2710,0.2554,0.9424,0.8174,1.0864,0.8731,0.7822,0.9639,False,stable,unknown,undetermined
+derstandard,topics,2019-20,1000,domestic,economy,6613,3312,0.2710,0.1950,0.7198,0.6534,0.7929,0.8813,0.8252,0.9373,True,changes,stable,activation or weakening
+derstandard,topics,2019-20,1000,domestic,sport,6613,4386,0.2710,0.0977,0.3605,0.3079,0.4220,0.5164,0.3577,0.6751,True,changes,changes,joint transformation
+derstandard,topics,2019-20,1000,domestic,web,6613,4922,0.2710,0.1189,0.4389,0.3669,0.5251,0.8378,0.7696,0.9060,True,changes,unknown,undetermined
+derstandard,topics,2019-20,1000,international,economy,4400,3312,0.2554,0.1950,0.7638,0.6655,0.8765,0.7970,0.6867,0.9073,True,unknown,unknown,undetermined
+derstandard,topics,2019-20,1000,international,sport,4400,4386,0.2554,0.0977,0.3825,0.3113,0.4700,0.6126,0.4084,0.8168,True,changes,unknown,undetermined
+derstandard,topics,2019-20,1000,international,web,4400,4922,0.2554,0.1189,0.4657,0.3923,0.5530,0.8865,0.8127,0.9603,True,changes,stable,activation or weakening
+derstandard,topics,2019-20,1000,economy,sport,3312,4386,0.1950,0.0977,0.5008,0.4118,0.6092,0.5259,0.3351,0.7167,True,changes,changes,joint transformation
+derstandard,topics,2019-20,1000,economy,web,3312,4922,0.1950,0.1189,0.6098,0.5252,0.7079,0.7813,0.6631,0.8995,True,changes,unknown,undetermined
+derstandard,topics,2019-20,1000,sport,web,4386,4922,0.0977,0.1189,1.2175,0.9782,1.5154,0.6892,0.4528,0.9255,False,unknown,unknown,undetermined
+derstandard,topics,2020-21,1000,domestic,international,6104,4848,0.2520,0.2807,1.1141,0.9905,1.2531,0.9000,0.8393,0.9607,False,unknown,stable,undetermined
+derstandard,topics,2020-21,1000,domestic,economy,6104,2875,0.2520,0.1637,0.6497,0.5386,0.7837,0.6934,0.6174,0.7695,True,changes,changes,joint transformation
+derstandard,topics,2020-21,1000,domestic,sport,6104,5241,0.2520,0.0877,0.3481,0.2326,0.5208,0.5567,0.4181,0.6954,True,changes,changes,joint transformation
+derstandard,topics,2020-21,1000,domestic,web,6104,4504,0.2520,0.0935,0.3709,0.3210,0.4286,0.6774,0.5921,0.7626,True,changes,changes,joint transformation
+derstandard,topics,2020-21,1000,international,economy,4848,2875,0.2807,0.1637,0.5831,0.4889,0.6955,0.6024,0.5060,0.6987,True,changes,changes,joint transformation
+derstandard,topics,2020-21,1000,international,sport,4848,5241,0.2807,0.0877,0.3124,0.2112,0.4620,0.6322,0.4664,0.7980,True,changes,changes,joint transformation
+derstandard,topics,2020-21,1000,international,web,4848,4504,0.2807,0.0935,0.3329,0.2837,0.3907,0.7424,0.6543,0.8304,True,changes,unknown,undetermined
+derstandard,topics,2020-21,1000,economy,sport,2875,5241,0.1637,0.0877,0.5358,0.3512,0.8172,0.4049,0.2714,0.5385,True,unknown,changes,undetermined
+derstandard,topics,2020-21,1000,economy,web,2875,4504,0.1637,0.0935,0.5709,0.4500,0.7243,0.5481,0.4365,0.6596,True,changes,changes,joint transformation
+derstandard,topics,2020-21,1000,sport,web,5241,4504,0.0877,0.0935,1.0656,0.7159,1.5862,0.5815,0.4063,0.7567,False,unknown,changes,undetermined
+derstandard,topics,2021-22,1000,domestic,international,5897,4564,0.1955,0.2412,1.2336,1.0590,1.4371,0.5640,0.4204,0.7075,True,unknown,changes,undetermined
+derstandard,topics,2021-22,1000,domestic,economy,5897,2618,0.1955,0.1649,0.8432,0.6890,1.0318,0.7493,0.6432,0.8553,False,unknown,unknown,undetermined
+derstandard,topics,2021-22,1000,domestic,sport,5897,4847,0.1955,0.0996,0.5096,0.3839,0.6764,0.4615,0.2856,0.6374,True,changes,changes,joint transformation
+derstandard,topics,2021-22,1000,domestic,web,5897,3496,0.1955,0.0858,0.4388,0.3508,0.5490,0.4087,0.3100,0.5073,True,changes,changes,joint transformation
+derstandard,topics,2021-22,1000,international,economy,4564,2618,0.2412,0.1649,0.6835,0.5850,0.7986,0.6101,0.5008,0.7194,True,changes,changes,joint transformation
+derstandard,topics,2021-22,1000,international,sport,4564,4847,0.2412,0.0996,0.4131,0.3391,0.5033,0.3570,0.2289,0.4850,True,changes,changes,joint transformation
+derstandard,topics,2021-22,1000,international,web,4564,3496,0.2412,0.0858,0.3557,0.2984,0.4241,0.4792,0.3605,0.5979,True,changes,changes,joint transformation
+derstandard,topics,2021-22,1000,economy,sport,2618,4847,0.1649,0.0996,0.6044,0.5011,0.7290,0.3324,0.1930,0.4718,True,changes,changes,joint transformation
+derstandard,topics,2021-22,1000,economy,web,2618,3496,0.1649,0.0858,0.5205,0.4197,0.6454,0.4976,0.3843,0.6109,True,changes,changes,joint transformation
+derstandard,topics,2021-22,1000,sport,web,4847,3496,0.0996,0.0858,0.8611,0.6801,1.0903,0.2875,0.1444,0.4306,False,unknown,changes,undetermined
+derstandard,control,domestic,1000,2013-14,2013-14,5324,5323,0.2233,0.2170,0.9718,0.8875,1.0641,1.0002,0.9828,1.0176,False,stable,stable,persistence
+derstandard,control,international,1000,2013-14,2013-14,2900,2880,0.3931,0.4176,1.0624,0.9683,1.1657,0.9987,0.9847,1.0127,False,stable,stable,persistence
+derstandard,control,economy,1000,2013-14,2013-14,2445,2440,0.1691,0.1574,0.9307,0.7955,1.0888,0.9980,0.8892,1.1069,False,unknown,stable,undetermined
+derstandard,control,sport,1000,2013-14,2013-14,2535,2534,0.1184,0.1202,1.0153,0.8631,1.1943,1.0296,0.8994,1.1599,False,stable,stable,persistence
+derstandard,control,web,1000,2013-14,2013-14,3246,3245,0.1258,0.1332,1.0591,0.8022,1.3982,1.0213,0.9115,1.1310,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2014-15,2014-15,5220,5219,0.2415,0.2477,1.0257,0.9535,1.1033,1.0034,0.9928,1.0140,False,stable,stable,persistence
+derstandard,control,international,1000,2014-15,2014-15,3132,3130,0.3474,0.3568,1.0268,0.9490,1.1111,1.0027,0.9857,1.0196,False,stable,stable,persistence
+derstandard,control,economy,1000,2014-15,2014-15,2764,2764,0.2883,0.2981,1.0342,0.9069,1.1794,0.9915,0.9705,1.0125,False,stable,stable,persistence
+derstandard,control,sport,1000,2014-15,2014-15,2508,2504,0.1165,0.1149,0.9858,0.7788,1.2478,0.9930,0.8596,1.1264,False,unknown,stable,undetermined
+derstandard,control,web,1000,2014-15,2014-15,3250,3248,0.0933,0.0965,1.0342,0.7970,1.3420,0.9515,0.8169,1.0862,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2015-16,2015-16,5624,5622,0.3802,0.3795,0.9983,0.9527,1.0462,1.0000,0.9957,1.0042,False,stable,stable,persistence
+derstandard,control,international,1000,2015-16,2015-16,3224,3224,0.3142,0.2950,0.9389,0.8441,1.0444,0.9775,0.9378,1.0172,False,stable,stable,persistence
+derstandard,control,economy,1000,2015-16,2015-16,2772,2771,0.1949,0.1887,0.9679,0.8621,1.0868,0.9866,0.9438,1.0294,False,stable,stable,persistence
+derstandard,control,sport,1000,2015-16,2015-16,2682,2681,0.0890,0.0898,1.0096,0.7864,1.2961,1.0779,0.9393,1.2165,False,unknown,stable,undetermined
+derstandard,control,web,1000,2015-16,2015-16,3080,3070,0.1312,0.1079,0.8226,0.6449,1.0493,0.9973,0.9206,1.0740,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2016-17,2016-17,5302,5300,0.3275,0.3335,1.0184,0.9341,1.1102,1.0007,0.9938,1.0075,False,stable,stable,persistence
+derstandard,control,international,1000,2016-17,2016-17,3570,3569,0.3342,0.3091,0.9249,0.8368,1.0222,0.9952,0.9765,1.0139,False,stable,stable,persistence
+derstandard,control,economy,1000,2016-17,2016-17,2802,2800,0.1962,0.1969,1.0037,0.8750,1.1513,1.0098,0.9611,1.0586,False,stable,stable,persistence
+derstandard,control,sport,1000,2016-17,2016-17,2692,2692,0.0915,0.1060,1.1589,0.9405,1.4280,1.0378,0.8331,1.2425,False,unknown,stable,undetermined
+derstandard,control,web,1000,2016-17,2016-17,2964,2960,0.1119,0.1290,1.1524,0.9309,1.4265,1.0104,0.8898,1.1310,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2017-18,2017-18,5030,5029,0.3508,0.3419,0.9749,0.9108,1.0435,0.9990,0.9922,1.0059,False,stable,stable,persistence
+derstandard,control,international,1000,2017-18,2017-18,3181,3180,0.3500,0.3256,0.9301,0.8475,1.0207,1.0064,0.9841,1.0286,False,stable,stable,persistence
+derstandard,control,economy,1000,2017-18,2017-18,2504,2503,0.1823,0.1889,1.0359,0.8178,1.3123,0.9827,0.9402,1.0252,False,unknown,stable,undetermined
+derstandard,control,sport,1000,2017-18,2017-18,2776,2772,0.0842,0.0902,1.0705,0.8540,1.3419,0.9605,0.8112,1.1098,False,unknown,stable,undetermined
+derstandard,control,web,1000,2017-18,2017-18,2976,2972,0.0962,0.0992,1.0317,0.7353,1.4477,1.0701,0.9140,1.2262,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2018-19,2018-19,4521,4520,0.3460,0.3386,0.9787,0.8929,1.0728,0.9994,0.9932,1.0055,False,stable,stable,persistence
+derstandard,control,international,1000,2018-19,2018-19,2900,2880,0.3229,0.3110,0.9632,0.8638,1.0742,0.9845,0.9701,0.9990,False,stable,stable,persistence
+derstandard,control,economy,1000,2018-19,2018-19,2222,2220,0.1946,0.1946,1.0000,0.8779,1.1392,0.9937,0.9475,1.0398,False,stable,stable,persistence
+derstandard,control,sport,1000,2018-19,2018-19,2500,2500,0.1077,0.0854,0.7935,0.4655,1.3527,0.8643,0.6445,1.0841,False,unknown,unknown,undetermined
+derstandard,control,web,1000,2018-19,2018-19,2784,2783,0.0875,0.0919,1.0507,0.7778,1.4194,1.0344,0.8709,1.1978,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2019-20,2019-20,3307,3306,0.2766,0.2577,0.9317,0.8555,1.0147,0.9960,0.9860,1.0061,False,stable,stable,persistence
+derstandard,control,international,1000,2019-20,2019-20,2200,2200,0.2672,0.2436,0.9118,0.7871,1.0562,0.9590,0.9143,1.0038,False,unknown,stable,undetermined
+derstandard,control,economy,1000,2019-20,2019-20,1656,1656,0.2045,0.1719,0.8405,0.7122,0.9919,1.0101,0.9692,1.0509,True,unknown,stable,undetermined
+derstandard,control,sport,1000,2019-20,2019-20,2194,2192,0.0881,0.0943,1.0700,0.8183,1.3990,0.9918,0.7775,1.2061,False,unknown,unknown,undetermined
+derstandard,control,web,1000,2019-20,2019-20,2462,2460,0.0994,0.1054,1.0612,0.7872,1.4306,1.0333,0.8797,1.1869,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2020-21,2020-21,3052,3052,0.2284,0.2568,1.1243,0.9584,1.3189,0.9886,0.9623,1.0149,False,unknown,stable,undetermined
+derstandard,control,international,1000,2020-21,2020-21,2424,2424,0.2561,0.2866,1.1193,0.9513,1.3170,1.0085,0.9707,1.0464,False,unknown,stable,undetermined
+derstandard,control,economy,1000,2020-21,2020-21,1440,1435,0.1628,0.1528,0.9391,0.7548,1.1683,0.9946,0.9337,1.0554,False,unknown,stable,undetermined
+derstandard,control,sport,1000,2020-21,2020-21,2621,2620,0.0816,0.0737,0.9039,0.6266,1.3040,0.9144,0.6003,1.2286,False,unknown,unknown,undetermined
+derstandard,control,web,1000,2020-21,2020-21,2252,2252,0.0901,0.0783,0.8692,0.6424,1.1761,1.1027,0.8019,1.4036,False,unknown,stable,undetermined
+derstandard,control,domestic,1000,2021-22,2021-22,2949,2948,0.1772,0.1849,1.0429,0.9026,1.2051,0.9883,0.9449,1.0316,False,stable,stable,persistence
+derstandard,control,international,1000,2021-22,2021-22,2284,2280,0.2429,0.2412,0.9930,0.8461,1.1655,1.0001,0.9721,1.0281,False,stable,stable,persistence
+derstandard,control,economy,1000,2021-22,2021-22,1310,1308,0.1517,0.1757,1.1580,0.9177,1.4612,0.9987,0.9265,1.0709,False,unknown,stable,undetermined
+derstandard,control,sport,1000,2021-22,2021-22,2424,2423,0.0884,0.0950,1.0747,0.7771,1.4861,0.9504,0.7793,1.1215,False,unknown,unknown,undetermined
+derstandard,control,web,1000,2021-22,2021-22,1748,1748,0.0830,0.0809,0.9752,0.6828,1.3927,0.9957,0.8087,1.1826,False,unknown,stable,undetermined
+derstandard,agenda,domestic,1000,2013-14,2013-14,5324,5323,0.2412,0.1984,0.8223,0.7214,0.9374,0.9833,0.9563,1.0103,True,unknown,stable,undetermined
+derstandard,agenda,international,1000,2013-14,2013-14,2890,2890,0.2834,0.4564,1.6104,1.4028,1.8487,0.7740,0.5277,1.0202,True,changes,unknown,undetermined
+derstandard,agenda,economy,1000,2013-14,2013-14,2443,2442,0.1671,0.1625,0.9726,0.6824,1.3862,0.8008,0.6404,0.9613,False,unknown,unknown,undetermined
+derstandard,agenda,sport,1000,2013-14,2013-14,2535,2534,0.1115,0.1344,1.2060,0.9492,1.5323,0.8601,0.6595,1.0606,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2013-14,2013-14,3246,3245,0.1587,0.1077,0.6787,0.4963,0.9280,0.9245,0.7336,1.1155,True,unknown,unknown,undetermined
+derstandard,agenda,domestic,1000,2014-15,2014-15,5220,5219,0.2180,0.2656,1.2181,1.0695,1.3874,0.9274,0.8883,0.9665,True,unknown,stable,undetermined
+derstandard,agenda,international,1000,2014-15,2014-15,3131,3131,0.3576,0.3389,0.9477,0.8384,1.0712,0.9939,0.9693,1.0185,False,stable,stable,persistence
+derstandard,agenda,economy,1000,2014-15,2014-15,2764,2764,0.2401,0.3392,1.4131,1.0764,1.8550,0.8758,0.7494,1.0023,True,unknown,unknown,undetermined
+derstandard,agenda,sport,1000,2014-15,2014-15,2506,2506,0.1068,0.1291,1.2085,0.9400,1.5537,0.8813,0.7423,1.0202,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2014-15,2014-15,3249,3249,0.0950,0.1107,1.1655,0.7190,1.8893,0.5753,0.3202,0.8303,False,unknown,unknown,undetermined
+derstandard,agenda,domestic,1000,2015-16,2015-16,5623,5623,0.3856,0.3743,0.9706,0.9171,1.0271,0.9680,0.9536,0.9824,False,stable,stable,persistence
+derstandard,agenda,international,1000,2015-16,2015-16,3224,3224,0.3314,0.2818,0.8504,0.7434,0.9727,0.9757,0.9423,1.0091,True,unknown,stable,undetermined
+derstandard,agenda,economy,1000,2015-16,2015-16,2772,2771,0.2025,0.1818,0.8979,0.8180,0.9856,0.9560,0.8999,1.0121,True,stable,stable,persistence
+derstandard,agenda,sport,1000,2015-16,2015-16,2682,2681,0.0917,0.0943,1.0284,0.7992,1.3234,0.8285,0.6415,1.0155,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2015-16,2015-16,3075,3075,0.1404,0.1063,0.7573,0.6037,0.9500,0.8435,0.7190,0.9680,True,unknown,unknown,undetermined
+derstandard,agenda,domestic,1000,2016-17,2016-17,5301,5301,0.3270,0.3327,1.0175,0.9611,1.0773,0.9603,0.9397,0.9808,False,stable,stable,persistence
+derstandard,agenda,international,1000,2016-17,2016-17,3570,3569,0.3518,0.2918,0.8296,0.7248,0.9494,0.9499,0.9258,0.9741,True,unknown,stable,undetermined
+derstandard,agenda,economy,1000,2016-17,2016-17,2801,2801,0.2036,0.1971,0.9682,0.8134,1.1523,0.9296,0.8869,0.9723,False,stable,stable,persistence
+derstandard,agenda,sport,1000,2016-17,2016-17,2692,2692,0.1062,0.1001,0.9433,0.7127,1.2486,0.8870,0.6563,1.1176,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2016-17,2016-17,2962,2962,0.1243,0.1251,1.0065,0.7766,1.3046,0.9764,0.8723,1.0804,False,unknown,stable,undetermined
+derstandard,agenda,domestic,1000,2017-18,2017-18,5030,5029,0.3520,0.3425,0.9729,0.9169,1.0323,0.9743,0.9606,0.9879,False,stable,stable,persistence
+derstandard,agenda,international,1000,2017-18,2017-18,3181,3180,0.3104,0.3590,1.1565,1.0442,1.2809,0.9690,0.9401,0.9978,True,unknown,stable,undetermined
+derstandard,agenda,economy,1000,2017-18,2017-18,2504,2503,0.1873,0.1936,1.0335,0.7916,1.3494,0.9309,0.8239,1.0378,False,unknown,stable,undetermined
+derstandard,agenda,sport,1000,2017-18,2017-18,2774,2774,0.0896,0.0949,1.0597,0.8655,1.2975,0.8369,0.6616,1.0123,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2017-18,2017-18,2974,2974,0.1160,0.0852,0.7344,0.4807,1.1220,0.9825,0.7933,1.1717,False,unknown,unknown,undetermined
+derstandard,agenda,domestic,1000,2018-19,2018-19,4521,4520,0.3675,0.3183,0.8661,0.7903,0.9492,0.9803,0.9673,0.9932,True,unknown,stable,undetermined
+derstandard,agenda,international,1000,2018-19,2018-19,2890,2890,0.3392,0.2876,0.8478,0.7213,0.9967,0.9615,0.9138,1.0092,True,unknown,stable,undetermined
+derstandard,agenda,economy,1000,2018-19,2018-19,2221,2221,0.2035,0.1875,0.9211,0.7482,1.1340,0.9600,0.8902,1.0298,False,unknown,stable,undetermined
+derstandard,agenda,sport,1000,2018-19,2018-19,2500,2500,0.1053,0.0931,0.8843,0.5258,1.4872,0.8512,0.6479,1.0544,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2018-19,2018-19,2784,2783,0.0993,0.0821,0.8274,0.6173,1.1088,0.9775,0.8561,1.0989,False,unknown,stable,undetermined
+derstandard,agenda,domestic,1000,2019-20,2019-20,3307,3306,0.2906,0.2535,0.8725,0.7990,0.9527,0.9615,0.9328,0.9901,True,unknown,stable,undetermined
+derstandard,agenda,international,1000,2019-20,2019-20,2200,2200,0.2817,0.2416,0.8575,0.7220,1.0184,0.9772,0.9192,1.0351,False,unknown,stable,undetermined
+derstandard,agenda,economy,1000,2019-20,2019-20,1656,1656,0.2142,0.1693,0.7905,0.6353,0.9836,0.9081,0.8463,0.9699,True,unknown,stable,undetermined
+derstandard,agenda,sport,1000,2019-20,2019-20,2193,2193,0.0965,0.1047,1.0854,0.7848,1.5014,0.6284,0.2871,0.9697,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2019-20,2019-20,2461,2461,0.1095,0.1049,0.9577,0.6968,1.3162,0.8518,0.7482,0.9555,False,unknown,unknown,undetermined
+derstandard,agenda,domestic,1000,2020-21,2020-21,3052,3052,0.2396,0.2524,1.0536,0.8603,1.2903,0.9537,0.9169,0.9906,False,unknown,stable,undetermined
+derstandard,agenda,international,1000,2020-21,2020-21,2424,2424,0.2663,0.2890,1.0852,0.8869,1.3280,0.9721,0.9374,1.0069,False,unknown,stable,undetermined
+derstandard,agenda,economy,1000,2020-21,2020-21,1438,1437,0.1410,0.1686,1.1964,1.0074,1.4209,0.9515,0.8380,1.0650,True,unknown,stable,undetermined
+derstandard,agenda,sport,1000,2020-21,2020-21,2621,2620,0.0655,0.0957,1.4625,0.9526,2.2454,0.6671,0.2917,1.0425,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2020-21,2020-21,2252,2252,0.0957,0.0823,0.8603,0.6602,1.1210,0.9590,0.7434,1.1747,False,unknown,unknown,undetermined
+derstandard,agenda,domestic,1000,2021-22,2021-22,2949,2948,0.1858,0.2046,1.1012,0.9107,1.3317,0.8458,0.7688,0.9229,False,unknown,unknown,undetermined
+derstandard,agenda,international,1000,2021-22,2021-22,2282,2282,0.2618,0.2363,0.9025,0.7975,1.0213,0.7376,0.6521,0.8230,False,unknown,unknown,undetermined
+derstandard,agenda,economy,1000,2021-22,2021-22,1309,1309,0.1528,0.1851,1.2112,0.9062,1.6190,0.7877,0.6680,0.9074,False,unknown,unknown,undetermined
+derstandard,agenda,sport,1000,2021-22,2021-22,2424,2423,0.1030,0.0888,0.8617,0.5799,1.2805,0.7219,0.4551,0.9887,False,unknown,unknown,undetermined
+derstandard,agenda,web,1000,2021-22,2021-22,1748,1748,0.0739,0.0933,1.2631,0.9559,1.6691,0.9418,0.7642,1.1194,False,unknown,unknown,undetermined
