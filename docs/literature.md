@@ -175,11 +175,15 @@ no devolvió resultados, así que puede haber otros.
   [verificar].
 - Andreou, Sirivianos. *Two Fault Lines: Latent Polarity Geometry in X
   Community Notes*. [arXiv:2609.21496](https://arxiv.org/abs/2609.21496),
-  sep 2026. Factorización de la matriz de evaluadores por notas; dos ejes y un
-  tercero débil. Nulo por permutación de valores. Aprenden los factores sin
-  COVID ni Ucrania y los usan en esos temas: el segundo eje mejora el RMSE en
-  0,064 y 0,070 sobre los interceptos. No lo plantean como red con signo ni se
-  vio análisis temporal. Secciones 4.3 a 5 y apéndices [verificar].
+  sep 2026. Factorización de la matriz de evaluadores por notas; dos ejes y a
+  lo más un tercero débil. Aprenden los factores de los evaluadores sin COVID
+  ni Ucrania, los congelan y ajustan los de cada nota con la mitad de las
+  evaluaciones del tema para predecir la otra mitad. El segundo eje baja el
+  RMSE en 0,064 y 0,070 respecto de usar solo el primero; permutarlo entre
+  evaluadores elimina la mejora. El primer eje es bimodal entre evaluadores
+  con 50 o más evaluaciones; el segundo es un gradiente. Es un corte
+  transversal y el nombre del segundo eje es interpretación de los autores.
+  Leído completo el 2026-12-28.
 - Vendeville, Yamashita, Ramaciotti. *Political attitudes differ but share a
   common low-dimensional structure across social media and survey data*.
   [arXiv:2603.02102](https://arxiv.org/abs/2603.02102), mar 2026. PCA de ocho
