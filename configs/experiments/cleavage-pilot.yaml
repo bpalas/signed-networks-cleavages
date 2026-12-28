@@ -7,3 +7,6 @@ steps:
   - python: scripts/studies/cleavage_pilot.py
     name: scotus
     args: ["{output}", "--seed", 271828, "--positions", 1000]
+  - python: scripts/figures/cleavage_transfer.py
+    name: figure
+    args: ["{output}"]
