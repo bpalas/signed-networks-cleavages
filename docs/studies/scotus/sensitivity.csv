@@ -1,0 +1,3 @@
+origin,pairs,both_vs_null,measured,partitions,both_vs_rate,ba,prior_ba,rate_ba,null_ba,rho_disagreement_min_gain,rho_disagreement_min_excess,rho_concentration_min_gain,rho_concentration_min_excess,rho_memory_min_gain,rho_memory_min_excess,rho_product_min_gain,rho_product_min_excess
+1999,15,15,15,1,6,0.66492835,0.64899798,0.60617927,0.50955418,-0.39485325,-0.67142857,-0.29412538,-0.47500000,0.08864053,-0.25000000,-0.13698990,-0.40714286
+2011,15,15,15,2,15,0.66748980,0.67793271,0.50302816,0.51147960,-0.72093139,-0.68214286,-0.71377574,-0.84285714,-0.33094865,-0.32857143,-0.53488458,-0.66071429

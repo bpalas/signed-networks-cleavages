@@ -4,14 +4,14 @@
 >
 > ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
 
-**[Estado actual y siguiente experimento](research/status.md)** · Chile v5.
-La revisión temática y el control de persistencia en parejas nuevas pueden
-avanzar en paralelo con el procesamiento del corpus.
+**[Artículo principal](spec.md)** · [Afirmaciones y pruebas](paper/claims.md) · [Estado](research/status.md) · [Orden de integración](paper/integration.md)
 
-**Avances sobre la definición.** La [auditoría de Chile](research/memory-audit/README.md)
-reproduce la transferencia a parejas nuevas. La [prueba de alcance](research/predictive-memory.md)
-distingue la ausencia de historia de pareja de la ausencia de vecinos compartidos.
-El [control de DerStandard](research/derstandard-memory.md) compara aceleración y salto.
+1. Medir antagonismo, concentración temática y memoria sobre los mismos actores. Distinguir estabilidad del eje, continuidad de personas y anclaje externo.
+2. Replicar la [doble exclusión judicial](studies/scotus/README.md) en resoluciones ya exploradas de la ONU con bloqueo de familias repetidas. Comparar con tasas y con el eje anterior.
+3. Validar en orígenes posteriores si conocer la memoria ayuda a anticipar la ventaja del eje. La regla simple del piloto no recibió apoyo. Decidir si hay potencia antes de tocar otra reserva.
+4. En paralelo, preparar el [artículo de texto y datos de Chile](paper/text-and-data.md).
+
+La [estructura de trabajo](paper/repository.md) ordena la evidencia para el manuscrito. Las secciones siguientes conservan las preguntas y propuestas históricas. El registro de afirmaciones determina la prioridad actual.
 
 ## Preguntas centrales
 

@@ -1,13 +1,20 @@
 # Estado de la investigación
 
-**Pregunta propuesta para el manuscrito.** [¿Cuándo una división política
+**Prioridad del artículo principal.** Replicar el [piloto 11](../studies/scotus/README.md)
+en resoluciones ya examinadas de la ONU. El eje judicial transfiere a ambos
+destinos frente al nulo condicional. La regla simple que combina concentración
+y memoria no anticipa dónde gana más. Probar la ganancia incremental con
+orígenes completos y mantener cerradas las reservas pendientes.
+Ver [especificación](../spec.md) y [criterios de avance](../paper/claims.md).
+
+**Pregunta del manuscrito.** [¿Cuándo una división política
 constituye un clivaje?](cleavage.md) El objetivo es distinguir intensidad,
 identidad de los bandos, alcance temático y continuidad. El [contraste de
 aporte incremental](predictive-memory.md) es una prueba adicional. El informe
 paralelo del experimento 09 señala que su hipótesis de alcance no superó las
 reglas originales. Conservar ese resultado al cambiar el foco.
 
-**Prioridad empírica · Chile v5.** Determinar si los temas extraídos del texto
+**[Segundo artículo · Chile v5](../paper/text-and-data.md).** Determinar si los temas extraídos del texto
 permiten evaluar un eje común entre capas (C1) y seguirlo en el tiempo (C2).
 El próximo entregable es una tabla de temas candidatos con su interpretación,
 cobertura temporal y actores compartidos. La decisión de conservar un tema
@@ -20,7 +27,7 @@ debe quedar registrada antes de examinar cuánto predice el eje.
 | C1 · ¿Un mismo eje anticipa dos temas? | En [Chile v5](chile-v5.md) una partición por cuatrienio anticipa previsión y seguridad pública en tres bloques. | Los temas se definieron por titular. Falta auditar la extracción de actores y signos. El resultado todavía no se ha replicado con temas abiertos. |
 | C2 · ¿Se mantienen los bandos? | En el [panel chileno](chile-v5.md#continuidad-temporal) el 83,49 % y el 82,97 % de los actores comunes conserva su bando tras orientar las etiquetas. | Son dos comparaciones descriptivas. Las parejas repetidas podrían explicar parte de la continuidad predictiva. |
 | C1 · DerStandard | En [dos trimestres de 2019](derstandard-pilot.md), una partición estimada en cada uno anticipa dos temas reservados. Mejora la predicción de votos individuales basada en frecuencias, salvo en deportes. | Paneles de unas 2.000 personas muy activas, con 1.277 en común. |
-| C2 · DerStandard | Los [bandos de enero–marzo de 2019](derstandard-persistence.md) predicen temas políticos reservados hasta 2022, también en parejas nuevas. Hay indicio de quiebre desde octubre de 2021, también sin artículos sobre coronavirus. | Solo personas que siguen activas. [Una aceleración también activa el detector](derstandard-memory.md). La reserva de 2022 ya se examinó según el informe paralelo. |
+| C2 · DerStandard | Los [bandos de enero–marzo de 2019](derstandard-persistence.md) predicen temas políticos reservados hasta 2022, también en parejas nuevas. En la [PR 52](https://github.com/bpalas/signed-networks-cleavages/pull/52) el quiebre de octubre de 2021 baja a 1,5 puntos con 16 trimestres, por debajo de los 2 exigidos. | Solo personas que siguen activas. [Una aceleración también activa el detector](derstandard-memory.md). La reserva de 2022 ya se examinó según el informe paralelo. |
 | Alcance fuera de Chile | En [Birdwatch](joint.md) ninguno de los diez pares supera Holm en el análisis principal. La conclusión es sensible al muestreo de notas. | La [comparación con cine y votaciones](cross-domain.md) deja abierta la generalidad del fenómeno. |
 
 ## Trabajo que puede avanzar en paralelo
@@ -75,7 +82,7 @@ que nunca aparecieron juntos en el entrenamiento anterior?
 Leer esta página, luego las [preguntas y criterios](questions.md) y la nota
 del experimento elegido. El [roadmap](../roadmap.md) conserva las líneas
 abiertas y el [README](../../README.md#layout) ubica código, pruebas y datos.
-El manuscrito apunta a PLOS Complex Systems, con plazo del 19 de marzo de 2027.
+La [especificación](../spec.md) registra el destino editorial y la fecha interna.
 
 Al cerrar un experimento, guardar en su nota la muestra, el comando, el
 control, el resultado agregado y su principal limitación. Actualizar aquí la
