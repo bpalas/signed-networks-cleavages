@@ -24,6 +24,9 @@ artículos completos, con la media de 20 sorteos. Acierto balanceado por comenta
 igual peso por hilo, sobre los mismos comentarios. Intervalos del 95 % con 1.000
 remuestreos de artículos.
 
+> **Aclaración del 28 de diciembre.** Los 50.000 votos son un mínimo. Se sortean artículos completos hasta
+> alcanzarlos y el último entra entero, así que cada sorteo puede pasarse. El exceso no se midió.
+
 **Regla.** La guerra tiene una *división propia* si se cumplen las dos condiciones:
 
 1. ventaja propia ≥ 5 puntos, con intervalo mayor que cero;

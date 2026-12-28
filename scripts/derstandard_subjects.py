@@ -1,8 +1,7 @@
 """Subject-specific divisions by semester, 2013-2021. Plan in
 docs/research/derstandard-subjects.md. Only aggregates are written to docs/.
 
-Reads the Parquet tables written by scripts/derstandard_parquet.py (branch
-research/01c-derstandard). Needs duckdb.
+Reads the Parquet tables written by scripts/derstandard_parquet.py. Needs duckdb.
 """
 
 import argparse

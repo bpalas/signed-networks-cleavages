@@ -23,6 +23,9 @@ comentarios con tres o más votos y 20 artículos en prueba.
 ambos con 50.000 votos, sobre los mismos comentarios. Media de 10 sorteos de artículos e
 intervalo del 95 % con 1.000 remuestreos de artículos.
 
+> **Aclaración del 28 de diciembre.** Los 50.000 votos son un mínimo. Se sortean artículos completos hasta
+> alcanzarlos y el último entra entero, así que cada sorteo puede pasarse. El exceso no se midió.
+
 ### Pregunta 1 · ¿Se repite?
 
 Un caso es *fuerte* si su ventaja es ≥ 10 puntos y el intervalo queda por encima de 5. El fenómeno
