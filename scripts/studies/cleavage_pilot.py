@@ -28,7 +28,7 @@ class Forecast:
     previous: Geometry
     current: Geometry
     disagreement: float
-    predictions: np.ndarray  # current, previous, and 100 matched-size rate rules
+    predictions: np.ndarray  # current, previous, and 100 historical rate rules
 
 
 def validate(votes):
@@ -51,7 +51,7 @@ def matrix(data, actors):
     )
 
 
-def fit(history, sources, split, end, seed):
+def fit(history, sources, split, end, seed, *, median_rates=False):
     """Actor eligibility and all features use only the specified training layers."""
     if not len(sources) or len(set(sources)) != len(sources):
         raise ValueError("Expected distinct training layers")
@@ -86,13 +86,20 @@ def fit(history, sources, split, end, seed):
     valid = total >= 2
     disagreement = np.mean(2 * yes[valid] * no[valid] / (total[valid] * (total[valid] - 1)))
     rates = np.nanmean(x, axis=1)
-    low = 1 if rates[z > 0].mean() < rates[z < 0].mean() else -1
-    # Preserve both group sizes and any abstentions. Break ties with training randomness only.
+    if median_rates:
+        # Post hoc sensitivity. The lower half is independent of the fitted camps.
+        active = np.arange(len(actors))
+        n_low = len(active) // 2
+    else:
+        # Match the size of the camp with the lower mean rate. Preserve abstentions.
+        low = 1 if rates[z > 0].mean() < rates[z < 0].mean() else -1
+        active = np.flatnonzero(z)
+        n_low = (z == low).sum()
     rng = np.random.default_rng(seed)
-    active = np.flatnonzero(z)
     ordering = np.argsort(rates[active] + rng.random((100, len(active))) * 1e-10, axis=1)
-    baseline = np.tile(np.where(z == 0, 0, -low), (100, 1))
-    np.put_along_axis(baseline, active[ordering[:, : (z == low).sum()]], low, axis=1)
+    baseline = np.zeros((100, len(actors)))
+    baseline[:, active] = 1
+    np.put_along_axis(baseline, active[ordering[:, :n_low]], -1, axis=1)
     predictions = np.vstack([z, side(previous.axis), baseline])
     return Forecast(actors, previous, current, disagreement, predictions)
 
@@ -133,7 +140,7 @@ def score(forecast, target, seed, positions):
     return row
 
 
-def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions):
+def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions, median_rates=False):
     """One shared fit per pair, regardless of which future decisions are evaluable."""
     validate(data)
     if len(areas) < 4 or len(set(areas)) != len(areas):
@@ -150,7 +157,7 @@ def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions):
             step = seed + 3 * len(rows)
             rows.append(row)
             try:
-                fitted = fit(train, sources, split, end, step)
+                fitted = fit(train, sources, split, end, step, median_rates=median_rates)
             except Unidentified as exc:
                 row.update(status=str(exc))
                 continue
@@ -216,11 +223,19 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--positions", type=int, required=True)
+    parser.add_argument(
+        "--median-rates", action="store_true", help="Split rates without using camp sizes"
+    )
     args = parser.parse_args()
     data = supreme_court(1995, 2014)
     if sha256(DATA_RAW / "vote_layers" / SCDB) != DIGEST:
         raise ValueError("Unexpected SCDB release")
-    frame = evaluate(data[data.topic.isin(AREAS)], seed=args.seed, positions=args.positions)
+    frame = evaluate(
+        data[data.topic.isin(AREAS)],
+        seed=args.seed,
+        positions=args.positions,
+        median_rates=args.median_rates,
+    )
     args.output.mkdir(parents=True, exist_ok=True)
     frame.to_csv(args.output / "pairs.csv", index=False, float_format="%.8f")
     summary = pd.DataFrame(summarize(frame))

@@ -124,3 +124,14 @@ def test_summary_preserves_failed_attempts_and_ignores_numeric_ties():
     frame = trials(pd.concat([data, data.assign(event=data.event + "x", choice=-data.choice)]))
     frame["min_gain"] = 1e-16
     assert next(summarize(frame))["both_vs_rate"] == 0
+
+
+def test_fixed_rate_split_is_independent_of_learned_camp_sizes():
+    data = example()
+    history = data[data.year <= 2].copy()
+    history["choice"] = np.tile([1, 1, 1, -1], len(history) // 4)
+    model = fit(history, list("abcd"), 1, 2, 13, median_rates=True)
+    assert abs(model.predictions[0].sum()) == 2
+    rules = model.predictions[2:]
+    assert (rules.sum(axis=1) == 0).all()
+    assert (rules[:, -1] == -1).all()
