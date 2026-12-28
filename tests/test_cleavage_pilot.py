@@ -35,6 +35,11 @@ def test_retrospective_bounds_and_invariants():
         u = unit_rows(target)
         q = u.T @ u / len(u)
         assert future.dimension == pytest.approx(1 / np.trace(q @ q))
+        cross = (u @ u.T) ** 2
+        off_diagonal = cross[~np.eye(len(u), dtype=bool)]
+        assert 1 / future.dimension == pytest.approx(
+            (1 + (len(u) - 1) * off_diagonal.mean()) / len(u)
+        )
         assert future.concentration == pytest.approx(np.linalg.eigvalsh(q)[-1])
         assert overlap(future, geometry(-target[::-1] + 1.5)) == pytest.approx(1)
         m = overlap(origin, future)

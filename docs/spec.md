@@ -37,7 +37,17 @@ $$
 
 La traza es uno. $d_t$ va de 1 a $\min(L,n-1)$ y mide diversidad **entre** capas. Si el eje principal $v_t$ está identificado, la memoria histórica es $M_t=(v_{t-1}^\top v_t)^2$. Reportar también la brecha entre los dos primeros autovalores. Si hay empate, no asignar un eje único. Si la brecha es pequeña, comprobar estabilidad y considerar subespacios. La [implementación](../python/signed_roles/geometry.py) y las [pruebas](../tests/test_cleavage_pilot.py) tratan el empate numérico y la inversión de signos.
 
+**Interpretación verificable.** La diversidad se puede recuperar comparando capas por pares. Al desarrollar la traza del cuadrado,
+
+$$
+d_t^{-1}=\frac{1}{L}+\frac{L-1}{L}\,\overline{(u_{kt}^{\top}u_{jt})^2}_{k\ne j}.
+$$
+
+Para $L\ge 2$, el promedio abarca parejas de capas distintas y no depende del signo elegido para cada eje. Si una capa se duplica muchas veces, su dirección gana peso. Por eso hacen falta unidades únicas y una sensibilidad a la taxonomía. Bajo direcciones independientes e isotrópicas en el subespacio centrado, la media teórica del término entre capas es $1/(n-1)$ por simetría y norma unitaria. Este valor sirve de referencia algebraica. La inferencia empírica debe respetar participación y márgenes.
+
 **Qué sabemos al pronosticar.** Se retiran los temas de prueba de todos los años de entrenamiento, del filtro de actores y de la calibración. También se excluyen todas las observaciones posteriores al origen. El signo del producto de dos posiciones de origen anticipa coincidencia o discrepancia. No predice el sentido absoluto del voto ni qué asunto aparecerá. La memoria histórica y la concentración son candidatas para explicar la fiabilidad del pronóstico. El producto $a_t M_t$ es una hipótesis exploratoria.
+
+**Un límite a la predicción.** Considérense las particiones centradas $a=(1,1,-1,-1)/2$ y $b=(1,-1,1,-1)/2$. Si todas las capas históricas siguen $a$, concentración y memoria valen uno. Con dos asuntos futuros que siguen $a$ el acierto balanceado vale 1. Si ambos siguen $b$ vale 0,25, aun con idénticos tamaños de grupo y polarización por asunto. Por tanto una garantía de transferencia exige alguna hipótesis que vincule destinos con historia, por ejemplo que se mantenga la distribución de direcciones. El piloto confronta esa posibilidad en una fuente concreta.
 
 **Qué sabemos después.** Sea $Q_*$ el operador construido solo para describir los temas futuros ya revelados. La transferencia geométrica es $R=v_t^\top Q_* v_t$. Para un eje futuro identificado $w_1$, sea $m_*=(v_t^\top w_1)^2$. Por descomposición espectral,
 
