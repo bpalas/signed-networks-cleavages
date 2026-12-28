@@ -7,8 +7,8 @@
 **[Artículo principal](spec.md)** · [Afirmaciones y pruebas](paper/claims.md) · [Estado](research/status.md) · [Orden de integración](paper/integration.md)
 
 1. Medir antagonismo, concentración temática y memoria sobre los mismos actores. Distinguir estabilidad del eje, continuidad de personas y anclaje externo.
-2. Replicar la [doble exclusión judicial](studies/scotus/README.md) en resoluciones ya exploradas de la ONU con bloqueo de familias repetidas. Comparar con tasas y con el eje anterior.
-3. Validar en orígenes posteriores si conocer la memoria ayuda a anticipar la ventaja del eje. La regla simple del piloto no recibió apoyo. Decidir si hay potencia antes de tocar otra reserva.
+2. La [doble exclusión judicial](studies/scotus/README.md) y su [réplica en la ONU](studies/un/README.md) muestran diferencias de soporte. Simular potencia con las máscaras de participación de ambas fuentes.
+3. Conservar el resultado de los tres pronósticos temporales de la ONU. La geometría y la memoria no superaron a la media histórica al anticipar la ventaja sobre tasas. Cualquier nueva prueba debe mantener ese rival y reservar períodos completos.
 4. En paralelo, preparar el [artículo de texto y datos de Chile](paper/text-and-data.md).
 
 La [estructura de trabajo](paper/repository.md) ordena la evidencia para el manuscrito. Las secciones siguientes conservan las preguntas y propuestas históricas. El registro de afirmaciones determina la prioridad actual.

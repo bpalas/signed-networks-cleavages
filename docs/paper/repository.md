@@ -44,8 +44,8 @@ Las pruebas sintéticas funcionan sin red. La primera reproducción empírica re
 |---|---|---|
 | Figura 1 | ¿Cómo pueden dos redes igual de polarizadas conservar o intercambiar los bandos? | [Ejemplo de cuatro actores](../research/cleavage.md) y casos sintéticos |
 | Figura 2 | ¿Cuántos ejes ordenan las capas y cuáles sobreviven al recambio? | [Cota geométrica](../spec.md) y [controles de identificación](../research/structural-memory/README.md). Falta calibración |
-| Figura 3 | ¿Qué pasa al ocultar dos áreas y todo el futuro? | [Corte Suprema](../studies/scotus/transfer.svg). Falta réplica en la ONU |
-| Figura 4 | ¿Cuándo añade valor la memoria a intensidad, tasas y actividad? | Pendiente de predicción por orígenes completos y evaluación externa |
+| Figura 3 | ¿Qué pasa al ocultar dos áreas y todo el futuro? | [Corte Suprema](../studies/scotus/transfer.svg) y [ONU](../studies/un/README.md). Comparar el soporte de los nulos |
+| Figura 4 | ¿Cuándo añade valor la memoria a intensidad, tasas y actividad? | [Pronósticos en la ONU](../studies/un/reliability.svg). Ninguna extensión supera a la media histórica en estos cortes |
 | Tabla de alcance | ¿Dónde hay anclaje externo, potencia y soporte para parejas nuevas? | [Contraste histórico](../research/predictive-memory.md) y [revisión de integraciones](integration.md) |
 
 La propuesta de contribución mínima es distinguir intensidad, geometría y persistencia con controles falsables. Si falla G4, el manuscrito debe mostrar dónde deja de funcionar la predicción y retirar la afirmación de ganancia incremental.

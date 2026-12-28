@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" role="img" aria-labelledby="title desc">
+<title id="title">ONU · Error al pronosticar la ventaja del eje</title>
+<desc id="desc">Cada columna corresponde a un quinquenio de prueba. Las barras más cortas indican menor error de pronóstico.</desc>
+<rect width="1100" height="480" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif" fill="#17334d">
+<text x="24" y="37" font-size="28" font-weight="700" text-anchor="start">ONU · Error al pronosticar la ventaja del eje</text>
+<text x="24" y="69" font-size="18" font-weight="400" text-anchor="start">Se pronostica la menor ventaja sobre las tasas individuales en dos temas excluidos.</text>
+<text x="24" y="96" font-size="18" font-weight="700" text-anchor="start">Raíz del error cuadrático medio en puntos porcentuales. Menor es mejor.</text>
+<text x="24" y="154" font-size="19" font-weight="700" text-anchor="start">Modelo</text>
+<text x="24" y="198" font-size="19" font-weight="400" text-anchor="start">Media histórica</text>
+<text x="24" y="243" font-size="19" font-weight="400" text-anchor="start">Base</text>
+<text x="24" y="288" font-size="19" font-weight="400" text-anchor="start">Base + concentración</text>
+<text x="24" y="333" font-size="19" font-weight="400" text-anchor="start">Base + memoria</text>
+<text x="24" y="378" font-size="19" font-weight="400" text-anchor="start">Base + ambas</text>
+<text x="375" y="135" font-size="21" font-weight="700" text-anchor="middle">2005–2009</text>
+<text x="375" y="158" font-size="16" font-weight="400" text-anchor="middle">15 pares de temas</text>
+<rect x="260" y="183" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="260" y="183" width="90.99" height="15" rx="3" fill="#086452"/>
+<text x="498" y="198" font-size="20" font-weight="700" text-anchor="end">5,96</text>
+<rect x="260" y="228" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="260" y="228" width="144.81" height="15" rx="3" fill="#086452"/>
+<text x="498" y="243" font-size="20" font-weight="700" text-anchor="end">9,48</text>
+<rect x="260" y="273" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="260" y="273" width="155.90" height="15" rx="3" fill="#086452"/>
+<text x="498" y="288" font-size="20" font-weight="700" text-anchor="end">10,21</text>
+<rect x="260" y="318" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="260" y="318" width="117.19" height="15" rx="3" fill="#086452"/>
+<text x="498" y="333" font-size="20" font-weight="700" text-anchor="end">7,67</text>
+<rect x="260" y="363" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="260" y="363" width="120.93" height="15" rx="3" fill="#086452"/>
+<text x="498" y="378" font-size="20" font-weight="700" text-anchor="end">7,92</text>
+<text x="653" y="135" font-size="21" font-weight="700" text-anchor="middle">2010–2014</text>
+<text x="653" y="158" font-size="16" font-weight="400" text-anchor="middle">15 pares de temas</text>
+<rect x="538" y="183" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="538" y="183" width="13.14" height="15" rx="3" fill="#086452"/>
+<text x="776" y="198" font-size="20" font-weight="700" text-anchor="end">0,86</text>
+<rect x="538" y="228" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="538" y="228" width="19.51" height="15" rx="3" fill="#086452"/>
+<text x="776" y="243" font-size="20" font-weight="700" text-anchor="end">1,28</text>
+<rect x="538" y="273" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="538" y="273" width="33.26" height="15" rx="3" fill="#086452"/>
+<text x="776" y="288" font-size="20" font-weight="700" text-anchor="end">2,18</text>
+<rect x="538" y="318" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="538" y="318" width="82.04" height="15" rx="3" fill="#086452"/>
+<text x="776" y="333" font-size="20" font-weight="700" text-anchor="end">5,37</text>
+<rect x="538" y="363" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="538" y="363" width="84.78" height="15" rx="3" fill="#086452"/>
+<text x="776" y="378" font-size="20" font-weight="700" text-anchor="end">5,55</text>
+<text x="931" y="135" font-size="21" font-weight="700" text-anchor="middle">2015–2019</text>
+<text x="931" y="158" font-size="16" font-weight="400" text-anchor="middle">10 pares de temas</text>
+<rect x="816" y="183" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="816" y="183" width="31.57" height="15" rx="3" fill="#086452"/>
+<text x="1054" y="198" font-size="20" font-weight="700" text-anchor="end">2,07</text>
+<rect x="816" y="228" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="816" y="228" width="46.06" height="15" rx="3" fill="#086452"/>
+<text x="1054" y="243" font-size="20" font-weight="700" text-anchor="end">3,02</text>
+<rect x="816" y="273" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="816" y="273" width="43.88" height="15" rx="3" fill="#086452"/>
+<text x="1054" y="288" font-size="20" font-weight="700" text-anchor="end">2,87</text>
+<rect x="816" y="318" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="816" y="318" width="47.50" height="15" rx="3" fill="#086452"/>
+<text x="1054" y="333" font-size="20" font-weight="700" text-anchor="end">3,11</text>
+<rect x="816" y="363" width="168" height="15" rx="3" fill="#e0e8ef"/>
+<rect x="816" y="363" width="45.37" height="15" rx="3" fill="#086452"/>
+<text x="1054" y="378" font-size="20" font-weight="700" text-anchor="end">2,97</text>
+<text x="24" y="413" font-size="17" font-weight="400" text-anchor="start">Todas las barras van de 0 a 11 puntos. Solo hay tres cortes temporales.</text>
+<text x="24" y="442" font-size="17" font-weight="400" text-anchor="start">La base usa intensidad, actividad, cobertura y proporción del bando menor.</text>
+</g></svg>
