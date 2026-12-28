@@ -1,0 +1,5 @@
+kind,pairs,auc,cells,gain,gain_min,gain_max
+observed,new,0.7316,16,0.0009,-0.0015,0.0061
+observed,all,0.8034,22,0.0029,0.0011,0.0044
+near,new,0.7385,4,0.0017,-0.0142,0.0109
+near,all,0.7902,15,0.0033,-0.0009,0.0073

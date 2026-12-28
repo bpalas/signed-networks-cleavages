@@ -4,11 +4,44 @@
 >
 > ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
 
+## [The Geometry and Memory of Social Cleavages](docs/spec.md)
+
+Can the same division organize several issues, persist through time and
+predict agreement on **two future issues excluded from training**?
+The [first pilot](docs/studies/scotus/README.md) covers 288 divided Supreme
+Court cases. Both targets beat a fixed-margin null in 30 of 30 overlapping
+exclusions and improve on a historical rate rule in 21. Only one or two
+distinct partitions occur per period. The proposed reliability ranking
+based on concentration and memory did not hold.
+
+The [UN study](docs/studies/un/README.md) evaluates 60 overlapping exclusions
+on previously explored votes. Only eight allow a varying conditional statistic
+on both issues. Economic development and human rights pass Holm in two
+periods. Only the later period also beats the rate rule on both issues.
+The historical mean forecasts the gain better than the geometry models
+at all three temporal cuts.
+
+[Claims and next experiment](docs/paper/claims.md) ·
+[Reproduction and project structure](docs/paper/repository.md) ·
+[Integration plan](docs/paper/integration.md) ·
+[Companion study on text and data](docs/paper/text-and-data.md)
+
 The proposed paper separates the existence of an antagonistic, cross-issue,
 persistent division from its incremental forecasting value. See the
 [four-actor example](docs/research/cleavage.md),
 [mathematical derivations](docs/research/cleavage-memory.md) and
 [strict test of global versus local information](docs/research/predictive-memory.md).
+
+## Experimentos
+
+**[01 · Capacidad predictiva temporal](docs/research/c2-pilot.md)**
+
+¿Puede una división política aprendida en el pasado anticipar acuerdos y
+conflictos entre actores sin historial conjunto en la red observada?
+El informe muestra cuántos pronósticos se cumplen para cada signo y a
+qué proporción de las parejas nuevas alcanza el modelo.
+
+[Resultados de los experimentos 01–05](docs/research/experiments/README.md) · [Experimentos pendientes e issues](docs/research/experiments/README.md#experimentos-pendientes)
 
 ## Research guide
 
@@ -29,10 +62,8 @@ separately, with a proposed independent test for each finding.
 | Controlled experiments | [Paired simulations](scripts/simulate_multiplex.py) · [Expected outcomes](docs/roadmap.md#primer-control-reproducible) |
 | Temporal estimation | [Time and topic controls](docs/research/supra-controls.md) · [Supra-Laplacian prototype](docs/supra.md) · [Experiment](configs/experiments/supra.yaml) |
 
-Keep hypotheses and decision criteria in `docs/research/`, reusable estimators
-in `julia/SignedRoles/src/`, and data builders in `python/signed_roles/builders/`.
-Use `scripts/` for entry points and `configs/experiments/` for repeatable runs.
-Link each result from the roadmap to its configuration or reproduction command.
+The [study guide](docs/paper/repository.md) maps new protocols to estimators,
+tests, tables and figures. Historical evidence stays in `docs/research/`.
 
 The thesis defines a cleavage
 (DF4) as a bipartition of a signed network that is antagonistic (Cl1),
@@ -41,8 +72,9 @@ external groups (Cl4), each clause against its own null. The repo builds
 signed networks from many fields and tests the same four clauses on each,
 with politics as the calibration case (`docs/df4.md`).
 
-Target: PLOS Complex Systems, special issue COMPLEX NETWORKS 2026
-(submission deadline 2027-03-19). Spun off from the MSc thesis
+The working target is PLOS Complex Systems / COMPLEX NETWORKS 2026.
+The [paper plan](docs/spec.md) distinguishes the internal target date from
+the official call. This project grew out of the MSc thesis
 `tesis-msc-datascience` (Chilean elite case).
 
 ## Pipeline
@@ -55,19 +87,21 @@ sources ──fetch──> data/raw ──builders──> data/processed/<domain
                          Python: clauses, levels, ranking ──> results/<experiment>/
 ```
 
-Python orchestrates, Julia computes; they only exchange Arrow files (contract
-in [`shared/schema.md`](shared/schema.md)). Every experiment is a YAML file in
-`configs/experiments/`, run with
+The historical DF4 pipeline exchanges Arrow files between Python and Julia
+under the [shared schema](shared/schema.md). The new pilot splits original
+decisions before projection and runs in Python. After [setup](#setup), run
 
 ```bash
-.venv/bin/python scripts/run_experiment.py configs/experiments/cleavage-search.yaml
+.venv/bin/python scripts/run_experiment.py configs/experiments/cleavage-pilot.yaml
 ```
 
-which writes the outputs and a `run.json` (commit, dirty flag, config, commands,
+The runner writes the outputs and a `run.json` (commit, dirty flag, config, commands,
 timings) to the experiment's `output` folder. `--dry-run` prints the commands.
 
 | Experiment | What it does |
 |---|---|
+| [`cleavage-pilot`](configs/experiments/cleavage-pilot.yaml) | Two unseen issues in a future period, conditional tests and [figure](docs/studies/scotus/transfer.svg) |
+| [`un-cleavage`](configs/experiments/un-cleavage.yaml) | First appearances, fixed-margin support, sensitivity and [temporal forecasts](docs/studies/un/reliability.svg) |
 | `build-data` | Download sources and build every network |
 | `df4` | Thesis definition of cleavage (Cl1 to Cl4) on politics, controls and other fields |
 | `cleavage-search` | Screening of Cl1 (axis, camps, symmetry, extent) against the SCM-FT null, with ranking |

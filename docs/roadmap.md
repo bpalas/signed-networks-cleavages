@@ -4,14 +4,14 @@
 >
 > ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
 
-**[Estado actual y siguiente experimento](research/status.md)** · Chile v5.
-La revisión temática y el control de persistencia en parejas nuevas pueden
-avanzar en paralelo con el procesamiento del corpus.
+**[Artículo principal](spec.md)** · [Afirmaciones y pruebas](paper/claims.md) · [Estado](research/status.md) · [Orden de integración](paper/integration.md)
 
-**Avances sobre la definición.** La [auditoría de Chile](research/memory-audit/README.md)
-reproduce la transferencia a parejas nuevas. La [prueba de alcance](research/predictive-memory.md)
-distingue la ausencia de historia de pareja de la ausencia de vecinos compartidos.
-El [control de DerStandard](research/derstandard-memory.md) compara aceleración y salto.
+1. Medir antagonismo, concentración temática y memoria sobre los mismos actores. Distinguir estabilidad del eje, continuidad de personas y anclaje externo.
+2. La [doble exclusión judicial](studies/scotus/README.md) y su [réplica en la ONU](studies/un/README.md) muestran diferencias de soporte. Simular potencia con las máscaras de participación de ambas fuentes.
+3. Conservar el resultado de los tres pronósticos temporales de la ONU. La geometría y la memoria no superaron a la media histórica al anticipar la ventaja sobre tasas. Cualquier nueva prueba debe mantener ese rival y reservar períodos completos.
+4. En paralelo, preparar el [artículo de texto y datos de Chile](paper/text-and-data.md).
+
+La [estructura de trabajo](paper/repository.md) ordena la evidencia para el manuscrito. Las secciones siguientes conservan las preguntas y propuestas históricas. El registro de afirmaciones determina la prioridad actual.
 
 ## Preguntas centrales
 
@@ -136,6 +136,12 @@ entre 1946 y 2019, 2.708 tienen una etiqueta temática y 1.391 tienen varias.
 - [ ] Completar las dos lecturas y conciliar los asuntos propuestos.
 - [x] [Auditar el corpus completo](research/corpus-audit.md).
 - [ ] Revisar los grupos completos antes de fijar las capas.
+- [x] [Comparar métodos temáticos y comunidades con neutrales en varios dominios](research/experiments/05/README.md).
+- [x] [Simular pérdidas de vínculos, inversiones de signo y exclusión de etiquetas ambiguas en la tesis](research/experiments/04-noise.md).
+- [x] [Fijar los actores elegibles por tema de origen](research/experiments/04.md).
+- [x] [Medir transferencia y dimensión efectiva en 13 temas](research/experiments/03.md).
+- [x] [Comparar los dos ejes históricos en las mismas parejas](research/c2-matched.md).
+- [x] [Piloto temporal con la red pública de la tesis](research/c2-pilot.md).
 - [ ] [Contrastar C2 en parejas nuevas y recurrentes](research/status.md)
   con los temas por titular y luego con las capas revisadas.
 

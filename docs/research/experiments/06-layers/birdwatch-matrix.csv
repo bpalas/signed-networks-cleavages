@@ -1,0 +1,8 @@
+window,source,target,pairs,auc
+1,pandemic,pandemic,440,0.5421
+2,elections,elections,951,0.5386
+2,pandemic,elections,951,0.5406
+2,elections,pandemic,1028,0.6041
+2,pandemic,pandemic,1028,0.5245
+2,elections,policing,863,0.5662
+2,pandemic,policing,863,0.5436

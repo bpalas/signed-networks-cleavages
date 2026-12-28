@@ -1,0 +1,13 @@
+year,source,target,pool,active,total,unseen,negative,positive,accuracy,null
+2014,campana_electoral,politica_partidos,39,31,1037,750,16,18,0.67013889,0.48057085
+2018,campana_electoral,politica_partidos,39,34,1356,988,19,17,0.73065015,0.56853138
+2022,campana_electoral,politica_partidos,39,31,1822,1438,18,21,0.54365079,0.56351192
+2014,campana_electoral,proceso_constituyente,39,20,705,606,17,13,0.57239819,0.54294113
+2018,campana_electoral,proceso_constituyente,39,36,2466,2205,70,12,0.62023810,0.48458816
+2022,campana_electoral,proceso_constituyente,39,37,3362,3129,60,48,0.63958333,0.51086295
+2014,politica_partidos,campana_electoral,33,32,1543,1258,42,18,0.64285714,0.53575004
+2018,politica_partidos,campana_electoral,33,30,1795,1427,40,15,0.72500000,0.53479313
+2022,politica_partidos,campana_electoral,33,27,1828,1444,20,11,0.73409091,0.55506416
+2014,politica_partidos,proceso_constituyente,33,24,705,610,17,11,0.53743316,0.66953852
+2018,politica_partidos,proceso_constituyente,33,30,2466,2238,66,17,0.66443850,0.51312498
+2022,politica_partidos,proceso_constituyente,33,33,3362,3032,61,25,0.56688525,0.51420667

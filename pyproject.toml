@@ -21,6 +21,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.8"]
 climate = ["h5py>=3.12"]
+derstandard = ["duckdb>=1.1", "matplotlib>=3.9"]
+bench = ["scikit-learn>=1.7", "xgboost-cpu>=3"]
 topics = ["scikit-learn==1.7.2"]
 clustering = [
     "numpy<2.4",
