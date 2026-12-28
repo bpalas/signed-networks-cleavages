@@ -111,6 +111,9 @@ def test_the_reserve_needs_the_seal_and_is_used_once(tmp_path, monkeypatch):
     confirm.seal()
     with pytest.raises(OSError, match="no network"):
         confirm.main("confirm")
+    # The broken run spent its seal. The next one stops before it touches the data.
+    with pytest.raises(SystemExit, match="already opened"):
+        confirm.main("confirm")
     confirm.seal()
     events = json.loads(confirm.SEAL.read_text())
     assert [e["event"] for e in events] == ["sealed", "sealed", "opened", "sealed"]

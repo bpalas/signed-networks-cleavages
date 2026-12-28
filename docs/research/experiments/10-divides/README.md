@@ -23,8 +23,9 @@ ejecutado.
 
 - **Intensidad.** Cuántos puntos más de acuerdo hay dentro de un bando que entre bandos. Un valor de 0,30 son
   30 puntos.
-- **Bandos.** Qué parte de la división de una fecha explican los bandos de la otra. Si queda el 80 %, cambió de
-  lado una de cada veinte personas. Si queda el 64 %, una de cada diez.
+- **Bandos.** Qué parte de la división de una fecha explican los bandos de la otra. No es un porcentaje de
+  personas. También baja si cambia el peso de dos divisiones fijas, sin que nadie cambie de lado
+  ([por qué](../../structural-memory/README.md#2-qué-miden-los-triángulos-y-qué-no-identifican)).
 - **Vaivén de los asuntos.** La intensidad también se mueve porque se votan otras cosas. Se mide entre la
   primera y la segunda mitad de un mismo período, y se suma al error de cada cambio entre fechas.
 - **Cambio seguro.** El intervalo del 90 %, con error y vaivén, no incluye «igual».

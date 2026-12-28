@@ -2,7 +2,8 @@
 
 `rehearse` runs the whole procedure on the Senate, already explored. `confirm` downloads and opens
 the House, never used in this project. It refuses to run if the protocol or the code changed after
-the last seal, or if there is already a verdict. Every seal and every opening stays written.
+the last seal, or if there is already a verdict. An opening spends its seal, so a run that breaks
+needs a new one before it can be repeated. Every seal and every opening stays written.
 
     .venv/bin/python -m scripts.divides_confirm rehearse
     .venv/bin/python -m scripts.divides_confirm seal
@@ -134,6 +135,8 @@ def main(name):
             raise SystemExit("The protocol is not sealed.")
         if used():
             raise SystemExit("The reserve was already used.")
+        if past()[-1]["event"] != "sealed":
+            raise SystemExit("The last seal was already opened. Write what broke and seal again.")
         if seals[-1]["sha256"] != digest():
             raise SystemExit("The protocol or the code changed after the seal.")
         log("opened")
