@@ -103,7 +103,12 @@ def score(forecast, target, seed, positions):
         raise ValueError("At least two positions required")
     x = matrix(target, forecast.actors)
     valid = (x == 1).any(axis=0) & (x == -1).any(axis=0) & (np.isfinite(x).sum(axis=0) >= 3)
-    row = dict(cases=x.shape[1], evaluated=int(valid.sum()), p=1.0, status="no divided cases")
+    row = {
+        "cases": x.shape[1],
+        "evaluated": int(valid.sum()),
+        "p": 1.0,
+        "status": "no divided cases",
+    }
     if not valid.any():
         return row
     x = x[:, valid]
@@ -140,7 +145,7 @@ def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions):
         for pair in combinations(sorted(areas), 2):
             sources = sorted(set(areas) - set(pair))
             train = data[data.year.between(start, end) & data.topic.isin(sources)]
-            row = dict(origin=end, test_end=finish, first=pair[0], second=pair[1], p=1.0)
+            row = {"origin": end, "test_end": finish, "first": pair[0], "second": pair[1], "p": 1.0}
             step = seed + 3 * len(rows)
             rows.append(row)
             try:
@@ -184,7 +189,7 @@ def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions):
 def summarize(frame):
     """Descriptive summaries only. Each decision reappears in several topic exclusions."""
     for origin, g in frame.groupby("origin"):
-        row = dict(origin=origin, pairs=len(g), both_vs_null=int(g.passes_null.sum()))
+        row = {"origin": origin, "pairs": len(g), "both_vs_null": int(g.passes_null.sum())}
         measured = g[g.status == "ok"].copy()
         row["measured"] = len(measured)
         if len(measured):
