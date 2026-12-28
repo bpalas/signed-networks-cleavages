@@ -79,8 +79,16 @@ def label_codes(table, sample):
 
 def same_label(codes, i, j, period):
     """+1 if both actors share the label in that half-year, -1 if not, 0 if unknown."""
-    column = codes.columns.get_indexer(period)
-    a, b = (codes.to_numpy()[codes.index.get_indexer(x), column] for x in (i, j))
+    table, column = codes.fillna(-1).to_numpy(), codes.columns.get_indexer(period)
+    if not table.size:
+        return np.zeros(len(column), dtype=int)
+
+    def label(actors):
+        row = codes.index.get_indexer(actors)
+        # An absent actor or half-year is unknown. As an index, -1 would read the last one.
+        return np.where((row < 0) | (column < 0), -1, table[row, column])
+
+    a, b = label(i), label(j)
     return np.where((a < 0) | (b < 0), 0, np.where(a == b, 1, -1))
 
 

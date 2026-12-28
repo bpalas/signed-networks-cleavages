@@ -37,6 +37,16 @@ def test_labels_follow_the_half_year_of_the_article():
     assert same("office", "government") == [1, -1, 1]
 
 
+def test_an_absent_actor_or_half_year_is_unknown():
+    codes = ca.label_codes(LABELS[LABELS.aid != 3], "main")["coalition"]
+    i, j = np.array([1, 9, 1, 1]), np.array([9, 2, 2, 2])
+    assert list(ca.same_label(codes, i, j, ["2014H1", "2014H1", "2030H1", "2014H1"])) == [0, 0, 0, 1]
+    # The pivot leaves an empty cell where an actor has no row in a half-year.
+    gap = ca.label_codes(LABELS.drop(index=4), "main")["coalition"]
+    assert list(ca.same_label(gap, i[:1], np.array([2]), ["2014H2"])) == [0]
+    assert list(ca.same_label(codes.iloc[:0], i, j, ["2014H1"] * 4)) == [0] * 4
+
+
 def test_one_vote_per_pair_and_ties_give_no_forecast():
     rows = pd.DataFrame(
         {
