@@ -109,6 +109,7 @@ def test_valid_path_and_joint_correction():
     reverse = data.assign(event=data.event + "x", choice=-data.choice)
     frame = trials(pd.concat([data, reverse]))
     assert frame.status.eq("ok").all()
+    assert frame.partition.nunique() == 1
     assert (frame.p == frame[["a_p", "b_p"]].max(axis=1)).all()
     assert (frame.holm >= frame.p).all()
     assert np.allclose(frame.min_excess, frame[["a_excess", "b_excess"]].min(axis=1))

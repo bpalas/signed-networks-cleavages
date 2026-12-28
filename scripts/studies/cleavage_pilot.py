@@ -142,6 +142,7 @@ def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions):
     for start, split, end, finish in windows:
         if not start <= split < end < finish:
             raise ValueError("Invalid year boundaries")
+        partitions = {}
         for pair in combinations(sorted(areas), 2):
             sources = sorted(set(areas) - set(pair))
             train = data[data.year.between(start, end) & data.topic.isin(sources)]
@@ -154,7 +155,11 @@ def evaluate(data, areas=AREAS, windows=WINDOWS, *, seed, positions):
                 row.update(status=str(exc))
                 continue
             now = fitted.current
+            # Count distinct rules, invariant to flipping every camp. Export only local IDs.
+            z = fitted.predictions[0]
+            signature = (tuple(fitted.actors), tuple(z * z[np.flatnonzero(z)[0]]))
             row.update(
+                partition=partitions.setdefault(signature, 1 + len(partitions)),
                 actors=len(fitted.actors),
                 classified=np.count_nonzero(fitted.predictions[0]),
                 disagreement=fitted.disagreement,
@@ -193,6 +198,7 @@ def summarize(frame):
         measured = g[g.status == "ok"].copy()
         row["measured"] = len(measured)
         if len(measured):
+            row["partitions"] = measured.partition.nunique()
             row["both_vs_rate"] = int((measured.min_gain > 1e-12).sum())
             for name in ("ba", "prior_ba", "rate_ba", "null_ba"):
                 row[name] = measured[[f"a_{name}", f"b_{name}"]].to_numpy().mean()
