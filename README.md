@@ -14,6 +14,13 @@ exclusions and improve on a historical rate rule in 21. Only one or two
 distinct partitions occur per period. The proposed reliability ranking
 based on concentration and memory did not hold.
 
+The [UN study](docs/studies/un/README.md) evaluates 60 overlapping exclusions
+on previously explored votes. Only eight allow a varying conditional statistic
+on both issues. Economic development and human rights pass Holm in two
+periods. Only the later period also beats the rate rule on both issues.
+The historical mean forecasts the gain better than the geometry models
+at all three temporal cuts.
+
 [Claims and next experiment](docs/paper/claims.md) ·
 [Reproduction and project structure](docs/paper/repository.md) ·
 [Integration plan](docs/paper/integration.md) ·
@@ -83,6 +90,7 @@ timings) to the experiment's `output` folder. `--dry-run` prints the commands.
 | Experiment | What it does |
 |---|---|
 | [`cleavage-pilot`](configs/experiments/cleavage-pilot.yaml) | Two unseen issues in a future period, conditional tests and [figure](docs/studies/scotus/transfer.svg) |
+| [`un-cleavage`](configs/experiments/un-cleavage.yaml) | First appearances, fixed-margin support, sensitivity and [temporal forecasts](docs/studies/un/reliability.svg) |
 | `build-data` | Download sources and build every network |
 | `df4` | Thesis definition of cleavage (Cl1 to Cl4) on politics, controls and other fields |
 | `cleavage-search` | Screening of Cl1 (axis, camps, symmetry, extent) against the SCM-FT null, with ranking |

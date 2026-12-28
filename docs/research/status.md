@@ -1,10 +1,11 @@
 # Estado de la investigación
 
-**Prioridad del artículo principal.** Replicar el [piloto 11](../studies/scotus/README.md)
-en resoluciones ya examinadas de la ONU. El eje judicial transfiere a ambos
-destinos frente al nulo condicional. La regla simple que combina concentración
-y memoria no anticipa dónde gana más. Probar la ganancia incremental con
-orígenes completos y mantener cerradas las reservas pendientes.
+**Prioridad del artículo principal.** Medir potencia con las máscaras reales del
+[piloto judicial](../studies/scotus/README.md) y de la [réplica en la ONU](../studies/un/README.md).
+Solo ocho de los 60 pares de la ONU permiten un contraste condicional variable en ambos destinos.
+Desarrollo económico y derechos humanos superan Holm en dos períodos y vencen también a tasas en uno.
+La media histórica predice la ventaja con menor error que las extensiones de memoria en los tres cortes.
+Mantener cerradas las reservas pendientes.
 Ver [especificación](../spec.md) y [criterios de avance](../paper/claims.md).
 
 **Pregunta del manuscrito.** [¿Cuándo una división política

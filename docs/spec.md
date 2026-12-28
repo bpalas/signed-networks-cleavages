@@ -4,7 +4,7 @@
 
 **Destino de trabajo.** COMPLEX NETWORKS 2026 / PLOS Complex Systems. El 19 de marzo de 2027 es el objetivo interno heredado del proyecto. La convocatoria, elegibilidad y fecha oficial aún requieren verificación.
 
-[Plan de pruebas](paper/claims.md) · [Piloto 11](studies/scotus/README.md) · [Estructura del repositorio](paper/repository.md) · [Revisión de PR](paper/integration.md)
+[Plan de pruebas](paper/claims.md) · [Piloto 11](studies/scotus/README.md) · [Piloto 12](studies/un/README.md) · [Estructura del repositorio](paper/repository.md) · [Revisión de PR](paper/integration.md)
 
 ## Dos artículos, un contrato de observación
 
