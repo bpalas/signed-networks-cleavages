@@ -1,0 +1,20 @@
+name: identification
+output: results/identification
+env:
+  PYTHONPATH: "python:."
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+steps:
+  - python: scripts/studies/identification.py
+    name: check
+    args: ["{output}", "--check"]
+  - parallel:
+      - python: scripts/studies/identification.py
+        name: scotus
+        args: ["{output}", "--system", "scotus", "--workers", 3]
+      - python: scripts/studies/identification.py
+        name: un
+        args: ["{output}", "--system", "un", "--workers", 3]
+      - python: scripts/studies/identification.py
+        name: ep
+        args: ["{output}", "--system", "ep", "--reps", 60, "--positions", 1000, "--workers", 5]
