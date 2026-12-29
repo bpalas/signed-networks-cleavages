@@ -4,6 +4,10 @@ Las [tres prioridades](priorities.md) ordenan los próximos contrastes. La [espe
 
 ## Reproducción mínima
 
+Para empezar con el [control sintético del estudio 15A](../studies/cleavage/README.md), seguir el [README en español](../../README.md#reproducir-el-estudio-15a) o [en inglés](../../README.en.md#reproduce-study-15a). La [guía de trabajo](../../CLAUDE.md) mantiene las tres contribuciones y las reservas de datos.
+
+### Piloto judicial
+
 Desde la raíz en Linux o WSL con Python 3.11 o posterior, en un entorno nuevo,
 
 ```bash
@@ -33,7 +37,7 @@ Las pruebas sintéticas funcionan sin red. La primera reproducción empírica re
 
 ## Qué incluir en la siguiente PR experimental
 
-1. Declarar G1–G5 según corresponda. Fijar fuente y versión, exposición previa, unidad indivisible, panel, temas, cortes, pronóstico, rivales, nulo, cobertura mínima, incertidumbre y criterio de abandono. Para confirmación registrar la huella de datos y código y documentar toda apertura.
+1. Declarar G1–G6 según corresponda. Fijar fuente y versión, exposición previa, unidad indivisible, panel, temas, cortes, pronóstico, rivales, nulo, cobertura mínima, incertidumbre y criterio de abandono. Para confirmación registrar la huella de datos y código y documentar toda apertura.
 2. Verificar que un cambio de votos o actores en los destinos deje intactas las estimaciones históricas. Conservar casos sin eje, sin contraste o sin movilidad. Mostrar cuántos actores, objetos y particiones distintos sustentan cada resumen.
 3. Ejecutar en una copia limpia y guardar el manifiesto. Revisar permisos y publicar solo agregados autorizados. Mantener fuentes, identificadores, asignaciones, anotaciones individuales y credenciales fuera de Git.
 4. Enlazar protocolo, tablas, figura y conclusión desde el registro. Comunicar fallos y análisis añadidos después de observar los resultados. Evitar renombrar retrospectivamente un piloto como confirmación.

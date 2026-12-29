@@ -8,7 +8,11 @@ potencia frente a giros casi ortogonales con señal fuerte. El [giro libre](../p
 puede conservar parecido por azar. En el [estudio 14](../studies/definition/README.md)
 queda por validar el antagonismo de la partición y el alcance conjunto.
 
-**Decisión.** Desarrollar el estudio 15 con los paneles ya explorados.
+**Estudio 15A.** La [regla estricta](../paper/mathematical-properties.md)
+ya tiene un [control sintético reproducible](../studies/cleavage/README.md).
+Su garantía determinista se refiere a una partición fija en un panel completo.
+
+**Decisión.** Calibrar el estudio 15B con los paneles ya explorados.
 Mantener cerradas las reservas. Ver [especificación](../spec.md) y [criterios de avance](../paper/claims.md).
 
 **Pregunta del manuscrito.** [¿Cuándo una división política

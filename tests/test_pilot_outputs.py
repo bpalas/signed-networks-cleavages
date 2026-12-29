@@ -63,7 +63,8 @@ def test_figure_comes_from_the_public_table():
 
 def test_research_entry_points_have_local_destinations():
     docs = ROOT / "docs"
-    pages = [ROOT / "README.md", docs / "spec.md", docs / "roadmap.md", docs / "research/status.md"]
+    pages = [ROOT / name for name in ("README.md", "README.en.md", "CLAUDE.md")]
+    pages.extend([docs / "spec.md", docs / "roadmap.md", docs / "research/status.md"])
     pages.extend((docs / "paper").glob("*.md"))
     pages.extend((docs / "studies").rglob("*.md"))
     for page in pages:
