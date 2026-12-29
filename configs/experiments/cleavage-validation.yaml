@@ -1,0 +1,9 @@
+name: cleavage-validation
+output: results/cleavage-validation
+env:
+  PYTHONPATH: "python:."
+  OPENBLAS_NUM_THREADS: 1
+steps:
+  - python: scripts/studies/cleavage_validation.py
+    name: sinteticos
+    args: ["{output}"]
