@@ -5,10 +5,10 @@ solo en parte (resumen o fragmentos del HTML); las marcadas [verificar] hay que
 leerlas completas antes de citarlas. Ampliada el 2026-12-28 con la sección 8,
 el orden de lectura y los premios de 2026.
 
-Conclusión: la literatura trata balance y polarización. Nadie formaliza un
-clivaje de varias cláusulas (antagónica, alineada, persistente, anclada; DF4
-de la tesis) ni lo compara entre dominios con la política como control. Dos
-revisiones recientes nombran ese hueco como problema abierto.
+La revisión inicial propone estudiar conjuntamente las cuatro cláusulas de
+DF4 y compararlas entre dominios. Su cobertura parcial impide afirmar
+prioridad académica. Ver la [delimitación de la contribución](research/contribution.md)
+y los contrastes que podrían debilitarla.
 
 ## 1. La conclusión depende del nulo
 

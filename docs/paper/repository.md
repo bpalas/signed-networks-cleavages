@@ -1,6 +1,6 @@
 # Cómo pasar de una pregunta a una figura
 
-La [especificación](../spec.md) fija la pregunta común. El [registro](claims.md) separa los resultados de las hipótesis pendientes. El [piloto judicial](../studies/scotus/README.md) ofrece un ejemplo completo. Las rutas previas se mantienen para reproducir los estudios históricos.
+Las [tres prioridades](priorities.md) ordenan los próximos contrastes. La [especificación](../spec.md) fija la pregunta común. El [registro](claims.md) separa los resultados de las hipótesis pendientes. El [piloto judicial](../studies/scotus/README.md) ofrece un ejemplo completo. Las rutas previas se mantienen para reproducir los estudios históricos.
 
 ## Reproducción mínima
 
@@ -14,7 +14,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/run_experiment.py configs/experiments/cleavage-pilot.yaml
 ```
 
-Las pruebas sintéticas funcionan sin red. La primera reproducción empírica requiere descargar SCDB o disponer del archivo verificado en caché. El piloto funciona en Python. Para el conjunto completo de pruebas y el DF4 histórico, seguir también la [instalación de Julia](../../README.md#setup). La [integración continua](../../.github/workflows/ci.yml) ejecuta Ruff, pytest y las pruebas de Julia.
+Las pruebas sintéticas funcionan sin red. La primera reproducción empírica requiere descargar SCDB o disponer del archivo verificado en caché. El piloto funciona en Python. Para el conjunto completo de pruebas y el DF4 histórico, seguir también la [instalación de Julia](../../README.md#setup). Para ejecutar también las pruebas del foro se necesita el extra `derstandard`. La [integración continua](../../.github/workflows/ci.yml) ejecuta Ruff, pytest y las pruebas de Julia.
 
 ## Estructura del trabajo
 
@@ -43,7 +43,7 @@ Las pruebas sintéticas funcionan sin red. La primera reproducción empírica re
 | Pieza | Pregunta que responde | Estado |
 |---|---|---|
 | Figura 1 | ¿Cómo pueden dos redes igual de polarizadas conservar o intercambiar los bandos? | [Ejemplo de cuatro actores](../research/cleavage.md) y casos sintéticos |
-| Figura 2 | ¿Cuántos ejes ordenan las capas y cuáles sobreviven al recambio? | [Cota geométrica](../spec.md) y [controles de identificación](../research/structural-memory/README.md). Falta calibración |
+| Figura 2 | ¿Cuántos ejes ordenan las capas y cuáles sobreviven al recambio? | [Cota geométrica](../spec.md) y [controles de identificación](../research/structural-memory/README.md). [Calibración parcial](../studies/identification/README.md) |
 | Figura 3 | ¿Qué pasa al ocultar dos áreas y todo el futuro? | [Corte Suprema](../studies/scotus/transfer.svg) y [ONU](../studies/un/README.md). Comparar el soporte de los nulos |
 | Figura 4 | ¿Cuándo añade valor la memoria a intensidad, tasas y actividad? | [Pronósticos en la ONU](../studies/un/reliability.svg). Ninguna extensión supera a la media histórica en estos cortes |
 | Tabla de alcance | ¿Dónde hay anclaje externo, potencia y soporte para parejas nuevas? | [Contraste histórico](../research/predictive-memory.md) y [revisión de integraciones](integration.md) |

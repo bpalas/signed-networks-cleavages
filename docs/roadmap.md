@@ -4,11 +4,11 @@
 >
 > ¿Bajo qué condiciones los conflictos de distintas capas de una red se organizan alrededor de un mismo eje de división, y cómo emerge, persiste o desaparece ese eje en el tiempo?
 
-**[Artículo principal](spec.md)** · [Afirmaciones y pruebas](paper/claims.md) · [Estado](research/status.md) · [Orden de integración](paper/integration.md)
+**[Artículo principal](spec.md)** · [Afirmaciones y pruebas](paper/claims.md) · [Estado](research/status.md) · [Historial de integración](paper/integration.md)
 
-1. Medir antagonismo, concentración temática y memoria sobre los mismos actores. Distinguir estabilidad del eje, continuidad de personas y anclaje externo.
-2. La [doble exclusión judicial](studies/scotus/README.md) y su [réplica en la ONU](studies/un/README.md) muestran diferencias de soporte. Simular potencia con las máscaras de participación de ambas fuentes.
-3. Conservar el resultado de los tres pronósticos temporales de la ONU. La geometría y la memoria no superaron a la media histórica al anticipar la ventaja sobre tasas. Cualquier nueva prueba debe mantener ese rival y reservar períodos completos.
+1. [Definición](paper/definition.md). Estimar una partición común y contrastar el antagonismo en casos separados. Validar una regla de alcance de al menos dos temas y dos períodos.
+2. [Identificación](paper/priorities.md). Los controles de potencia muestran sensibilidad al grado de solapamiento permitido. Calibrar la regla completa con recambio parcial, mezcla de ejes y decisiones encadenadas.
+3. [Transferencia judicial](studies/scotus/README.md) y [ONU](studies/un/README.md). Mantener la doble exclusión y la comparación de tasas. La memoria no mejoró de forma general el pronóstico de la ventaja. Esperar a la calibración antes de escoger una réplica.
 4. En paralelo, preparar el [artículo de texto y datos de Chile](paper/text-and-data.md).
 
 La [estructura de trabajo](paper/repository.md) ordena la evidencia para el manuscrito. Las secciones siguientes conservan las preguntas y propuestas históricas. El registro de afirmaciones determina la prioridad actual.

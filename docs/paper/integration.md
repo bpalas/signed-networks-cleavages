@@ -1,4 +1,23 @@
-# Qué incorporar a la rama principal
+# Historial de integración y decisiones científicas
+
+## Revisión del 29 de diciembre de 2026
+
+La [prioridad del manuscrito](priorities.md) es comprobar una misma partición en varios asuntos y períodos. Conservar un estudio en el repositorio permite auditar sus resultados. Las condiciones de confirmación siguen en el [registro de afirmaciones](claims.md).
+
+| PR | Decisión |
+|---|---|
+| 51, 52 y 53 | Integradas en la base de esta revisión. La apertura del 10 consume el sello, se corrigió el tratamiento de afiliaciones ausentes y se documentó el volumen de los sorteos del foro. |
+| 35 | Cerrada al quedar desactualizada la organización en dos frentes. La [guía del repositorio](repository.md) distingue los dos artículos. |
+| 36 y 37 | Cerradas tras recuperar los doce archivos nuevos mediante [63](https://github.com/bpalas/signed-networks-cleavages/pull/63). [Métodos para Chile](text-and-data.md) con validación humana y calibración aún pendientes. |
+| 44 | Integrada mediante [64](https://github.com/bpalas/signed-networks-cleavages/pull/64). La carga opcional exige versión y derechos confirmados. Solo se ejecutaron pruebas sin conexión de esta herramienta. |
+| [58](https://github.com/bpalas/signed-networks-cleavages/pull/58) | [Senado](../research/senate-topics.md) como fuente de desarrollo. Se filtran las dos tablas antes de la unión y se detectan cachés incompletas. |
+| [59](https://github.com/bpalas/signed-networks-cleavages/pull/59) y [60](https://github.com/bpalas/signed-networks-cleavages/pull/60) | Conservar el método original con `--legacy` y las correcciones por separado. [Comparación de las dos calibraciones](priorities.md) y [límites del estimador](definition.md). |
+| [61](https://github.com/bpalas/signed-networks-cleavages/pull/61) | [DerStandard](../research/derstandard-align.md) como alineación retrospectiva. El panel y la selección de secciones dependen de todo el período. |
+| [62](https://github.com/bpalas/signed-networks-cleavages/pull/62) | [Birdwatch](../research/birdwatch-axes.md) como contraste de dimensión. Los resultados de potencia por parte no bastan para conocer la potencia conjunta en todas las condiciones. |
+
+## Registro anterior a la integración de los pilotos 11 y 12
+
+Las recomendaciones siguientes describen el estado previo. Los números de línea y las observaciones corresponden a las revisiones enlazadas en el inventario histórico.
 
 Revisión de las 25 propuestas abiertas al partir de [e39a5d8](https://github.com/bpalas/signed-networks-cleavages/tree/e39a5d8150c450bd9bc58b5f4691e5ea19182e44). El [inventario](../research/structural-memory/branches.md) enlaza las revisiones exactas. Las PR 50 y 55 ya están en esa base. Esta página propone un orden de integración. Las ramas originales conservan sus resultados y su estado.
 
