@@ -65,8 +65,8 @@ mirar los datos.
 | De 2 a 3 ejes | 0,0829 | 0,0001 | −0,0002 a 0,0005 | −0,0001 a 0,0004 |
 
 El segundo eje baja el ECM un 0,3 %, y a lo más un 0,8 % según el intervalo. En
-el artículo baja un 12 % (RMSE de 0,3085 a 0,2899). Con un segundo eje simulado a
-razón 0,86, la prueba lo detecta en 20 de 20 casos. A razón 0,5, en 6 de 20.
+el artículo baja un 12 % (RMSE de 0,3085 a 0,2899). Ambos intervalos de la
+parte 1 incluyen cero. La regla conjunta de las partes 1 y 2 queda sin respaldo.
 
 | Parte 2 · tema reservado | Notas | Votos | ECM con un eje | Mejora con dos | p Holm, permutación | p Holm, referencia de un eje |
 |---|---:|---:|---:|---:|---:|---:|
@@ -76,16 +76,33 @@ razón 0,86, la prueba lo detecta en 20 de 20 casos. A razón 0,5, en 6 de 20.
 | Migración | 18 | 125 | 0,0697 | −0,0002 | 1 | 1 |
 | Armas | 27 | 192 | 0,1056 | 0,0055 | 0,015 | 0,0495 |
 
-Tres temas pasan la regla fijada, pero **la regla no es confiable**: con un solo
-eje verdadero se cumple en 6 de 30 simulaciones. Permutar el segundo eje
-detecta también correcciones menores del primero. Frente a la referencia solo
-queda armas, con 27 notas y un p en el mínimo que permiten 100 simulaciones. Es
-una pista, no un hallazgo. En pandemia la mejora es del 0,15 % del ECM. En el
-artículo, el segundo eje baja el de COVID cerca de un 35 %.
+Tres temas pasan la regla de permutación de la parte 2. En simulaciones con un
+solo eje verdadero, **6 de 30** también superan el mínimo de dos temas de esta
+parte. La permutación puede detectar correcciones menores del primer eje.
+Frente a la referencia añadida tras observar los datos solo queda armas, con
+27 notas y un p ajustado en el mínimo que permiten 100 simulaciones. Es una
+pista exploratoria. En pandemia la mejora es del 0,15 % del ECM. En el artículo,
+el segundo eje baja el de COVID cerca de un 35 %.
 
 **Parte 3.** En 365 notas, el acierto por parejas pasa de 77,4 % con un eje a
 76,8 % con dos (−0,6 puntos, IC 95 % de −1,4 a 0,1). Sumar un eje no mejora
 nuestro pronóstico.
+
+## Alcance de la calibración
+
+La [tabla de potencia](birdwatch-axes-power.csv) conserva la frecuencia de
+éxito de cada parte por separado. A razón 0,86 las dos partes pasan en las
+mismas 20 de 20 simulaciones. A razón 0,5 pasan 6 de 20 en la primera y 12 de
+20 en la segunda. Entre cero y seis pudieron pasar ambas. Para medir la
+frecuencia de aciertos y falsos positivos de la regla conjunta en todos los
+escenarios falta guardar la intersección por réplica.
+
+En la parte 2, el [código](../../scripts/birdwatch_axes.py) usa 20 divisiones
+por mitades y 999 permutaciones en los datos observados. Para simular la
+decisión usa cinco divisiones y hasta 199 permutaciones, con parada anticipada.
+Las 100 simulaciones de referencia usan cinco divisiones. Estos resultados
+orientan sobre la sensibilidad del método. Antes de usar la regla en una
+confirmación conviene igualar los presupuestos y repetir la calibración.
 
 ## Qué significa para el clivaje
 

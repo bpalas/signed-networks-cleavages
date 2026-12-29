@@ -472,15 +472,26 @@ def load_votes(first=EARLY[0], last=EARLY[-1]):
     """
     if not EARLY[0] <= first <= last <= EARLY[-1]:
         raise ValueError(f"Only congresses {EARLY[0]} to {EARLY[-1]} are open")
-    calls = pd.read_parquet(DATA_INTERIM / "senate_topics.parquet")
-    calls = one_per_bill(calls[calls.congress.between(first, last)])
+    filters = [("congress", ">=", first), ("congress", "<=", last)]
+    calls = pd.read_parquet(
+        DATA_INTERIM / "senate_topics.parquet", engine="pyarrow", filters=filters
+    )
+    if calls.empty:
+        raise ValueError("No roll calls in the requested range. Rebuild the Senate topic cache.")
+    calls = one_per_bill(calls)
+    if calls.empty:
+        raise ValueError("No contested bills with a topic in the requested range")
     calls = calls.assign(
         event=calls.congress * 10_000 + calls.rollnumber,
         year=calls.date.str[:4].astype(int),
         topic=calls.policy_area,
     )[["congress", "rollnumber", "event", "bill", "date", "year", "topic"]]
-    votes = pd.read_parquet(DATA_INTERIM / "senate_votes.parquet")
-    votes = votes.merge(calls, on=["congress", "rollnumber"], validate="m:1")
+    votes = pd.read_parquet(
+        DATA_INTERIM / "senate_votes.parquet", engine="pyarrow", filters=filters
+    )
+    votes = votes.merge(calls, how="right", on=["congress", "rollnumber"], validate="m:1")
+    if votes.icpsr.isna().any():
+        raise ValueError("Missing member votes for selected bills. Rebuild the Senate vote cache.")
     votes["actor"] = votes.icpsr.replace(SECOND_CODE)
     votes["choice"] = votes.vote.where(votes.vote != 0)
     return votes.drop(columns=["icpsr", "vote"])

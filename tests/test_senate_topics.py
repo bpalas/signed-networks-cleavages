@@ -233,3 +233,48 @@ def test_studies_get_one_vote_per_bill_and_never_the_closed_congresses(tmp_path,
     for first, last in ((79, 101), (101, 114), (78, 100)):
         with pytest.raises(ValueError, match="open"):
             st.load_votes(first, last)
+
+
+def test_study_filters_both_parquet_reads_before_joining(tmp_path, monkeypatch):
+    monkeypatch.setattr(st, "DATA_INTERIM", tmp_path)
+    calls = pd.DataFrame(
+        [(c, 1, "1963-03-01", f"{c}-s-1", "Defense", True) for c in (87, 88, 89, 101)],
+        columns=["congress", "rollnumber", "date", "bill", "policy_area", "contested"],
+    )
+    calls.to_parquet(tmp_path / "senate_topics.parquet")
+    votes = calls[["congress", "rollnumber"]].assign(icpsr=7, vote=1)
+    votes.to_parquet(tmp_path / "senate_votes.parquet")
+    read = pd.read_parquet
+    seen = {}
+
+    def check(path, **kwargs):
+        frame = read(path, **kwargs)
+        seen[path.name] = set(frame.congress)
+        return frame
+
+    monkeypatch.setattr(pd, "read_parquet", check)
+    with pytest.raises(ValueError, match="open"):
+        st.load_votes(88, 101)
+    assert not seen
+    st.load_votes(88, 89)
+    assert seen == {"senate_topics.parquet": {88, 89}, "senate_votes.parquet": {88, 89}}
+
+
+def test_study_rejects_stale_or_incomplete_caches(tmp_path, monkeypatch):
+    monkeypatch.setattr(st, "DATA_INTERIM", tmp_path)
+    calls = pd.DataFrame(
+        [(88, i, "1963-03-01", f"88-s-{i}", "Defense", True) for i in (1, 2)],
+        columns=["congress", "rollnumber", "date", "bill", "policy_area", "contested"],
+    )
+    calls.to_parquet(tmp_path / "senate_topics.parquet")
+    with pytest.raises(ValueError, match="No roll calls"):
+        st.load_votes(79, 87)
+    calls.assign(contested=False).to_parquet(tmp_path / "senate_topics.parquet")
+    with pytest.raises(ValueError, match="No contested bills"):
+        st.load_votes(88, 88)
+    calls.to_parquet(tmp_path / "senate_topics.parquet")
+    votes = calls[["congress", "rollnumber"]].assign(icpsr=7, vote=1)
+    for count in (0, 1):
+        votes.iloc[:count].to_parquet(tmp_path / "senate_votes.parquet")
+        with pytest.raises(ValueError, match="Missing member votes"):
+            st.load_votes(88, 88)
