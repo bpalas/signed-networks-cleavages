@@ -110,10 +110,13 @@ def shuffle(x, pairs, rng):
         x[:, :, a] = u
 
 
-def tables(x, draws, rng):
+def tables(x, draws, rng, *, legacy=False):
     """Exchangeable tables (Besag and Clifford, 1989). One walk back, then many forward.
 
-    The p-value is valid for any number of sweeps.
+    Conditional on a common sequence of column pairs, the return from the hub
+    reverses that sequence. Each elementary kernel is symmetric. The original
+    and the simulated draws then have the same conditional law given the hub.
+    The old independent backward schedule is retained only for reproduction.
     """
     m = x.shape[1]
     sweeps = max(4, 120 // m)
@@ -125,11 +128,11 @@ def tables(x, draws, rng):
         pairs[:, 1] += pairs[:, 1] >= pairs[:, 0]
         return pairs
 
-    # The trade kernel is symmetric and column pairs are uniform, so the reverse has the same law.
     hub = x[None, mixed].copy()
-    shuffle(hub, steps(), rng)
+    route = steps()
+    shuffle(hub, route, rng)
     moved = np.repeat(hub, draws, axis=0)
-    shuffle(moved, steps(), rng)
+    shuffle(moved, steps() if legacy else route[::-1], rng)
     if (np.nansum(moved, axis=1) != np.nansum(x[mixed], axis=0)).any():
         raise ValueError("A null table lost its margins")
     out = np.repeat(x[None], draws, axis=0)
@@ -158,7 +161,7 @@ def apply(z, q):
     return ((z @ q) * z).sum(axis=-1)
 
 
-def summarize_null(x, draws, rng):
+def summarize_null(x, draws, rng, *, legacy=False):
     """Observed form, null tables, mean null form and draws. None without divided decisions."""
     valid = (x == 1).any(axis=0) & (x == -1).any(axis=0) & (np.isfinite(x).sum(axis=0) >= 3)
     if not valid.any():
@@ -167,18 +170,18 @@ def summarize_null(x, draws, rng):
     observed = quadratic(x)
     if margin_support(x)[1]:
         return observed, None, observed, np.inf
-    null = np.nan_to_num(tables(x, draws, rng).astype(np.float32))
+    null = np.nan_to_num(tables(x, draws, rng, legacy=legacy).astype(np.float32))
     # The form averages over decisions, so tables side by side give its mean at once.
     part = null[:200]
     mean = quadratic(np.moveaxis(part, 0, 1).reshape(part.shape[1], -1))
     return observed, null, mean, draws
 
 
-def find(cache, votes, panel, cols, draws, rng):
+def find(cache, votes, panel, cols, draws, rng, *, legacy=False):
     """Reuse a null when the panel, the decisions and at least as many draws coincide."""
     key = (tuple(panel), tuple(cols))
     if key not in cache or (cache[key] and cache[key][3] < draws):
-        cache[key] = summarize_null(votes[np.ix_(panel, cols)], draws, rng)
+        cache[key] = summarize_null(votes[np.ix_(panel, cols)], draws, rng, legacy=legacy)
     return cache[key]
 
 
@@ -192,12 +195,14 @@ def tail(z, found):
     return (1 + (values >= seen - 1e-12).sum()) / (len(values) + 1)
 
 
-def assess(s, votes, seed, labels=999, screen=None):
+def assess(s, votes, seed, labels=999, screen=None, *, legacy=False):
     """Both rules on one set of votes, observed or simulated.
 
-    With screen, that many tables are drawn first. The full set follows only when
-    the first p-value is at most 0.2, since the others cannot pass Holm.
+    Only historical simulations used an adaptive screen. Corrected tests draw
+    the full number of tables for each distinct panel and destination.
     """
+    if screen is not None and not legacy:
+        raise ValueError("Adaptive screening is restricted to legacy simulations")
     rng = np.random.default_rng(seed)
     keys = rng.random((labels, len(votes)))
     rows, cache, tally = [], {}, {}
@@ -209,10 +214,12 @@ def assess(s, votes, seed, labels=999, screen=None):
             row["status"] = "no axis"
             continue
         mixed = z[np.argsort(np.argsort(keys[:, panel], axis=1), axis=1)]
-        cases = [find(cache, votes, panel, cols, screen or s.draws, rng) for cols in tests]
+        cases = [
+            find(cache, votes, panel, cols, screen or s.draws, rng, legacy=legacy) for cols in tests
+        ]
         p = [tail(z, found) for found in cases]
         if screen and None not in p and max(p) <= 0.2:
-            cases = [find(cache, votes, panel, cols, s.draws, rng) for cols in tests]
+            cases = [find(cache, votes, panel, cols, s.draws, rng, legacy=legacy) for cols in tests]
             p = [tail(z, found) for found in cases]
         for name, found, value in zip("ab", cases, p, strict=True):
             if found is None:
@@ -256,7 +263,13 @@ def null_values(z, null):
     return (0.25 * ((y * y + n * n - total) / agree - y * n / (ny * nn))).mean(axis=1)
 
 
-def simulate_votes(s, scenario, strength, rng):
+def period_index(windows, years, *, legacy=False):
+    """Label by inclusive period ends, without splitting off a window's first year."""
+    ends = sorted({y for w in windows for y in (w if legacy else w[1:])})
+    return np.searchsorted(ends, years)
+
+
+def simulate_votes(s, scenario, strength, rng, *, legacy=False, return_camps=False):
     """Planted votes that keep participation and the expected share of yes per decision."""
     seen = np.isfinite(s.votes)
     counts = seen.sum(axis=1)
@@ -265,8 +278,7 @@ def simulate_votes(s, scenario, strength, rng):
     lean -= lean.mean()
     actors, decisions = s.votes.shape
     # Periods follow the windows. Topics are split in two halves for the two-axis case.
-    cuts = sorted({y for w in s.windows for y in w})
-    period = np.searchsorted(cuts, s.year)
+    period = period_index(s.windows, s.year, legacy=legacy)
     half = dict(zip(rng.permutation(s.areas), [0, 0, 0, 1, 1, 1], strict=True))
     group = {
         "none": np.zeros(decisions, int),
@@ -289,7 +301,10 @@ def simulate_votes(s, scenario, strength, rng):
         mean = np.where(seen, 1 / (1 + np.exp(-score - middle)), 0).sum(axis=0) / voters
         low, high = np.where(mean < share, middle, low), np.where(mean < share, high, middle)
     yes = rng.random(score.shape) < 1 / (1 + np.exp(-score - low))
-    return np.where(seen, np.where(yes, 1.0, -1.0), np.nan), half
+    result = np.where(seen, np.where(yes, 1.0, -1.0), np.nan)
+    if return_camps:
+        return result, half, camps
+    return result, half
 
 
 STATE = {}
@@ -301,8 +316,11 @@ def excess(frame):
 
 def job(args):
     scenario, strength, seed = args
-    votes, half = simulate_votes(STATE["s"], scenario, strength, np.random.default_rng(seed))
-    frame = assess(STATE["s"], votes, seed + 1, screen=60)
+    legacy = STATE.get("legacy", False)
+    votes, half = simulate_votes(
+        STATE["s"], scenario, strength, np.random.default_rng(seed), legacy=legacy
+    )
+    frame = assess(STATE["s"], votes, seed + 1, screen=60 if legacy else None, legacy=legacy)
     # With two axes the claim is false only when the issues belong to different ones.
     judged = np.ones(len(frame), bool)
     if scenario == "two":
@@ -332,9 +350,13 @@ def main():
     parser.add_argument("--reps", type=int, default=100)
     parser.add_argument("--workers", type=int, default=5)
     parser.add_argument("--grid", type=float, nargs="+", required=True)
+    parser.add_argument(
+        "--legacy", action="store_true", help="Reproduce the original PR 59 simulation and null"
+    )
     args = parser.parse_args()
+    STATE["legacy"] = args.legacy
     s = STATE["s"] = load(args.source)
-    real = assess(s, s.votes, 1)
+    real = assess(s, s.votes, 1, legacy=args.legacy)
     args.output.mkdir(parents=True, exist_ok=True)
     real.to_csv(args.output / f"{args.source}-observed.csv", index=False, float_format="%.6f")
     with ProcessPoolExecutor(args.workers, mp_context=get_context("fork")) as pool:
