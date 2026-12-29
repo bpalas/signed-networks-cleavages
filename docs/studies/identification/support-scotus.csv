@@ -1,0 +1,13 @@
+origin,topic,people,smaller_camp,divided,median_minority,switches,unique_table
+1999,civil_rights,9,4,37,3.000000,3127,False
+1999,criminal,9,4,65,3.000000,9362,False
+1999,economic,9,4,25,3.000000,1063,False
+1999,federalism,9,4,17,3.000000,583,False
+1999,first_amendment,9,4,23,3.000000,1244,False
+1999,judicial,9,4,26,3.000000,1276,False
+2011,civil_rights,9,4,21,4.000000,921,False
+2011,criminal,9,4,30,3.500000,1925,False
+2011,economic,9,4,23,3.000000,830,False
+2011,federalism,9,4,4,2.500000,30,False
+2011,first_amendment,9,4,8,4.000000,169,False
+2011,judicial,9,4,9,4.000000,198,False
