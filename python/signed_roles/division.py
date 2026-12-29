@@ -63,22 +63,31 @@ def expected(x, steps=60):
     return expit(a[:, None] + b) * seen
 
 
-def block(x, rng, draws=DRAWS, sweeps=6):
+def block(x, rng, draws=DRAWS, sweeps=6, *, legacy=False):
     """The observed table and others with its margins.
 
-    The table takes a random place in one reversible path, so its rank is exact at any mixing.
+    Conditional on a shared intermediate table, the observed and simulated
+    tables have the same law under the uniform null. Independent draws from
+    this hub keep the indices exchangeable when several blocks are summed.
+    The old serial path is retained only to reproduce the original study.
     """
     x = x[:, (x == 1).any(axis=0) & (x == -1).any(axis=0)]
     if x.shape[1] < 2:
         return []
     flat = np.ones(x.shape[::-1])
-    before = int(rng.integers(draws + 1))
     tables = [x]
-    for length in (before, draws - before):
-        y = x
-        for _ in range(length):
-            y = plant(y, flat, 0.0, rng, sweeps)
-            tables.append(y)
+    if legacy:
+        before = int(rng.integers(draws + 1))
+        for length in (before, draws - before):
+            y = x
+            for _ in range(length):
+                y = plant(y, flat, 0.0, rng, sweeps)
+                tables.append(y)
+    else:
+        # At theta=0 the transition is reversible. Use the same number of
+        # sweeps to reach the hub and to generate each independent branch.
+        hub = plant(x, flat, 0.0, rng, sweeps)
+        tables.extend(plant(hub, flat, 0.0, rng, sweeps) for _ in range(draws))
     p, seen = expected(x), np.isfinite(x)
     r = np.where(seen, (np.nan_to_num(np.array(tables)) + 1) / 2 - p, 0)
     return [(np.einsum("die,dje->dij", r, r), r**2)]

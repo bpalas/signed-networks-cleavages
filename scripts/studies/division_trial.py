@@ -1,6 +1,6 @@
 """Study 14. Does the similarity of two layers tell a shared division? Known answers first.
 
-python scripts/studies/division_trial.py docs/studies/definition --system scotus --origins 0,1
+python scripts/studies/division_trial.py results/division --system scotus --origins 0,1
 """
 
 import argparse
@@ -56,8 +56,8 @@ def simulate(case, topics, source, rng):
     return tables, group
 
 
-def rows(topics, tables, rng):
-    parts = {key: block(x, rng) for key, x in tables.items()}
+def rows(topics, tables, rng, *, legacy=False):
+    parts = {key: block(x, rng, legacy=legacy) for key, x in tables.items()}
     past = {t: [b for p in PAST for b in parts[p, t]] for t in topics}
     for a, b in combinations(topics, 2):
         yield "topics", a, b, compare(layer(past[a]), layer(past[b]))
@@ -81,7 +81,7 @@ def truth(case, kind, a, b, group):
 
 
 def replicate(job):
-    k, case, rep = job
+    k, case, rep, legacy = job
     topics, origins = study.STATE
     source, group = origins[k], {}
     rng = np.random.default_rng([SEED, k, ["real", *CASES].index(case), rep])
@@ -102,7 +102,7 @@ def replicate(job):
             "verdict": c.verdict,
             "truth": {True: "same", False: "different"}.get(truth(case, kind, a, b, group), ""),
         }
-        for kind, a, b, c in rows(topics, tables, rng)
+        for kind, a, b, c in rows(topics, tables, rng, legacy=legacy)
     ]
 
 
@@ -128,11 +128,19 @@ def main():
     parser.add_argument("--cases", default=",".join(CASES))
     parser.add_argument("--reps", type=int, default=16)
     parser.add_argument("--workers", type=int, default=5)
+    parser.add_argument(
+        "--legacy", action="store_true", help="Reproduce the original serial paths of study 14"
+    )
     args = parser.parse_args()
     began, state = time.time(), study.load(args.system)
     chosen = [int(k) for k in args.origins.split(",")]
-    jobs = [(k, "real", r) for k in chosen for r in range(3)]
-    jobs += [(k, c, r) for r in range(args.reps) for k in chosen for c in args.cases.split(",")]
+    jobs = [(k, "real", r, args.legacy) for k in chosen for r in range(3)]
+    jobs += [
+        (k, c, r, args.legacy)
+        for r in range(args.reps)
+        for k in chosen
+        for c in args.cases.split(",")
+    ]
     with ProcessPoolExecutor(args.workers, initializer=study.share, initargs=(state,)) as pool:
         frame = pd.DataFrame([row for found in pool.map(replicate, jobs) for row in found])
     args.output.mkdir(parents=True, exist_ok=True)

@@ -37,3 +37,29 @@ def test_a_table_that_cannot_move_is_undetermined():
     other = layer(block(votes(U, 4.0, rng), rng))
     assert compare(layer(block(fixed, rng)), other).verdict == "undetermined"
     assert compare(None, other).verdict == "undetermined"
+
+
+def test_each_comparison_draw_starts_from_the_same_hub(monkeypatch):
+    from signed_roles import division
+
+    starts = []
+    x = np.array([[1, -1], [-1, 1], [1, -1], [-1, 1]], dtype=float)
+
+    def reverse(table, *args):
+        starts.append(table.copy())
+        return -table
+
+    monkeypatch.setattr(division, "plant", reverse)
+    division.block(x, np.random.default_rng(24), draws=4)
+    np.testing.assert_array_equal(starts, [x, -x, -x, -x, -x])
+
+
+def test_off_diagonal_cosine_differs_from_full_projector_overlap():
+    u = np.array([1, 1, -1, -1]) / 2
+    w = np.array([1, -1, 1, -1]) / 2
+    idx = np.triu_indices(len(u), 1)
+    a, b = (np.outer(v, v)[idx] for v in (u, w))
+    observed = (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+    correction = ((u @ w) ** 2 - (u**2 @ w**2)) / np.sqrt((1 - sum(u**4)) * (1 - sum(w**4)))
+    assert (u @ w) ** 2 == 0
+    np.testing.assert_allclose([observed, correction], [-1 / 3, -1 / 3])
