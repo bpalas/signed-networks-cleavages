@@ -138,6 +138,8 @@ def main():
     args = parser.parse_args()
     if args.upload and not args.rights_confirmed:
         parser.error("Revisa la licencia y los derechos de copia antes de usar --rights-confirmed.")
+    if args.upload and not args.version:
+        parser.error("Indica con --version la edición para la que se revisaron los derechos.")
     with urlopen(META, timeout=60) as response:
         data = json.load(response)["data"]
     v = f"{int(data['versionNumber'])}.{int(data['versionMinorNumber'])}"

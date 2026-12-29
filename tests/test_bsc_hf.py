@@ -86,3 +86,21 @@ def test_notebook_embeds_current_script_without_saved_output():
     assert "".join(cells[1]["source"]) == "%%writefile bsc_hf.py\n" + path.read_text(
         encoding="utf-8"
     )
+
+
+@pytest.mark.parametrize("flags", [["--version", "1.0"], ["--rights-confirmed"]])
+def test_upload_requires_both_version_and_rights_before_network(flags, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["bsc_hf", "--upload", "demo", *flags])
+    monkeypatch.setattr(bsc_hf, "urlopen", None)
+    with pytest.raises(SystemExit, match="2"):
+        bsc_hf.main()
+
+
+def test_version_drift_prevents_any_download_or_upload(monkeypatch):
+    monkeypatch.setattr(
+        sys, "argv", ["bsc_hf", "--upload", "demo", "--version", "1.0", "--rights-confirmed"]
+    )
+    result = b'{"data":{"versionNumber":1,"versionMinorNumber":1}}'
+    monkeypatch.setattr(bsc_hf, "urlopen", lambda *args, **kwargs: BytesIO(result))
+    with pytest.raises(SystemExit, match="2"):
+        bsc_hf.main()
