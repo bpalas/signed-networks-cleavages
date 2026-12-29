@@ -183,7 +183,8 @@ no devolvió resultados, así que puede haber otros.
   evaluadores elimina la mejora. El primer eje es bimodal entre evaluadores
   con 50 o más evaluaciones; el segundo es un gradiente. Es un corte
   transversal y el nombre del segundo eje es interpretación de los autores.
-  Leído completo el 2026-12-28.
+  Leído completo el 2026-12-28. En nuestro Birdwatch de 2021 un segundo eje así
+  [no aparece](research/birdwatch-axes.md).
 - Vendeville, Yamashita, Ramaciotti. *Political attitudes differ but share a
   common low-dimensional structure across social media and survey data*.
   [arXiv:2603.02102](https://arxiv.org/abs/2603.02102), mar 2026. PCA de ocho
