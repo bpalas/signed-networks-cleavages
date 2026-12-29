@@ -1,0 +1,17 @@
+method,unit,band,n,declared,pairs,passed_pairs
+legacy,origin,all,200,27,3000,155
+legacy,origin,le_005,89,0,1335,0
+legacy,origin,gt_005_le_025,68,0,1020,0
+legacy,origin,gt_025,43,27,645,155
+legacy,family,all,100,26,3000,155
+legacy,family,le_005,21,0,630,0
+legacy,family,gt_005_le_025,40,0,1200,0
+legacy,family,gt_025,39,26,1170,155
+reversed_full,origin,all,200,25,3000,151
+reversed_full,origin,le_005,89,0,1335,0
+reversed_full,origin,gt_005_le_025,68,0,1020,0
+reversed_full,origin,gt_025,43,25,645,151
+reversed_full,family,all,100,25,3000,151
+reversed_full,family,le_005,21,0,630,0
+reversed_full,family,gt_005_le_025,40,0,1200,0
+reversed_full,family,gt_025,39,25,1170,151

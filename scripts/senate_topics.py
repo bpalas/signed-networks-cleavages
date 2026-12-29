@@ -1,10 +1,13 @@
-"""Link US Senate roll calls to their bill and policy area. Describes coverage, never positions."""
+"""Link US Senate roll calls to their bill and policy area, and load the open ones for studies.
+
+Running it describes coverage, never positions.
+"""
 
 import argparse
 import re
 import time
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from xml.etree import ElementTree
 
@@ -12,10 +15,11 @@ import pandas as pd
 from signed_roles import sources
 from signed_roles.paths import DATA_INTERIM, ROOT
 
-CONGRESSES = range(101, 119)
+CONGRESSES = range(79, 119)
+EARLY = range(79, 101)  # 1945 to 1988, already opened by experiment 10. Voteview has no questions
 STATUS = range(108, 119)  # GovInfo has no bill status files before the 108th
-# The 118th is in the Policy Agendas file, but its topics sit next to other votes' numbers.
-AGENDA = range(101, 118)
+# The 83rd and 118th are in the Policy Agendas file, but their topics sit next to other votes.
+AGENDA = [congress for congress in range(79, 118) if congress != 83]
 VOTEVIEW = "https://voteview.com/static/data/out"
 AGENDAS = "https://minio.la.utexas.edu/compagendas"
 GOVINFO = "https://www.govinfo.gov/bulkdata/BILLSTATUS"
@@ -98,22 +102,46 @@ TITLE = re.compile(
 )
 # Vote types that never receive a policy area.
 NO_AREA = ["nomination", "impeachment", "attendance"]
+# Types of the early votes, read from their text. The first match counts.
+EARLY_TYPES = {
+    "attendance": r"SERGEANT|SGT\.? AT ARMS|ABSENT SENATORS"
+    r"|^(CONTINUED )?TO (ADJOURN|RECESS)\b|MOTION TO (ADJOURN|RECESS)\b",
+    "impeachment": r"\bIMPEACH",
+    "nomination": r"\bNOMINATION|\bCONFIRM",
+    "treaty": r"\bRATIF|\bTREAT(Y|IES)\b|\bPROTOCOL|\bCONVENTION|\bEX(EC|ECUTIVE)?\.? ?[A-Z]\b",
+    "cloture": r"\bCLOTURE\b|\b(CLOSE|LIMIT)( FURTHER)? DEBATE",
+    "amendment": r"^(CONTINUED )?TO AMEND\b|^TO TABLE\b.*\bAMENDMENT",
+    "passage": r"^TO (PASS|OVERRIDE)\b|^TO (AGREE TO|ADOPT) (THE CONFERENCE REPORT|[HS][. ]*(J|C|R))"
+    r"|\bPASSAGE\b|\b(PASSED|ADOPTED)\.|\bCONFERENCE REPORT\.|\bVETO\b",
+}
+AMENDED = r"\bAMEND(MENTS?|\.)|\bSUBSTITUTE\b"
+# A bill named in the text, such as H.R. 7152 or S J RES 283, but not U.S. 5 or KENNEDY'S 10.
+MENTION = re.compile(
+    r"(?<![A-Z'.])(?<!U\. )(?<!U )([HS])[. ]*((?:CON|C|J)?[. ]*(?:RES|R)?|J)[. ]*(\d+)\b(?![,.]?\d| ?%)"
+)
+# Morse and Thurmond changed party, which gave them a second code. No one else did in 1945-1988.
+SECOND_CODE = {96738: 6738, 99369: 9369}
 
 
 def manifest():
+    note = "Voteview, Lewis et al. · https://voteview.com"
     for congress in CONGRESSES:
+        folder = "voteview" if congress in EARLY else "senate_topics"  # shared with experiment 10
         for kind in ("rollcalls", "votes"):
-            name = f"S{congress}_{kind}.csv"
-            yield f"{VOTEVIEW}/{kind}/{name}", name, "Voteview, Lewis et al. · https://voteview.com"
+            name = f"S{congress:03d}_{kind}.csv"
+            yield f"{VOTEVIEW}/{kind}/{name}", folder, name, note
     note = "Policy Agendas Project · https://www.comparativeagendas.net/us"
-    bills = "US-Legislative-congressional_bills_19.3_3_3%20%281%29.csv"
-    yield f"{AGENDAS}/datasetfiles/{bills}", "cap_bills.csv", note
-    yield f"{AGENDAS}/datasetfiles/rcv_voteview_v3_4.csv", "cap_rollcalls.csv", note
-    yield f"{AGENDAS}/codebookfiles/Roll_Call_Codebook_v1.pdf", "cap_rollcalls_codebook.pdf", note
+    for path, name in (
+        ("datasetfiles/US-Legislative-congressional_bills_19.3_3_3%20%281%29.csv", "cap_bills.csv"),
+        ("datasetfiles/rcv_voteview_v3_4.csv", "cap_rollcalls.csv"),
+        ("codebookfiles/Roll_Call_Codebook_v1.pdf", "cap_rollcalls_codebook.pdf"),
+    ):
+        yield f"{AGENDAS}/{path}", "senate_topics", name, note
+    note = "US Government work, GovInfo"
     for congress in STATUS:
         for kind in BILL_TYPES:
             name = f"BILLSTATUS-{congress}-{kind}.zip"
-            yield f"{GOVINFO}/{congress}/{kind}/{name}", name, "US Government work, GovInfo"
+            yield f"{GOVINFO}/{congress}/{kind}/{name}", "senate_topics", name, note
 
 
 def download():
@@ -121,10 +149,10 @@ def download():
     sources.USER_AGENT = AGENT
 
     def get(item):
-        url, name, note = item
+        url, folder, name, note = item
         for attempt in range(3):
             try:
-                return name, sources.fetch(url, "senate_topics", name, note)
+                return name, sources.fetch(url, folder, name, note)
             except OSError:
                 if attempt == 2:
                     raise
@@ -134,9 +162,38 @@ def download():
         return dict(pool.map(get, manifest()))
 
 
+def bill_kind(chamber, form):
+    """Early records shorten resolutions in many ways, such as SRE, SJR, HRJ or HCR."""
+    if "J" in form:
+        return f"{chamber}jres".lower()
+    if "C" in form:
+        return f"{chamber}conres".lower()
+    if form in ("RE", "RES") or chamber + form == "SR":
+        return f"{chamber}res".lower()
+    return "hr" if chamber == "H" else "s"
+
+
 def parse_bill(number):
-    match = re.fullmatch(r"(S|HR|[HS]JRES|[HS]CONRES|[HS]RES)(\d+)", str(number))
-    return (match[1].lower(), int(match[2])) if match else None
+    match = re.fullmatch(r"([HS])(R|(?:CON|C|J|RJ)?(?:RES|RE|R)?)(\d+)", str(number))
+    return (bill_kind(match[1], match[2]), int(match[3])) if match else None
+
+
+def named_bill(text):
+    """The first bill that the text of a vote names."""
+    match = MENTION.search(str(text).upper())
+    return (bill_kind(match[1], re.sub(r"\W", "", match[2])), int(match[3])) if match else None
+
+
+def early_bills(calls):
+    """The bill of each early vote. Numbers may be missing, cut short (HJR116 for 1163) or
+    mistyped, and so may texts. If they differ, the one named by more votes of the congress stays.
+    """
+    named = [named_bill(text) for text in calls.dtl_desc]
+    times = Counter(zip(calls.congress, named, strict=True))
+    return [
+        max(filter(None, (parse_bill(number), other)), key=lambda b: times[c, b], default=None)
+        for c, number, other in zip(calls.congress, calls.bill_number, named, strict=True)
+    ]
 
 
 def same_title(description, titles):
@@ -176,6 +233,17 @@ def vote_type(question, number, description="", detail="", titles=()):
     return "procedural"
 
 
+def early_type(text, has_bill):
+    """Votes on a bill are never nominations, treaties or trials, whatever else they mention."""
+    text = re.sub(r"\s+", " ", str(text).upper()).strip()
+    for kind, pattern in EARLY_TYPES.items():
+        if re.search(pattern, text) and not (
+            has_bill and kind in ("impeachment", "nomination", "treaty")
+        ):
+            return kind
+    return "amendment" if re.search(AMENDED, text) else "procedural"
+
+
 def agenda_code(column):
     code = pd.to_numeric(column, errors="coerce")
     return code.where(code.isin(list(TOPICS)))
@@ -191,7 +259,7 @@ def read_rollcalls(files):
     columns = ["congress", "rollnumber", "date", "session", "clerk_rollnumber", "yea_count",
                "nay_count", "bill_number", "vote_desc", "vote_question", "dtl_desc"]  # fmt: skip
     data = pd.concat(
-        [pd.read_csv(files[f"S{c}_rollcalls.csv"], usecols=columns) for c in CONGRESSES],
+        [pd.read_csv(files[f"S{c:03d}_rollcalls.csv"], usecols=columns) for c in CONGRESSES],
         ignore_index=True,
     )
     if data.duplicated(["congress", "rollnumber"]).any():
@@ -292,7 +360,9 @@ def link_check(bill, listed):
 
 def build(files):
     calls = read_rollcalls(files)
-    parsed = calls.bill_number.map(parse_bill)
+    early = calls.congress.isin(EARLY)
+    parsed = calls.bill_number.map(parse_bill).astype(object)
+    parsed[early] = early_bills(calls[early])
     calls["bill"] = [
         f"{congress}-{bill[0]}-{bill[1]}" if bill else None
         for congress, bill in zip(calls.congress, parsed, strict=True)
@@ -304,12 +374,14 @@ def build(files):
 
     record = calls.bill.map(status)
     has = record.notna()
-    calls["title"] = record[has].map(lambda r: r["title"])
+    calls["title"] = record[has].map(lambda r: r["title"]).astype(object)
     calls["title"] = calls.title.fillna(calls.bill.map(agenda.title))
     calls["bill_source"] = pd.Series("govinfo", index=calls.index).where(has)
     calls.loc[~has & calls.bill.isin(agenda.index), "bill_source"] = "cap_bills"
     calls["vote_type"] = [
-        vote_type(
+        early_type(row.dtl_desc, pd.notna(row.bill))
+        if row.congress in EARLY
+        else vote_type(
             row.vote_question,
             row.bill_number,
             "" if pd.isna(row.vote_desc) else row.vote_desc,
@@ -369,11 +441,12 @@ def member_votes(files, calls):
     parts = []
     for congress in CONGRESSES:
         data = pd.read_csv(
-            files[f"S{congress}_votes.csv"],
+            files[f"S{congress:03d}_votes.csv"],
             usecols=["congress", "rollnumber", "icpsr", "cast_code"],
         ).astype(int)
-        # 999xx is the president's announced position; code 0 is a senator not in office.
-        data = data[~data.icpsr.between(99900, 99999) & (data.cast_code > 0)]
+        # From 99899, Roosevelt, codes are the president's announced position. Lower ones may be
+        # senators, such as Thurmond. Code 0 is a senator not in office.
+        data = data[(data.icpsr < 99899) & (data.cast_code > 0)]
         vote = data.cast_code.map({1: 1, 6: -1}).fillna(0).astype("int8")
         parts.append(data.assign(vote=vote).drop(columns="cast_code"))
     votes = pd.concat(parts, ignore_index=True)
@@ -384,6 +457,44 @@ def member_votes(files, calls):
         if not found.eq(totals[name]).all():
             raise ValueError(f"Member votes do not add up to {name}")
     return votes
+
+
+def one_per_bill(calls):
+    """The first contested vote with an area of each bill. Votes on one bill are not independent."""
+    usable = calls[calls.contested & calls.policy_area.notna() & calls.bill.notna()]
+    return usable.sort_values(["date", "rollnumber"]).drop_duplicates("bill")
+
+
+def load_votes(first=EARLY[0], last=EARLY[-1]):
+    """Votes for a transfer study, one contested vote per bill. Absences have no choice.
+
+    Topic transfer has not been looked at from the 101st to the 114th, which wait for a protocol.
+    """
+    if not EARLY[0] <= first <= last <= EARLY[-1]:
+        raise ValueError(f"Only congresses {EARLY[0]} to {EARLY[-1]} are open")
+    filters = [("congress", ">=", first), ("congress", "<=", last)]
+    calls = pd.read_parquet(
+        DATA_INTERIM / "senate_topics.parquet", engine="pyarrow", filters=filters
+    )
+    if calls.empty:
+        raise ValueError("No roll calls in the requested range. Rebuild the Senate topic cache.")
+    calls = one_per_bill(calls)
+    if calls.empty:
+        raise ValueError("No contested bills with a topic in the requested range")
+    calls = calls.assign(
+        event=calls.congress * 10_000 + calls.rollnumber,
+        year=calls.date.str[:4].astype(int),
+        topic=calls.policy_area,
+    )[["congress", "rollnumber", "event", "bill", "date", "year", "topic"]]
+    votes = pd.read_parquet(
+        DATA_INTERIM / "senate_votes.parquet", engine="pyarrow", filters=filters
+    )
+    votes = votes.merge(calls, how="right", on=["congress", "rollnumber"], validate="m:1")
+    if votes.icpsr.isna().any():
+        raise ValueError("Missing member votes for selected bills. Rebuild the Senate vote cache.")
+    votes["actor"] = votes.icpsr.replace(SECOND_CODE)
+    votes["choice"] = votes.vote.where(votes.vote != 0)
+    return votes.drop(columns=["icpsr", "vote"])
 
 
 def enough(contested, column):
@@ -436,7 +547,9 @@ def coverage(calls):
             "share_with_crs_among_bills": (
                 law.crs_policy_area.notna().mean() if congress in STATUS else None
             ),
-            "agrees_with_bill_code": agreement(law, law.bill_policy_area),
+            "agrees_with_bill_code": (
+                agreement(law, law.bill_policy_area) if congress in AGENDA else None
+            ),
             "agrees_with_crs": agreement(law, law.crs_policy_area.map(CRS_TO_AGENDA)),
             "contested": len(contested),
             "contested_with_bill": contested.legislative.sum(),
@@ -457,6 +570,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sample", type=int, default=0, help="print this many random links")
     parser.add_argument("--seed", type=int, default=33)
+    parser.add_argument(
+        "--span", type=int, nargs=2, default=(101, 118), help="congresses that the sample covers"
+    )
     args = parser.parse_args()
     files = download()
     calls = build(files)
@@ -468,8 +584,15 @@ def main():
     table.to_csv(out, index=False, float_format="%.4f")
     print(table.drop(columns=[c for c in table if "list" in c or ":" in c]).to_string(index=False))
     print(f"{len(calls)} roll calls, {len(votes)} member votes")
+    bills = one_per_bill(calls[calls.congress.isin(EARLY)])
+    years = pd.cut(bills.congress, [78, 82, 86, 90, 94, 97, 100])
+    years = years.map(lambda c: f"{1789 + 2 * c.left}-{1788 + 2 * c.right}")
+    print("\nBills with a contested vote in the open congresses")
+    print(pd.crosstab(bills.policy_area, years, margins=True).to_string())
     linked = calls[
-        calls.legislative & calls[["policy_area", "crs_policy_area"]].notna().any(axis=1)
+        calls.congress.between(*args.span)
+        & calls.legislative
+        & calls[["policy_area", "crs_policy_area"]].notna().any(axis=1)
     ]
     for row in linked.sample(args.sample, random_state=args.seed).itertuples():
         print(f"\n{row.congress}-{row.rollnumber} {row.bill_number} [{row.vote_question}]")

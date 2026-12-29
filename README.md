@@ -6,6 +6,14 @@
 
 ## [The Geometry and Memory of Social Cleavages](docs/spec.md)
 
+**[Current priorities and evidence](docs/paper/priorities.md).** The next
+test asks whether a common partition still separates opposing camps when
+the actors partly change. The [identification study](docs/studies/identification/README.md)
+finds high power for a strong judicial division against nearly orthogonal
+rotations. In the [free-rotation audit](docs/paper/calibration.md), accidental
+overlap can also yield transfer. The [multilayer definition](docs/paper/definition.md)
+is still a proposal.
+
 Can the same division organize several issues, persist through time and
 predict agreement on **two future issues excluded from training**?
 The [first pilot](docs/studies/scotus/README.md) covers 288 divided Supreme
@@ -23,7 +31,7 @@ at all three temporal cuts.
 
 [Claims and next experiment](docs/paper/claims.md) ·
 [Reproduction and project structure](docs/paper/repository.md) ·
-[Integration plan](docs/paper/integration.md) ·
+[Integration history](docs/paper/integration.md) ·
 [Companion study on text and data](docs/paper/text-and-data.md)
 
 The proposed paper separates the existence of an antagonistic, cross-issue,
@@ -147,7 +155,7 @@ unsigned DLLs Julia compiles, so the repo lives inside WSL
 curl -fsSL https://install.julialang.org | sh
 sudo apt install -y python3-venv
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev,climate]"
+.venv/bin/pip install -e ".[dev,climate,derstandard]"
 julia --project=julia/SignedRoles -e "using Pkg; Pkg.instantiate()"
 ```
 

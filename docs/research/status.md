@@ -1,12 +1,15 @@
 # Estado de la investigación
 
-**Prioridad del artículo principal.** Medir potencia con las máscaras reales del
-[piloto judicial](../studies/scotus/README.md) y de la [réplica en la ONU](../studies/un/README.md).
-Solo ocho de los 60 pares de la ONU permiten un contraste condicional variable en ambos destinos.
-Desarrollo económico y derechos humanos superan Holm en dos períodos y vencen también a tasas en uno.
-La media histórica predice la ventaja con menor error que las extensiones de memoria en los tres cortes.
-Mantener cerradas las reservas pendientes.
-Ver [especificación](../spec.md) y [criterios de avance](../paper/claims.md).
+**Prioridad del artículo principal.** Comprobar la identidad de los bandos
+ante recambios parciales. La [revisión de las tres contribuciones](../paper/priorities.md)
+reúne la definición, las calibraciones y los límites de la transferencia.
+En el [estudio 13](../studies/identification/README.md) la Corte tiene alta
+potencia frente a giros casi ortogonales con señal fuerte. El [giro libre](../paper/calibration.md)
+puede conservar parecido por azar. En el [estudio 14](../studies/definition/README.md)
+queda por validar el antagonismo de la partición y el alcance conjunto.
+
+**Decisión.** Desarrollar el estudio 15 con los paneles ya explorados.
+Mantener cerradas las reservas. Ver [especificación](../spec.md) y [criterios de avance](../paper/claims.md).
 
 **Pregunta del manuscrito.** [¿Cuándo una división política
 constituye un clivaje?](cleavage.md) El objetivo es distinguir intensidad,
