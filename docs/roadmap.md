@@ -214,7 +214,7 @@ si la transferencia entre temas depende de la granularidad.
 
 | Red | Prototipo | Límite que hay que controlar |
 |---|---|---|
-| [Senado de EE. UU.](https://github.com/unitedstates/congress) | Vincular votos nominales a proyectos y áreas legislativas por congreso. Comparar con el [análisis temporal](supra.md) en los mismos años. | El grafo agregado pierde el tema. Medir la proporción de votos vinculables y reservar el partido para Cl4. |
+| [Senado de EE. UU.](https://github.com/unitedstates/congress) | Los votos de 1945 a 2022 ya tienen [proyecto y tema](research/senate-topics.md). Falta compararlos con el [análisis temporal](supra.md) en los mismos años. | El grafo agregado pierde el tema. Reservar el partido para Cl4. Los años 1989–2016 esperan un protocolo. |
 | [Travian](df4.md) | Usar las cuatro semanas disponibles para probar si comercio y mensajes anticipan entre qué jugadores habrá ataques. | La acción determina el signo. Permutar destinos preservando actividad por tipo y semana. Cuatro ventanas limitan las inferencias sobre regímenes largos. |
 | [Reddit Hyperlinks](https://snap.stanford.edu/data/soc-RedditHyperlinks.html) | Recuperar fechas y enlaces en títulos y cuerpos desde la fuente original. Comparar comunidades por trimestre como prueba fuera de la política institucional. | Son canales de enlace. Auditar duplicados, dirección y la distinción entre sentimiento negativo y ausencia de negatividad antes de interpretar los signos. |
 
