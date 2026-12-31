@@ -1,6 +1,10 @@
-# The Geometry and Memory of Social Cleavages
+# The Geometry and Memory of Social Cleavages in Signed Networks
 
-**Pregunta.** ¿Cuándo los mismos bandos organizan conflictos de temas distintos, cuánto persisten y qué anticipan sobre dos asuntos excluidos del entrenamiento en un período futuro?
+**Pregunta central.** ¿Bajo qué condiciones los conflictos de distintas capas de una red signada constituyen un mismo clivaje que persiste entre temas y períodos?
+
+**Pregunta predictiva.** ¿Esa división anticipa coincidencias futuras en dos asuntos excluidos del entrenamiento? El pronóstico se evalúa por separado.
+
+El artículo se organiza en tres contribuciones. Primero se define la partición y su alcance. Luego se estudia la geometría de las capas y cuándo se pueden identificar los bandos. Por último se contrasta qué persiste y qué se puede pronosticar. Ver la [guía de trabajo](../CLAUDE.md) y el [estudio 15A](studies/cleavage/README.md).
 
 **Destino de trabajo.** COMPLEX NETWORKS 2026 / PLOS Complex Systems. El 19 de marzo de 2027 es el objetivo interno heredado del proyecto. La convocatoria, elegibilidad y fecha oficial aún requieren verificación.
 
@@ -8,14 +12,14 @@
 
 ## Dos artículos, un contrato de observación
 
-1. **Artículo principal.** Identificar la estructura de una división y evaluar su transferencia temporal y temática. Empezar donde el asunto viene etiquetado. El caso de desarrollo es la Corte Suprema de EE. UU. El contraste prioritario es la ONU en los años ya explorados. Parlamento Europeo y DerStandard permiten estudiar afiliaciones y secciones editoriales. El Senado de EE. UU. tiene [un tema por votación](research/senate-topics.md). Los años 1945–1988 están abiertos para desarrollar la prueba. En 1989–2016 se reserva la transferencia entre temas. El DF4 ya empleó redes agregadas hasta el congreso 110. No equiparar automáticamente la pertenencia a una mayoría judicial con una opinión política.
+1. **Artículo principal.** Identificar la estructura de una división y evaluar su transferencia temporal y temática. Empezar donde el asunto viene etiquetado. La Corte Suprema de EE. UU. permite enumerar los bandos. DerStandard ofrece valoraciones directas de comentarios y exige controlar actividad y dirección. El Senado permite estudiar recambio y anclaje partidario. La ONU y el Parlamento Europeo permiten examinar límites de identificación. El Senado de EE. UU. tiene [un tema por votación](research/senate-topics.md). Los años 1945–1988 están abiertos para desarrollar la prueba. En 1989–2016 se reserva la transferencia entre temas. El DF4 ya empleó redes agregadas hasta el congreso 110. No equiparar automáticamente la pertenencia a una mayoría judicial con una opinión política.
 2. **Artículo de datos.** [Inferir temas desde el texto](paper/text-and-data.md), propagar sus errores y estudiar Chile. La evaluación humana y las licencias condicionan la publicación del corpus. Este trabajo puede avanzar en paralelo.
 
 Cada fuente necesita una unidad indivisible (caso, artículo, resolución, procedimiento), actor, período, tema versionado, signo observado y máscara de participación. Una red bipartita conserva las respuestas originales hasta **después** de dividir las unidades. Una relación directa con signo conserva su artículo de procedencia. Las ausencias no son votos neutrales. Evitar cortar un texto, decisión consolidada o procedimiento en varias muestras.
 
 ## Definición y límites
 
-La [propuesta del estudio 14](paper/definition.md) distingue intensidad y semejanza entre capas. La prueba de un clivaje completo exige además estimar los bandos y comprobar su antagonismo. La [auditoría de giros](paper/priorities.md) muestra cuándo un pronóstico acertado puede coincidir con un recambio de integrantes.
+La [propuesta del estudio 14](paper/definition.md) distingue intensidad y semejanza entre capas. El [criterio estricto de 15A](paper/mathematical-properties.md) exige además el mismo óptimo y cohesión en ambos bandos en toda la cuadrícula. Se ha verificado en casos sintéticos. La versión con núcleo persistente y recambio sigue pendiente. La [auditoría de giros](paper/priorities.md) muestra cuándo un pronóstico acertado puede coincidir con un recambio de integrantes.
 
 La [definición estructural](research/cleavage.md) exige antagonismo, transversalidad y persistencia de una misma división sobre una población y un intervalo declarados. Si coincide con grupos externos fechados, aporta evidencia de anclaje. Atribuir una identidad compartida, organización social o valores requiere medición externa. Un pronóstico acertado por sí solo no establece un clivaje. El [DF4 histórico](df4.md) conserva sus cuatro cláusulas y sus controles originales.
 

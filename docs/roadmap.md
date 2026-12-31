@@ -6,9 +6,9 @@
 
 **[Artículo principal](spec.md)** · [Afirmaciones y pruebas](paper/claims.md) · [Estado](research/status.md) · [Historial de integración](paper/integration.md)
 
-1. [Definición](paper/definition.md). Estimar una partición común y contrastar el antagonismo en casos separados. Validar una regla de alcance de al menos dos temas y dos períodos.
-2. [Identificación](paper/priorities.md). Los controles de potencia muestran sensibilidad al grado de solapamiento permitido. Calibrar la regla completa con recambio parcial, mezcla de ejes y decisiones encadenadas.
-3. [Transferencia judicial](studies/scotus/README.md) y [ONU](studies/un/README.md). Mantener la doble exclusión y la comparación de tasas. La memoria no mejoró de forma general el pronóstico de la ventaja. Esperar a la calibración antes de escoger una réplica.
+1. [Definición estricta](paper/mathematical-properties.md). El [estudio 15A](studies/cleavage/README.md) comprueba la identidad de una partición en dos temas y dos períodos sintéticos. Pendiente de evaluación con votos reales.
+2. [Geometría e identificación](paper/priorities.md). Comparar la [semejanza del estudio 14](paper/definition.md) con la identidad estricta. Los controles de potencia muestran sensibilidad al grado de solapamiento permitido. Calibrar la regla completa con recambio parcial, mezcla de ejes y decisiones encadenadas.
+3. **Memoria.** [Transferencia judicial](studies/scotus/README.md) y [ONU](studies/un/README.md). Mantener la doble exclusión y la comparación de tasas. La memoria no mejoró de forma general el pronóstico de la ventaja. Esperar a la calibración antes de escoger una réplica.
 4. En paralelo, preparar el [artículo de texto y datos de Chile](paper/text-and-data.md).
 
 La [estructura de trabajo](paper/repository.md) ordena la evidencia para el manuscrito. Las secciones siguientes conservan las preguntas y propuestas históricas. El registro de afirmaciones determina la prioridad actual.

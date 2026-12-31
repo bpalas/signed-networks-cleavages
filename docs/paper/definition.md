@@ -1,6 +1,8 @@
-# Definición de clivaje · propuesta
+# Estudio 14 · Fuerza y semejanza entre capas
 
 **Estado.** Propuesta del 28 de diciembre de 2026, posterior a los pilotos y evaluada con votos simulados sobre márgenes reales. No reemplaza todavía la [especificación](../spec.md).
+
+Esta página conserva la propuesta original. El [estudio 15A](mathematical-properties.md) introduce un criterio distinto para comprobar la identidad exacta de una partición. Mantener ambas mediciones permite averiguar cuándo cambia la composición pese a una semejanza alta.
 
 ## La idea
 
@@ -63,9 +65,9 @@ El factor 1/2 de tomar cada pareja una vez se cancela. Con cuatro actores y los 
 
 En los votos de la Corte ya explorados, las 15 comparaciones históricas reciben el veredicto «misma» en el corte de 1999. En la que termina en 2011 ocurre lo mismo en todas las comparaciones que se pueden decidir.
 
-## Lo que falta
+## Límites del estudio 14
 
-- **Quiénes forman cada bando.** El código mide fuerza y parecido, pero aún no estima $z$ ni comprueba que haya coincidencia dentro de los bandos y rechazo entre ellos (condición 1).
+- **Quiénes forman cada bando.** El código del estudio 14 mide fuerza y parecido, pero no estima $z$ ni comprueba que haya coincidencia dentro de los bandos y rechazo entre ellos (condición 1).
 - **Dependencia.** Si las votaciones están encadenadas, la fuerza se infla. Hay que tomar el caso o el procedimiento completo como unidad.
 - **Más de dos bandos y solapes intermedios.** Solo se probaron dos bandos y divisiones casi ortogonales.
 - **El umbral 0,5** es una convención. Separa bien los casos extremos y deja pasar el 12 % de los cambios de peso 80/20.
