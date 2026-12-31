@@ -1,0 +1,13 @@
+rep,area_a,inicio_a,area_b,inicio_b,p_a,p_b,semejanza,veredicto
+1,civil_rights,1995,civil_rights,2000,0.025000,0.025000,0.996741,same
+1,civil_rights,1995,criminal,1995,0.025000,0.025000,1.018281,same
+1,civil_rights,2000,criminal,2000,0.025000,0.025000,1.006326,same
+1,criminal,1995,criminal,2000,0.025000,0.025000,1.057110,same
+2,civil_rights,1995,civil_rights,2000,0.025000,0.025000,1.028137,same
+2,civil_rights,1995,criminal,1995,0.025000,0.025000,1.048186,same
+2,civil_rights,2000,criminal,2000,0.025000,0.025000,1.008550,same
+2,criminal,1995,criminal,2000,0.025000,0.025000,1.044974,same
+3,civil_rights,1995,civil_rights,2000,0.025000,0.025000,1.023237,same
+3,civil_rights,1995,criminal,1995,0.025000,0.025000,1.010417,same
+3,civil_rights,2000,criminal,2000,0.025000,0.025000,0.991206,same
+3,criminal,1995,criminal,2000,0.025000,0.025000,1.023383,same
