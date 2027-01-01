@@ -118,7 +118,14 @@ def resumen(filas):
         raise ValueError("El radio cero debe reproducir la regla estricta.")
     for nombre, exitos in met.items():
         lo, hi = wilson(exitos, n)
-        yield dict(medida=nombre, exitos=exitos, total=n, tasa=exitos / n, inferior=lo, superior=hi)
+        yield {
+            "medida": nombre,
+            "exitos": exitos,
+            "total": n,
+            "tasa": exitos / n,
+            "inferior": lo,
+            "superior": hi,
+        }
 
 
 def calibrar(tablas, reps):

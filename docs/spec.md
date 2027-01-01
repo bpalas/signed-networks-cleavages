@@ -19,7 +19,7 @@ Cada fuente necesita una unidad indivisible (caso, artículo, resolución, proce
 
 ## Definición y límites
 
-La [propuesta del estudio 14](paper/definition.md) distingue intensidad y semejanza entre capas. El [criterio estricto de 15A](paper/mathematical-properties.md) exige además el mismo óptimo y cohesión en ambos bandos en toda la cuadrícula. Se ha verificado en casos sintéticos. La versión con núcleo persistente y recambio sigue pendiente. La [auditoría de giros](paper/priorities.md) muestra cuándo un pronóstico acertado puede coincidir con un recambio de integrantes.
+La [propuesta del estudio 14](paper/definition.md) distingue intensidad y semejanza entre capas. El [criterio estricto de 15A](paper/mathematical-properties.md) exige además el mismo óptimo y cohesión en ambos bandos en toda la cuadrícula. Los [estudios 15B a 16](studies/turnover/README.md) aportan calibración parcial y evidencia exploratoria. La versión con núcleo persistente y recambio sigue pendiente. La [auditoría de giros](paper/priorities.md) muestra cuándo un pronóstico acertado puede coincidir con un recambio de integrantes.
 
 La [definición estructural](research/cleavage.md) exige antagonismo, transversalidad y persistencia de una misma división sobre una población y un intervalo declarados. Si coincide con grupos externos fechados, aporta evidencia de anclaje. Atribuir una identidad compartida, organización social o valores requiere medición externa. Un pronóstico acertado por sí solo no establece un clivaje. El [DF4 histórico](df4.md) conserva sus cuatro cláusulas y sus controles originales.
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from signed_roles.division import block, compare, layer
-from signed_roles.turnover import cambios, exceso
+from signed_roles.turnover import cambios, diagnostico, exceso
 
 from scripts.margin_transfer import path
 from scripts.studies.turnover import OBJETIVOS, cargar, medir, resumen
@@ -53,7 +53,9 @@ def bootstrap(tablas, z, replicas):
     # Sobre remuestras solo interesan las frecuencias de estabilidad del procedimiento.
     cuentas = [{k: r[k] for k in ("medida", "exitos", "total", "tasa")} for r in resumen(filas)]
     igual = sum(f["mismo_ajuste"] for f in filas)
-    cuentas.append(dict(medida="mismo_ajuste", exitos=igual, total=replicas, tasa=igual / replicas))
+    cuentas.append(
+        {"medida": "mismo_ajuste", "exitos": igual, "total": replicas, "tasa": igual / replicas}
+    )
     return cuentas
 
 
@@ -64,21 +66,53 @@ def estudio14(tablas, rep):
         if a[0] != b[0] and a[1] != b[1]:
             continue
         c = compare(capas[a], capas[b])
-        yield dict(
-            rep=rep,
-            area_a=a[0],
-            inicio_a=1995 + 5 * a[1],
-            area_b=b[0],
-            inicio_b=1995 + 5 * b[1],
-            p_a=c.p_first,
-            p_b=c.p_second,
-            semejanza=c.similarity,
-            veredicto=c.verdict,
-        )
+        yield {
+            "rep": rep,
+            "area_a": a[0],
+            "inicio_a": 1995 + 5 * a[1],
+            "area_b": b[0],
+            "inicio_b": 1995 + 5 * b[1],
+            "p_a": c.p_first,
+            "p_b": c.p_second,
+            "semejanza": c.similarity,
+            "veredicto": c.verdict,
+        }
+
+
+def omitir_un_caso(tablas, matrices):
+    """Sensibilidad posterior al resultado. Suprime un expediente completo cada vez."""
+    for (tema, p), x in tablas.items():
+        estados = []
+        for j in range(x.shape[1]):
+            variante = matrices | {(tema, p): exceso(np.delete(x, j, axis=1))}
+            _, r, _ = medir(variante)
+            estados.append(r["estado"])
+        yield {
+            "tema": tema,
+            "inicio": 1995 + 5 * p,
+            "uso": "prueba" if tema in OBJETIVOS else "ajuste",
+            "casos": len(estados),
+            "compatibles": estados.count("compatible"),
+            "contradicciones": estados.count("contradicción"),
+            "indeterminados": estados.count("indeterminado"),
+        }
+
+
+def soporte(matrices, rep):
+    for (t, p), d in matrices.items():
+        identificadas = np.isfinite(d[np.triu_indices(len(d), 1)])
+        yield {
+            "rep": rep,
+            "tema": t,
+            "inicio": 1995 + 5 * p,
+            "parejas": len(identificadas),
+            "inmoviles": (~identificadas).sum(),
+        }
 
 
 def ejecutar(tablas, replicas, posiciones=1000, repeticiones=3):
     globales, capas, pares = [], [], []
+    cobertura, congelado = [], []
     for rep in range(repeticiones + 1):
         if rep == 0:
             matrices = {k: exceso(x) for k, x in tablas.items()}
@@ -89,10 +123,19 @@ def ejecutar(tablas, replicas, posiciones=1000, repeticiones=3):
         z, fila, celdas = medir(matrices)
         if rep == 0:
             referencia = z
+            influencia = list(omitir_un_caso(tablas, matrices))
+            entrenamiento = np.mean(
+                [x for (t, _), x in matrices.items() if t not in OBJETIVOS], axis=0
+            )
             remuestras = bootstrap(tablas, z, replicas)
         else:
             pares.extend(estudio14(tablas, rep))
-        info = dict(control="caso" if rep == 0 else "juez_caso", rep=rep)
+            cobertura.extend(soporte(matrices, rep))
+            # Sensibilidad posterior. Cambiar solo el control de evaluación.
+            prueba = {k: d for k, d in matrices.items() if k[0] in OBJETIVOS}
+            _, control, _ = diagnostico(entrenamiento, prueba)
+            congelado.append({"rep": rep, **control})
+        info = {"control": "caso" if rep == 0 else "juez_caso", "rep": rep}
         globales.append(
             dict(
                 **info,
@@ -118,7 +161,15 @@ def ejecutar(tablas, replicas, posiciones=1000, repeticiones=3):
                     **datos,
                 )
             )
-    return {"resumen": globales, "capas": capas, "remuestras": remuestras, "comparacion14": pares}
+    return {
+        "resumen": globales,
+        "capas": capas,
+        "remuestras": remuestras,
+        "comparacion14": pares,
+        "influencia": influencia,
+        "soporte": cobertura,
+        "congelado": congelado,
+    }
 
 
 def main():

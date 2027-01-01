@@ -6,7 +6,7 @@ La prioridad es **identificar qué división se conserva**. El pronóstico aport
 
 | Orden | Contribución | Avance comprobado | Qué falta para sostenerla |
 |---|---|---|---|
-| 1 | Definir el clivaje estructural | Del [ejemplo de cuatro actores](../research/cleavage.md) al [criterio estricto de 15A](mathematical-properties.md). El [control sintético](../studies/cleavage/README.md) estima los bandos y comprueba cohesión y oposición en casos separados de dos temas y dos períodos. | Validar empíricamente el criterio y distinguir identidad exacta de continuidad con recambio. El anclaje social requiere otra medición. |
+| 1 | Definir el clivaje estructural | Del [ejemplo de cuatro actores](../research/cleavage.md) al [criterio estricto de 15A](mathematical-properties.md). El [control sintético](../studies/cleavage/README.md) estima los bandos y comprueba cohesión y oposición en casos separados de dos temas y dos períodos. | Replicar el ensayo de la Corte y distinguir identidad exacta de continuidad con recambio. El anclaje social requiere otra medición. |
 | 2 | Caracterizar la geometría y la identificación | [Fuerza y semejanza](../studies/definition/README.md), [dimensión efectiva](../spec.md). [Unicidad de la tabla](../studies/un/README.md), [potencia por par](../studies/identification/README.md) y [auditoría de giros](../studies/calibration/turn-audit.csv). Hay controles con respuesta conocida. | Calibrar la decisión completa con solapamientos intermedios, dos ejes persistentes, cambios de composición y decisiones encadenadas. |
 | 3 | Medir memoria y alcance predictivo | [Corte](../studies/scotus/README.md) y [ONU](../studies/un/README.md) con doble exclusión. Los controles de tasas y el nulo responden a preguntas distintas. | Réplica independiente con potencia suficiente. Los datos actuales no justifican afirmar que la memoria mejora la predicción de la ventaja. |
 
@@ -32,7 +32,7 @@ En las 21 familias en que **ambos** giros cumplen el límite 0,05 no hubo declar
 
 **15A · Control sintético realizado.** La [implementación](../../python/signed_roles/cleavage.py) comprueba una partición fija sobre un panel completo de 4 a 16 actores. El margen identifica la condición más débil y admite el veredicto «indeterminado». La [distribución exacta](../studies/cleavage/single-layer-null.csv) corresponde a una sola capa.
 
-**15B · Calibración pendiente.** El [protocolo](../studies/cleavage/protocol.md) separa lo ya reproducido del siguiente diseño de desarrollo. No se han registrado umbrales confirmatorios nuevos.
+**15B, 15C y 16 · Desarrollo realizado.** Ver [resultados y limitaciones](../studies/turnover/README.md). La prioridad es estimar el ruido dentro de cada capa antes de fijar una tolerancia al recambio. Los puntos siguientes conservan el diseño de desarrollo, con controles de selección y validación independiente aún pendientes.
 
 1. Fijar antes del ajuste una cuadrícula mínima de dos asuntos por dos períodos. Separar unidades completas y expedientes relacionados. Reservar una parte de cada capa para comprobar signos y mantener fuera del ajuste cualquier voto usado para validación.
 2. Comparar la partición estricta con un núcleo común definido en el entrenamiento y medir la cobertura perdida al permitir abstenciones. En cada capa exigir evidencia separada de exceso de acuerdo dentro de los bandos y exceso de desacuerdo entre ellos, frente al nulo adecuado. Informar abstenciones, tamaños, signos, soporte y variación del estadístico. Repetir la selección dentro de cada simulación si se busca el mejor alcance.

@@ -6,7 +6,7 @@
 
 **[Artículo principal](spec.md)** · [Afirmaciones y pruebas](paper/claims.md) · [Estado](research/status.md) · [Historial de integración](paper/integration.md)
 
-1. [Definición estricta](paper/mathematical-properties.md). El [estudio 15A](studies/cleavage/README.md) comprueba la identidad de una partición en dos temas y dos períodos sintéticos. Pendiente de evaluación con votos reales.
+1. [Definición estricta](paper/mathematical-properties.md). El [estudio 15A](studies/cleavage/README.md) comprueba la identidad de una partición en dos temas y dos períodos sintéticos. La [evaluación judicial](studies/turnover/README.md) revela sensibilidad a casos individuales.
 2. [Geometría e identificación](paper/priorities.md). Comparar la [semejanza del estudio 14](paper/definition.md) con la identidad estricta. Los controles de potencia muestran sensibilidad al grado de solapamiento permitido. Calibrar la regla completa con recambio parcial, mezcla de ejes y decisiones encadenadas.
 3. **Memoria.** [Transferencia judicial](studies/scotus/README.md) y [ONU](studies/un/README.md). Mantener la doble exclusión y la comparación de tasas. La memoria no mejoró de forma general el pronóstico de la ventaja. Esperar a la calibración antes de escoger una réplica.
 4. En paralelo, preparar el [artículo de texto y datos de Chile](paper/text-and-data.md).

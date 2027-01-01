@@ -1,0 +1,9 @@
+tema,inicio,uso,casos,compatibles,contradicciones,indeterminados
+economic,1995,ajuste,25,25,0,0
+federalism,1995,ajuste,16,16,0,0
+first_amendment,1995,ajuste,17,17,0,0
+judicial,1995,ajuste,24,24,0,0
+civil_rights,1995,prueba,63,63,0,0
+civil_rights,2000,prueba,37,21,16,0
+criminal,1995,prueba,77,77,0,0
+criminal,2000,prueba,65,65,0,0

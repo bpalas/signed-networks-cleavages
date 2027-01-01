@@ -14,11 +14,23 @@ Two networks can exhibit equally intense conflict even as people switch sides. W
 
 | Question | What we measure | Current evidence |
 |---|---|---|
-| **1. Definition.** Who belongs to each camp? | Cohesion within each camp, opposition between camps and the margin by which the same partition outperforms every alternative assignment. | [Study 15A](docs/studies/cleavage/README.md) verifies the calculation on synthetic examples. Calibration with real observations is still pending. |
+| **1. Definition.** Who belongs to each camp? | Cohesion within each camp, opposition between camps and the margin by which the same partition outperforms every alternative assignment. | [Study 15A](docs/studies/cleavage/README.md) verifies the calculation on synthetic examples. The court analysis is exploratory. |
 | **2. Geometry and identification.** How many divisions are there, and when can we distinguish them? | Strength, similarity, effective dimension, coverage and statistical power. | [Studies 13](docs/studies/identification/README.md) and [14](docs/studies/definition/README.md) show that the available support varies across datasets. Similarity can remain high as membership changes. |
 | **3. Memory.** What persists, and what can it predict? | Continuity of membership and forecasts of agreement on two issues excluded from training and evaluated in a future period. | Some pilots show transfer. We have yet to establish a general forecasting advantage for memory over the historical mean. |
 
-Identifying a structural cleavage, linking it to independently observed social groups and assessing its predictive value require separate tests. The [research plan](docs/paper/priorities.md) prioritizes identifying which division persists. The next step is to measure how often the method errs and when it should withhold a verdict under noise or partial turnover.
+Identifying a structural cleavage, linking it to independently observed social groups and assessing its predictive value require separate tests. The [research plan](docs/paper/priorities.md) prioritizes identifying which division persists. The next step is to distinguish changing membership from estimation noise.
+
+### Development results · 15B, 15C and 16
+
+Across [8,400 simulations and 242 court cases](docs/studies/turnover/README.md), we tested sensitivity to signal and sampling. The same partition wins in all four Court layers but in only 36.5% of bootstrap samples. Allowing one disagreement per layer raises this to 70.6%. Conditioning on both judge and case totals leaves the training partition unidentified. Senate alignment survives membership differences, and forum forecasts retain predictive value despite disagreements. These studies establish no universal turnover threshold.
+
+[Data and versions](docs/paper/datasets.md) · [Protocol](docs/studies/turnover/protocol.md) · [Forum results](docs/studies/turnover/forum.md) · [Senate](docs/studies/turnover/senate16.csv)
+
+With the environment installed, run the studies in order. The runner downloads Court and Senate sources if missing from cache. The forum analysis uses published aggregates.
+
+```bash
+.venv/bin/python scripts/run_experiment.py configs/experiments/turnover.yaml
+```
 
 ### Reproduce Study 15A
 
@@ -35,13 +47,18 @@ The program estimates the camps on a separate set of decisions, evaluates them a
 
 ### Data and scope
 
-| Source | Role in the paper |
+The [data catalogue](docs/paper/datasets.md) lists versions, units of observation, scripts, link checks and access restrictions in Spanish. The first column links to the sources and the second to our analyses.
+
+| Source | Use and scope |
 |---|---|
-| [US Supreme Court](docs/studies/scotus/README.md) | First development case for the exact definition. A common panel of nine justices makes it feasible to compare all assignments. |
-| [DerStandard](docs/research/derstandard-align.md) | Upvotes and downvotes on comments express support and rejection. Analysis must account for direction, activity and unobserved pairs. |
-| [US Senate](docs/research/senate-topics.md) | Persistence and links to party affiliation. Use the 2,513 bills from 1945–1988 for development. Keep 1989–2016 in reserve for cross-issue transfer. |
-| [United Nations](docs/studies/un/README.md) and [European Parliament](docs/paper/identification.md) | Limits of identification and variation in voting margins. [Birdwatch](docs/research/birdwatch-axes.md) provides a separate test of dimensionality. |
-| [Chile v5](docs/paper/text-and-data.md) | Companion paper on inferring topics from text, human validation and data suitable for redistribution. |
+| [US Supreme Court · SCDB 2015_03](https://github.com/mjbommar/scotus-predict-v2/tree/e34e372efb6e20a3d35799ac4013540ee00d5380/data/input) | [Pilot with nine justices](docs/studies/scotus/README.md) and [strict identity test](docs/studies/turnover/protocol.md). We record majority or dissent status in each case. |
+| [DerStandard · Dataverse BSC](https://doi.org/10.82201/RVQGUG) | [Ratings directed at authors](docs/research/derstandard-align.md) and [agreement between voters](docs/research/derstandard-persistence.md). Individual votes lack timestamps. |
+| [US Senate · Voteview](https://voteview.com/data) · [Vote archive](https://github.com/schochastics/congress/tree/f6aa8844a396cb33f4d8f757789d3fb8ae1a17d1/data/processed/votes) · [Policy Agendas](https://www.comparativeagendas.net/us) | [2,513 bills in 1945–1988](docs/research/senate-topics.md) for development. Study 16 uses 1985–1988 votes without Policy Agendas labels. Cross-issue transfer in 1989–2016 remains in reserve. |
+| [United Nations · Voeten via TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/619e19f7ee7a80213cae23153f86b53206959f92/data/2021/2021-03-23) | [Votes by resolution, 1990–2019](docs/studies/un/README.md). We measure when fixed margins prevent identification. |
+| [European Parliament · HowTheyVote](https://github.com/HowTheyVote/data/releases/tag/2026-12-19) | [Identification simulations](docs/studies/identification/README.md) with actual participation and margins from 2019–2024 procedures. |
+| [Birdwatch · 2021 archive](https://github.com/katyasmpsn/thesis/tree/2c7e8d2468552cf5f8ab1906c6f369d8e5323566/data) | [Dimensionality check](docs/research/birdwatch-axes.md) based on note ratings. |
+| [MovieLens 1M · GroupLens](https://grouplens.org/datasets/movielens/1m/) | [Earlier cross-genre comparison](docs/research/cross-domain.md) based on movie ratings. |
+| [Chile v5 · private access](https://huggingface.co/datasets/bpalacios/red-v5-chile) | [Companion paper](docs/paper/text-and-data.md) on topics inferred from news, human validation and publication rights. |
 
 **Pilot results.** Across 288 divided Supreme Court cases, predictions on both held-out issues beat the fixed-margin null in all 30 overlapping holdouts. They beat the individual-rate baseline on both issues in 21. At the UN, only 8 of 60 holdouts allowed the test statistic to vary on both issues. Economic development and human rights passed Holm correction in two periods. Only in the later period did predictions also beat the rate baseline on both issues. The historical mean forecast the gain with lower error at all three time cuts. These pilots preceded Study 15A.
 

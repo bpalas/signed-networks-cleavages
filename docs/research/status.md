@@ -12,7 +12,7 @@ queda por validar el antagonismo de la partición y el alcance conjunto.
 ya tiene un [control sintético reproducible](../studies/cleavage/README.md).
 Su garantía determinista se refiere a una partición fija en un panel completo.
 
-**Decisión.** Calibrar el estudio 15B con los paneles ya explorados.
+**Decisión.** Tras los [estudios 15B, 15C y 16](../studies/turnover/README.md), medir por separado recambio e incertidumbre de la partición.
 Mantener cerradas las reservas. Ver [especificación](../spec.md) y [criterios de avance](../paper/claims.md).
 
 **Pregunta del manuscrito.** [¿Cuándo una división política
