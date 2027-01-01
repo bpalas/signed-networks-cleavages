@@ -1,0 +1,5 @@
+control,rep,estado,margen,radio,nucleo,coseno_min,n,menor,cambios_ajuste
+caso,0,compatible,0.003842,0.000000,9.000000,0.649182,9.000000,4.000000,0.000000
+juez_caso,1,indeterminado,,,,,,,
+juez_caso,2,indeterminado,,,,,,,
+juez_caso,3,indeterminado,,,,,,,

@@ -1,0 +1,17 @@
+control,rep,tema,inicio,casos,minimo_por_pareja,margen_fijo,interno_menor,oposicion,ventaja_minima,margen_local,cambios,pares_cambiados
+caso,0,civil_rights,1995,63,61,0.023815,0.102904,0.140676,0.023815,0.023815,0.000000,0.000000
+caso,0,criminal,1995,77,76,0.075743,0.120851,0.145005,0.075743,0.075743,0.000000,0.000000
+caso,0,civil_rights,2000,37,35,0.003842,0.141000,0.177542,0.003842,0.003842,0.000000,0.000000
+caso,0,criminal,2000,65,61,0.091983,0.211732,0.183121,0.091983,0.091983,0.000000,0.000000
+juez_caso,1,civil_rights,1995,63,61,,,,,0.050748,,
+juez_caso,1,criminal,1995,77,76,,,,,0.070594,,
+juez_caso,1,civil_rights,2000,37,35,,,,,0.040194,,
+juez_caso,1,criminal,2000,65,61,,,,,0.038833,,
+juez_caso,2,civil_rights,1995,63,61,,,,,0.050741,,
+juez_caso,2,criminal,1995,77,76,,,,,0.070064,,
+juez_caso,2,civil_rights,2000,37,35,,,,,0.041749,,
+juez_caso,2,criminal,2000,65,61,,,,,0.038403,,
+juez_caso,3,civil_rights,1995,63,61,,,,,0.050360,,
+juez_caso,3,criminal,1995,77,76,,,,,0.069079,,
+juez_caso,3,civil_rights,2000,37,35,,,,,0.041158,,
+juez_caso,3,criminal,2000,65,61,,,,,0.039987,,

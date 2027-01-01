@@ -16,7 +16,7 @@ Al retomar el trabajo, revisa [qué se quiere demostrar](docs/spec.md), [qué se
 
 ## Próxima decisión
 
-El estudio 15A comprueba la regla con ejemplos sintéticos en paneles completos de 4 a 16 actores. La garantía de perturbación vale con la partición congelada. Sigue pendiente calibrar el error estadístico. El siguiente paso es [15B](docs/studies/cleavage/protocol.md), con ruido, solapamiento parcial, ejes múltiples y decisiones dependientes. Usar los períodos ya explorados de la Corte para desarrollar la prueba por expediente. Verificar si la regla se abstiene demasiado antes de elegir una réplica.
+Los [estudios 15B, 15C y 16](docs/studies/turnover/README.md) muestran que una partición puede ser óptima en la muestra y frágil al retirar un caso. Antes de validar en otra fuente, fijar la tolerancia de cambios de relación, estimar por separado el error de medición dentro de cada capa y declarar qué personas quedan fuera del panel común. El [catálogo](docs/paper/datasets.md) identifica versiones, copias y límites de acceso.
 
 - **Corte Suprema.** Comenzar por el panel común de nueve jueces. Separar los casos consolidados antes de proyectar las relaciones. El signo mide coincidencia respecto de la mayoría judicial.
 - **DerStandard.** Hay valoraciones directas de comentarios. Conservar la dirección y el artículo de procedencia. Explicitar la regla de simetrización, la selección de usuarios y el control de actividad antes de aplicar una medida simétrica.
